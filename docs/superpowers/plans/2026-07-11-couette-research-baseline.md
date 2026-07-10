@@ -181,7 +181,7 @@ git commit -m "feat: add exact lift-up benchmark"
 - Produces: `integrated_wavenumber_quad(parameters, time)` for an independent SciPy quadrature check.
 - Produces: `PowerLawFit(exponent, prefactor, r_squared)` and `fit_power_law(x, y)`.
 
-- [ ] **Step 1: Write enhanced-dissipation and scaling tests**
+- [x] **Step 1: Write enhanced-dissipation and scaling tests**
 
 ```python
 import numpy as np
@@ -233,12 +233,12 @@ def test_power_law_fit_rejects_nonpositive_data() -> None:
         fit_power_law(np.array([1.0, 2.0]), np.array([1.0, 0.0]))
 ```
 
-- [ ] **Step 2: Confirm that the new tests fail**
+- [x] **Step 2: Confirm that the new tests fail**
 
 Run: `python -m pytest tests/test_enhanced_dissipation.py tests/test_scaling.py -q`  
 Expected: collection fails because the enhanced-dissipation and diagnostics modules do not exist.
 
-- [ ] **Step 3: Implement the analytic model, independent quadrature, and regression**
+- [x] **Step 3: Implement the analytic model, independent quadrature, and regression**
 
 The shearing-wave model validates `nu > 0` and `k != 0`, evaluates
 
@@ -266,12 +266,12 @@ quad(
 
 `fit_power_law` checks one-dimensional arrays with at least two positive finite points, performs `np.polyfit(np.log(x), np.log(y), 1)`, and returns the exponent, `exp(intercept)`, and the coefficient of determination.
 
-- [ ] **Step 4: Run focused tests and lint**
+- [x] **Step 4: Run focused tests and lint**
 
 Run: `python -m pytest tests/test_enhanced_dissipation.py tests/test_scaling.py -q && python -m ruff check src/couette tests`  
 Expected: all focused tests pass and Ruff reports no errors.
 
-- [ ] **Step 5: Commit the dissipation and scaling layer**
+- [x] **Step 5: Commit the dissipation and scaling layer**
 
 ```bash
 git add src/couette tests/test_enhanced_dissipation.py tests/test_scaling.py
