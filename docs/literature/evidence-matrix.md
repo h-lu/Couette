@@ -1,0 +1,39 @@
+# 文献证据矩阵
+
+下表只记录与本仓库主线直接相关的结论。书目字段已对照出版方或 arXiv 页面；更细定理假设仍需阅读原文。
+
+| 文献 | 区域/框架 | 论文明确给出的结果 | 对本猜想的作用 | 限制 |
+|---|---|---|---|---|
+| Romanov (1973) | 有壁 plane Couette 线性理论 | 任意 Reynolds 数的经典线性稳定结果 | 排除普通谱线性不稳定作为转捩解释 | 不给有限扰动阈值 |
+| Trefethen et al. (1993) | 非正规线性算子 | 强调无不稳定特征值仍可有大瞬态增长 | 非模态机制背景 | 非线性匹配阈值未证明 |
+| Chapman (2002) | 通道流形式渐近 | Couette 的 streamwise/oblique 路径给出 $\mathrm{Re}^{-1}$ 尺度 | 候选指数来源 | 形式分析，不是 PDE 失稳定理 |
+| Waleffe (1997) | 低阶模型与剪切流机制 | roll 造 streak、streak waviness 维持 roll | 自维持过程物理闭环 | 不给 $H^2$ 小初值构造 |
+| Bedrossian–Germain–Masmoudi (2017) | 周期三维 Couette，$H^\sigma$ | $\mathrm{Re}^{-3/2}$ 数据全局、$t\gtrsim\mathrm{Re}^{1/3}$ 后趋于 streak | 严格控制混合、lift-up 与增强耗散 | 指数未到 $\mathrm{Re}^{-1}$ |
+| BGM Below threshold | 高正则/Gevrey | $O(\mathrm{Re}^{-1})$ 数据全局并最终返回 Couette | 展示大瞬态增长仍可稳定 | 不是 breakdown 构造 |
+| BGM Above threshold | 高正则 | 跟踪较大数据至大 streak；论文将二次失稳称为预期阶段 | 最接近严格“到达大 streak” | 没有穿过 breakdown |
+| Wei–Zhang (2018) | 无壁三维 Couette，$H^2$ | 摘要给出 $\|u_0\|_{H^2}\le c_0\mathrm{Re}^{-1}$ 的全局稳定 | 匹配猜想的稳定端 | 不提供同范数失稳上界 |
+| Chen–Wei–Zhang (2020) | 有限 no-slip 通道，$H^2$ | 同尺度全局稳定并在 $t\gg\mathrm{Re}^{1/3}$ 趋于 streak | 有壁稳定端 | 边界使失稳端更困难 |
+| Li–Masmoudi–Zhao (2022/23) | 二维临界空间 | 构造动态背景上的瞬态指数增长并得尖锐 $\nu^{1/2}$ 阈值 | 非自治动态失稳方法类比 | 维数、范数和机制不同 |
+| Bian–Grenier–Masmoudi–Zhao (2025) | 有边界、高正则 | 动态 Prandtl 层的边界驱动二次失稳 | 展示“动态层形成→二次失稳”可组织 | 不是无壁三维 $H^2$ 问题 |
+| Wang–Gibson–Waleffe (2007) | 数值相干结构 | lower branch 呈现强 streak、弱 roll 与临界层 wave | 支持 vortex–wave 图景 | 相干结构距 Couette 并非 $O(\nu)$ |
+| Schneider et al. (2008) | 数值 edge tracking | 层流–湍流边界与 edge state | 状态空间组织证据 | 有限 Reynolds 数与有限计算盒 |
+| Rabin–Caulfield–Kerswell (2012) | 非线性优化 | minimal seed 与线性最优扰动不同 | 初值优化路线 | 常用能量范数，不能直接比较 $H^2$ 指数 |
+
+## 证据结论
+
+**已证明事实。** 已有理论严密覆盖 $O(\nu)$ 稳定端和从混合到大 streak 的多段动力学。
+
+**工作猜想。** 尚缺从 $O(\nu)$ 的三维 $H^2$ 初值出发，经过早期 wave 衰减后，在动态 streak 上
+重新产生固定大小 wave 的无外力构造。
+
+## 核验入口
+
+- [Wei–Zhang arXiv](https://arxiv.org/abs/1803.01359)
+- [BGM Sobolev, Annals of Mathematics](https://annals.math.princeton.edu/2017/185-2/p04)
+- [BGM Below threshold](https://arxiv.org/abs/1506.03720)
+- [BGM Above threshold](https://arxiv.org/abs/1506.03721)
+- [Chen–Wei–Zhang](https://arxiv.org/abs/2006.00721)
+- [Li–Masmoudi–Zhao](https://arxiv.org/abs/2203.10894)
+- [Bian–Grenier–Masmoudi–Zhao](https://arxiv.org/abs/2409.00307)
+- [Chapman, JFM](https://doi.org/10.1017/S0022112001006255)
+- [Waleffe, Physics of Fluids](https://doi.org/10.1063/1.869185)

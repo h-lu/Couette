@@ -1,0 +1,40 @@
+from pathlib import Path
+
+
+def test_required_research_documents_exist() -> None:
+    paths = [
+        "README.md",
+        "docs/problem/conjecture.md",
+        "docs/problem/notation.md",
+        "docs/theory/lift-up.md",
+        "docs/theory/enhanced-dissipation.md",
+        "docs/theory/weak-excursion-threshold.md",
+        "docs/roadmap/research-stages.md",
+        "docs/roadmap/stage-2-frozen-streak-interface.md",
+        "docs/literature/evidence-matrix.md",
+        "docs/research-log/README.md",
+        "references/references.bib",
+        "CITATION.cff",
+        "LICENSE",
+    ]
+    assert all(Path(path).is_file() for path in paths)
+
+
+def test_docs_contain_evidence_labels_and_no_unfinished_markers() -> None:
+    text = "\n".join(
+        path.read_text(encoding="utf-8") for path in Path("docs").rglob("*.md")
+    )
+    for label in ("已证明事实", "可直接推论", "数值证据", "工作猜想"):
+        assert label in text
+    forbidden = ("T" + "ODO", "T" + "BD", "F" + "IXME")
+    assert not any(marker in text for marker in forbidden)
+
+
+def test_readme_documents_reproduction_commands() -> None:
+    readme = Path("README.md").read_text(encoding="utf-8")
+    for command in (
+        "couette lift-up",
+        "couette enhanced-dissipation",
+        "couette reproduce --all",
+    ):
+        assert command in readme

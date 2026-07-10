@@ -423,7 +423,7 @@ git commit -m "feat: add reproducible benchmark workflows"
 - Produces: a navigable research map whose claims use the four evidence labels from the design.
 - Produces: a stage-2 contract covering a reachable profile, frozen operator, candidate eigenpair, residual, spectral isolation, tail bound, and $\nu$-uniform estimates.
 
-- [ ] **Step 1: Write repository-document checks**
+- [x] **Step 1: Write repository-document checks**
 
 ```python
 from pathlib import Path
@@ -456,32 +456,32 @@ def test_docs_contain_evidence_labels_and_no_unfinished_markers() -> None:
     assert not any(marker in text for marker in forbidden)
 ```
 
-- [ ] **Step 2: Confirm that document checks fail**
+- [x] **Step 2: Confirm that document checks fail**
 
 Run: `python -m pytest tests/test_repository_docs.py -q`  
 Expected: failure lists the research documents that have not yet been created.
 
-- [ ] **Step 3: Write the problem, theory, and roadmap documents**
+- [x] **Step 3: Write the problem, theory, and roadmap documents**
 
 The conjecture document fixes $r_{\rm exc}$ and $r_{\rm br}^{H^2}$, the times $t_1<t_2$, constants $a_0,\delta_0$, and the wave-regrowth condition. The weak-threshold document derives the streamwise-independent slow-time system and states exactly which lower bound is imported from the literature. The roadmap separates phases 0–9 and identifies the early enhanced-dissipation versus late instability balance as a decisive obstruction.
 
-- [ ] **Step 4: Write the evidence matrix and BibTeX database**
+- [x] **Step 4: Write the evidence matrix and BibTeX database**
 
 For every source, record domain, norm/regularity, threshold, proved output, evidence level, relevance, and limitation. Verify title, authors, year, journal or arXiv identifier, DOI, and URL against the primary publication or arXiv record before entering BibTeX.
 
-- [ ] **Step 5: Write onboarding, citation, license, and research-log guidance**
+- [x] **Step 5: Write onboarding, citation, license, and research-log guidance**
 
 README contains the conjecture, scope, evidence legend, installation, three CLI commands, result schema, repository map, current non-results, and contribution discipline. `CITATION.cff` cites the repository rather than inventing a paper. The research-log template records date, question, assumptions, derivation or command, outcome, evidence level, and next falsification test.
 
-- [ ] **Step 6: Run document tests and link checks**
+- [x] **Step 6: Run document tests and link checks**
 
 Run: `python -m pytest tests/test_repository_docs.py -q`  
 Expected: all document checks pass.
 
-Run: `rg -n 'TB[D]|TO[D]O|FIXM[E]|utm_source=chatgpt' README.md docs references CITATION.cff || true`  
+Run: `rg -n 'T''BD|T''ODO|F''IXME|utm_source=chat''gpt' README.md docs references CITATION.cff || true`
 Expected: no output.
 
-- [ ] **Step 7: Commit the research documentation**
+- [x] **Step 7: Commit the research documentation**
 
 ```bash
 git add README.md docs references CITATION.cff LICENSE .gitignore tests/test_repository_docs.py
@@ -535,7 +535,7 @@ Confirm visually that axes, legends, scaling reference lines, and Chinese/Englis
 Run: `git diff --check && git status --short`  
 Expected: no whitespace errors; only intentional generated or verification edits appear.
 
-Run: `rg -n 'TB[D]|TO[D]O|FIXM[E]|utm_source=chatgpt' README.md docs references CITATION.cff || true`  
+Run: `rg -n 'T''BD|T''ODO|F''IXME|utm_source=chat''gpt' README.md docs references CITATION.cff || true`
 Expected: no output.
 
 - [ ] **Step 6: Record verification commands in README and commit fixes**

@@ -1,0 +1,75 @@
+# 匹配条带破裂猜想
+
+## 方程与分解
+
+对平面 Couette 基流 $U_C=(y,0,0)$，令 $v=U_C+u$。扰动满足
+
+$$
+\partial_tu+y\partial_xu+u^2e_1+u\cdot\nabla u+\nabla p
+=\nu\Delta u,
+\qquad \nabla\cdot u=0.
+$$
+
+令 $P_0$ 为 $x$ 平均、$P_{\ne0}=I-P_0$。$P_0(u^2,u^3)$ 是 rolls，$P_0u^1$
+是 streak，$P_{\ne0}u$ 是 waves。流向无关流形记为
+
+$$
+\mathcal M_{\mathrm{streak}}=\{u:P_{\ne0}u=0\}.
+$$
+
+## 三种阈值不可混用
+
+给定输出空间 $Y$ 和固定 $\delta>0$，偏离阈值为
+
+$$
+r_{\mathrm{exc}}(\nu,\delta)
+=\inf\left\{\|u_0\|_{H^2}:\sup_{t\ge0}\|u(t)\|_Y\ge\delta\right\}.
+$$
+
+它允许解始终位于 $\mathcal M_{\mathrm{streak}}$，因此不能代表三维 breakdown。
+
+对固定 $a_0,\delta_0>0$ 和满足 $\eta_\nu\to0$ 的序列，定义
+$r_{\mathrm{br}}^{H^2}(\nu)$ 为所有以下初值范数的下确界：存在 $0<t_1<t_2$ 使
+
+$$
+\|P_{\ne0}u(t_1)\|_{L^2}\le\eta_\nu,
+$$
+
+而
+
+$$
+\|P_0u^1(t_2)\|_{L^2}\ge a_0,
+\qquad
+\|P_{\ne0}u(t_2)\|_{L^2}\ge\delta_0.
+$$
+
+持续湍流阈值还要求长时间非层流动力学；它依赖计算区域、观察时长和湍流判据，不属于首个目标。
+
+## 猜想
+
+**工作猜想。** 对固定区域、固定 $H^2$ 范数和上述破裂判据，存在与 $\nu$ 无关的
+$c,C>0$，使
+
+$$
+c\nu\le r_{\mathrm{br}}^{H^2}(\nu)\le C\nu.
+$$
+
+预期时间尺度是 $t_1\sim\nu^{-1/3}$ 和 $t_2\sim\nu^{-1}$。
+
+## 已知端与缺失端
+
+**已证明事实。** Wei–Zhang 在无壁周期设定中给出 $H^2$、$O(\nu)$ 的全局稳定结果；
+Chen–Wei–Zhang 在有限 no-slip 通道中得到同尺度稳定结论。具体定理必须以原文的区域、均值条件和
+范数为准。
+
+**数值证据。** Lower-branch 相干结构、edge tracking 和 minimal-seed 计算支持 roll–streak–wave
+机制，但常用能量范数和有限计算盒不能直接确定本定义中的 $H^2$ 指数。
+
+**工作猜想。** 缺失的是同一 $H^2$ 框架中的上界构造：waves 必须先受到增强耗散，随后由动态
+streak 重新增长到固定尺度。
+
+## 可能的反例形态
+
+核心尺度也可能带对数损失 $\nu|\log\nu|^p$，或变为 $\nu^\beta$、$\beta<1$。固定周期流向的
+最小波数与无限流向区域的长波自由度还可能产生不同指数。任何证明必须明确区域尺度是否随 $\nu$
+变化。
