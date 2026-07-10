@@ -1,0 +1,13 @@
+nus:
+  - 0.01
+  - 0.003
+  - 0.001
+  - 0.0003
+  - 0.0001
+k: 1.0
+eta: 0.0
+ell: 0.0
+threshold: 0.36787944117144233
+time_points: 400
+time_max_factor: 3.0
+output_root: results

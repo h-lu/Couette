@@ -1,0 +1,9 @@
+{
+  "dissipation_time_scaling": {
+    "exponent": -0.33777351119203625,
+    "prefactor": 1.387236716162456,
+    "r_squared": 0.9999685433003022
+  },
+  "evidence_level": "numerical benchmark of an exact formula",
+  "maximum_quadrature_relative_error": 1.818989403545876e-16
+}

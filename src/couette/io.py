@@ -1,0 +1,114 @@
+"""Configuration and provenance helpers for reproducible experiments."""
+
+import csv
+import hashlib
+import importlib.metadata
+import json
+import platform
+import subprocess
+import sys
+from collections.abc import Mapping, Sequence
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+
+def load_yaml(path: Path) -> dict[str, Any]:
+    """Load a YAML mapping from ``path``."""
+    with path.open(encoding="utf-8") as stream:
+        loaded = yaml.safe_load(stream)
+    if not isinstance(loaded, dict):
+        raise ValueError(f"configuration {path} must contain a YAML mapping")
+    return loaded
+
+
+def _canonical_json(value: Mapping[str, Any]) -> str:
+    return json.dumps(
+        value,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+    )
+
+
+def config_digest(config: Mapping[str, Any]) -> str:
+    """Return a short SHA-256 digest of a canonical configuration."""
+    payload = _canonical_json(config)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:12]
+
+
+def write_json(path: Path, value: Any) -> None:
+    """Write deterministic, human-readable JSON."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+
+
+def write_csv(
+    path: Path, rows: Sequence[Mapping[str, Any]], fieldnames: Sequence[str]
+) -> None:
+    """Write rows with a fixed, explicit CSV schema."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def prepare_run_directory(
+    output_root: Path, experiment: str, config: Mapping[str, Any]
+) -> Path:
+    """Create a content-addressed result directory and freeze its config."""
+    if not experiment or any(character in experiment for character in "/\\"):
+        raise ValueError("experiment must be a nonempty path-safe name")
+    directory = output_root / experiment / config_digest(config)
+    directory.mkdir(parents=True, exist_ok=True)
+    config_path = directory / "config.json"
+    if config_path.exists():
+        existing = json.loads(config_path.read_text(encoding="utf-8"))
+        if _canonical_json(existing) != _canonical_json(config):
+            raise RuntimeError(f"configuration digest collision at {directory}")
+    else:
+        write_json(config_path, dict(config))
+    return directory
+
+
+def _git_commit(repository_root: Path) -> str:
+    try:
+        completed = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=repository_root,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+    return completed.stdout.strip() or "unknown"
+
+
+def build_metadata(
+    repository_root: Path,
+    config: Mapping[str, Any],
+    invocation: Sequence[str] | None = None,
+) -> dict[str, Any]:
+    """Build a provenance record for a completed experiment."""
+    packages: dict[str, str] = {}
+    for package in ("numpy", "scipy", "matplotlib", "pyyaml"):
+        try:
+            packages[package] = importlib.metadata.version(package)
+        except importlib.metadata.PackageNotFoundError:
+            packages[package] = "unknown"
+    return {
+        "config_digest": config_digest(config),
+        "git_commit": _git_commit(repository_root),
+        "invocation": list(invocation if invocation is not None else sys.argv),
+        "packages": packages,
+        "platform": platform.platform(),
+        "python": platform.python_version(),
+        "timestamp_utc": datetime.now(UTC).isoformat(),
+    }

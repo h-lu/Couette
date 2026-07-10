@@ -303,7 +303,7 @@ git commit -m "feat: add enhanced dissipation diagnostics"
 - Produces: `run_lift_up(config, repository_root)` and `run_enhanced_dissipation(config, repository_root)`, each returning the result directory as `pathlib.Path`.
 - Produces: `couette.cli.main(argv: Sequence[str] | None = None) -> int`.
 
-- [ ] **Step 1: Write I/O, workflow, and CLI tests**
+- [x] **Step 1: Write I/O, workflow, and CLI tests**
 
 ```python
 def test_config_digest_is_order_independent() -> None:
@@ -344,12 +344,12 @@ def test_cli_reports_invalid_configuration(tmp_path: Path, capsys: pytest.Captur
     assert "nu" in capsys.readouterr().err
 ```
 
-- [ ] **Step 2: Confirm that orchestration tests fail**
+- [x] **Step 2: Confirm that orchestration tests fail**
 
 Run: `python -m pytest tests/test_io.py tests/test_workflows.py tests/test_cli.py -q`  
 Expected: collection fails because the orchestration modules do not exist.
 
-- [ ] **Step 3: Implement content-addressed I/O**
+- [x] **Step 3: Implement content-addressed I/O**
 
 Canonicalize configurations with
 
@@ -360,7 +360,7 @@ digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()[:12]
 
 Create results under `<output_root>/<experiment>/<digest>/`, save the canonical configuration as `config.json`, and reject the run if an existing `config.json` differs. Metadata records the UTC timestamp, invocation, Python and package versions, platform, and `git rev-parse HEAD` or `unknown`.
 
-- [ ] **Step 4: Implement both workflows and deterministic figures**
+- [x] **Step 4: Implement both workflows and deterministic figures**
 
 The lift-up workflow scans the configured viscosities with `epsilon = epsilon_factor * nu`, saves all time series and peak diagnostics, fits peak-time and peak-streak power laws, and draws roll/streak curves plus scaling panels.
 
@@ -368,7 +368,7 @@ The enhanced-dissipation workflow computes each threshold time, closed-form/quad
 
 Both workflows save CSV with an explicit header and JSON with sorted keys and two-space indentation. Matplotlib uses the `Agg` backend and each figure is saved as both PNG and PDF.
 
-- [ ] **Step 5: Implement the CLI and reviewed defaults**
+- [x] **Step 5: Implement the CLI and reviewed defaults**
 
 Use `argparse` subcommands with these exact forms:
 
@@ -382,15 +382,15 @@ couette reproduce --all
 
 Default configurations use viscosities `[0.01, 0.003, 0.001, 0.0003, 0.0001]`, 400 time points, `epsilon_factor: 0.2`, `laplacian_eigenvalue: 1.0`, and for the shearing wave `k: 1.0`, `eta: 0.0`, `ell: 0.0`, `threshold: 0.36787944117144233`.
 
-- [ ] **Step 6: Run orchestration tests and reproduce both baselines**
+- [x] **Step 6: Run orchestration tests and reproduce both baselines**
 
 Run: `python -m pytest tests/test_io.py tests/test_workflows.py tests/test_cli.py -q`  
 Expected: all orchestration tests pass.
 
-Run: `python -m couette.cli reproduce --all`  
+Run: `PYTHONPATH=src python -m couette.cli reproduce --all`  
 Expected: prints two absolute content-addressed result directories, each containing CSV, JSON, PNG, and PDF outputs.
 
-- [ ] **Step 7: Commit the reproducibility layer and small baseline outputs**
+- [x] **Step 7: Commit the reproducibility layer and small baseline outputs**
 
 ```bash
 git add src/couette configs Makefile tests results

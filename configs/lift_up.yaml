@@ -1,0 +1,11 @@
+nus:
+  - 0.01
+  - 0.003
+  - 0.001
+  - 0.0003
+  - 0.0001
+epsilon_factor: 0.2
+laplacian_eigenvalue: 1.0
+time_points: 400
+time_max_factor: 3.0
+output_root: results

@@ -1,0 +1,13 @@
+{
+  "evidence_level": "numerical benchmark of an exact formula",
+  "peak_streak_scaling": {
+    "exponent": -5.580607652888939e-17,
+    "prefactor": 0.07357588823428839,
+    "r_squared": 1.0
+  },
+  "peak_time_scaling": {
+    "exponent": -1.0000000000000002,
+    "prefactor": 1.0000000000000029,
+    "r_squared": 1.0
+  }
+}
