@@ -57,6 +57,7 @@ python -m venv .venv
 ```bash
 .venv/bin/python -m pytest -q
 .venv/bin/python -m ruff check .
+.venv/bin/python -m build
 ```
 
 ## 首版可运行内容

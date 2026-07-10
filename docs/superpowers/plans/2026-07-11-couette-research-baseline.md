@@ -501,7 +501,7 @@ git commit -m "docs: establish Couette research program"
 - Consumes: all earlier deliverables.
 - Produces: a clean, reproducible baseline with passing tests, lint, package build, CLI runs, and reviewed generated artifacts.
 
-- [ ] **Step 1: Install the package in an isolated environment**
+- [x] **Step 1: Install the package in an isolated environment**
 
 Run:
 
@@ -513,7 +513,7 @@ python -m venv .venv
 
 Expected: editable installation succeeds with no dependency-resolution errors.
 
-- [ ] **Step 2: Run the complete automated suite**
+- [x] **Step 2: Run the complete automated suite**
 
 Run: `.venv/bin/python -m pytest -q`  
 Expected: all tests pass.
@@ -521,16 +521,16 @@ Expected: all tests pass.
 Run: `.venv/bin/python -m ruff check .`  
 Expected: Ruff reports no errors.
 
-- [ ] **Step 3: Reproduce both default experiments through the installed CLI**
+- [x] **Step 3: Reproduce both default experiments through the installed CLI**
 
 Run: `.venv/bin/couette reproduce --all`  
 Expected: both content-addressed result directories are printed and contain nonempty CSV, JSON, PNG, and PDF files.
 
-- [ ] **Step 4: Inspect generated figures and numerical summaries**
+- [x] **Step 4: Inspect generated figures and numerical summaries**
 
 Confirm visually that axes, legends, scaling reference lines, and Chinese/English text render without clipping. Confirm from `summary.json` that lift-up peak-time exponent is within $10^{-10}$ of $-1$, peak-streak exponent is within $10^{-10}$ of $0$, enhanced-dissipation exponent approaches $-1/3$, and quadrature relative errors are below $10^{-9}$.
 
-- [ ] **Step 5: Run repository hygiene checks**
+- [x] **Step 5: Run repository hygiene checks**
 
 Run: `git diff --check && git status --short`  
 Expected: no whitespace errors; only intentional generated or verification edits appear.
@@ -538,7 +538,7 @@ Expected: no whitespace errors; only intentional generated or verification edits
 Run: `rg -n 'T''BD|T''ODO|F''IXME|utm_source=chat''gpt' README.md docs references CITATION.cff || true`
 Expected: no output.
 
-- [ ] **Step 6: Record verification commands in README and commit fixes**
+- [x] **Step 6: Record verification commands in README and commit fixes**
 
 ```bash
 git add README.md .gitignore src tests docs configs results references pyproject.toml Makefile CITATION.cff LICENSE

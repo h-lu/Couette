@@ -1,18 +1,18 @@
 {
   "config_digest": "e3872b98cdd2",
-  "git_commit": "8319168bb5b9637416a870e68481a298bdcba4b7",
+  "git_commit": "3292e8a22141ddd2793fecdeb66a4b948fe6920f",
   "invocation": [
-    "/Users/wangxq/Documents/Couette/.worktrees/codex-research-baseline/src/couette/cli.py",
+    ".venv/bin/couette",
     "reproduce",
     "--all"
   ],
   "packages": {
-    "matplotlib": "3.10.8",
-    "numpy": "2.2.6",
+    "matplotlib": "3.11.0",
+    "numpy": "2.5.1",
     "pyyaml": "6.0.3",
-    "scipy": "1.16.3"
+    "scipy": "1.18.0"
   },
   "platform": "macOS-26.5-arm64-arm-64bit",
   "python": "3.12.7",
-  "timestamp_utc": "2026-07-10T17:39:03.607274+00:00"
+  "timestamp_utc": "2026-07-10T17:52:43.063883+00:00"
 }
