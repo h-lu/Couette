@@ -51,7 +51,7 @@
 - Produces: `LiftUpModel.roll(times)`, `streak(times)`, `peak_time()`, and `peak_streak()`.
 - All array-valued methods accept an array-like object and return `numpy.ndarray`.
 
-- [ ] **Step 1: Write the model tests**
+- [x] **Step 1: Write the model tests**
 
 ```python
 import numpy as np
@@ -88,12 +88,12 @@ def test_lift_up_rejects_negative_times() -> None:
         model.roll(np.array([-1.0, 0.0]))
 ```
 
-- [ ] **Step 2: Confirm that the tests fail before implementation**
+- [x] **Step 2: Confirm that the tests fail before implementation**
 
 Run: `python -m pytest tests/test_lift_up.py -q`  
 Expected: collection fails because `couette.models.lift_up` does not exist.
 
-- [ ] **Step 3: Add packaging and the minimal exact model**
+- [x] **Step 3: Add packaging and the minimal exact model**
 
 `pyproject.toml` defines Python `>=3.11`, runtime dependencies `numpy`, `scipy`, `matplotlib`, and `pyyaml`, the `couette = "couette.cli:main"` entry point, and development dependencies `pytest` and `ruff`.
 
@@ -150,12 +150,12 @@ class LiftUpModel:
         return p.epsilon / (np.e * p.nu * p.laplacian_eigenvalue)
 ```
 
-- [ ] **Step 4: Run model tests and lint**
+- [x] **Step 4: Run model tests and lint**
 
 Run: `python -m pytest tests/test_lift_up.py -q && python -m ruff check src/couette/models tests/test_lift_up.py`  
 Expected: all lift-up tests pass and Ruff reports no errors.
 
-- [ ] **Step 5: Commit the lift-up model**
+- [x] **Step 5: Commit the lift-up model**
 
 ```bash
 git add pyproject.toml src/couette tests/test_lift_up.py
