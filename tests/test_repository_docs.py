@@ -22,6 +22,8 @@ def test_required_research_documents_exist() -> None:
         "configs/rnl_finite_time_total_optimization.yaml",
         "configs/rnl_scout_finite_time.yaml",
         "configs/rnl_scout_finite_time_refined.yaml",
+        "configs/rnl_scout_finite_time_total.yaml",
+        "configs/rnl_scout_finite_time_total_refined.yaml",
         "configs/rnl_seed_optimization.yaml",
         "configs/rnl_scout_optimized.yaml",
         "configs/time_ordered_streak.yaml",
