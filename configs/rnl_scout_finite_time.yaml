@@ -1,0 +1,30 @@
+nus:
+  - 0.02
+  - 0.01
+  - 0.005
+amplitude_factors:
+  - 1.0
+  - 3.0
+  - 10.0
+  - 30.0
+streamwise_mode: 1
+coordinate_system: sheared
+final_time_factor: 4.0
+time_points: 41
+seed_kind: saved_oblique_pair
+seed_path: results/rnl_finite_time_optimization/a38e67c637ab/finest_seed.npz
+seed_spanwise_mode: 1
+nonmonotonicity_ratio: 1.05
+candidate_regrowth_ratio: 2.0
+candidate_initial_fraction: 0.1
+tail_fraction_tolerance: 0.05
+resolution_amplitude_fraction: 1.0e-6
+discretization:
+  hermite_modes: 64
+  fourier_modes: 3
+  scale: 0.5
+  quadrature_order: 132
+  z_points: 25
+ode_relative_tolerance: 1.0e-9
+ode_absolute_tolerance: 1.0e-14
+output_root: results
