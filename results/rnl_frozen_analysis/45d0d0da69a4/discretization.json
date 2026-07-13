@@ -1,0 +1,32 @@
+{
+  "base": {
+    "fourier_modes": 4,
+    "hermite_modes": 32,
+    "quadrature_order": 68,
+    "reduced_dimension": 567,
+    "scale": 0.5,
+    "z_points": 33
+  },
+  "domain": "(R/Z)_x x R_y x (R/Z)_z",
+  "norm": "exact Bessel H2=(I-Delta) input to coefficient L2 output",
+  "optimal_vectors_coordinate_spaces": {
+    "base_eigenvectors": "base full Hermite-Fourier coefficients",
+    "base_final_vectors": "base reduced solenoidal coordinates",
+    "base_initial_vectors": "base reduced solenoidal coordinates",
+    "base_reduced_numerical_abscissa_vectors": "base reduced solenoidal coordinates",
+    "refined_at_base_peak_final_vectors": "refined reduced solenoidal coordinates",
+    "refined_at_base_peak_initial_vectors": "refined reduced solenoidal coordinates",
+    "refined_eigenvectors": "refined full Hermite-Fourier coefficients",
+    "refined_final_vectors": "refined reduced solenoidal coordinates",
+    "refined_initial_vectors": "refined reduced solenoidal coordinates",
+    "refined_reduced_numerical_abscissa_vectors": "refined reduced solenoidal coordinates"
+  },
+  "refined": {
+    "fourier_modes": 6,
+    "hermite_modes": 48,
+    "quadrature_order": 100,
+    "reduced_dimension": 1235,
+    "scale": 0.5,
+    "z_points": 49
+  }
+}
