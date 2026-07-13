@@ -1,0 +1,55 @@
+{
+  "gradient_audit_step": 1e-05,
+  "initial_seed_path": "results/rnl_seed_optimization/cdea61fe282e/seed.npz",
+  "initial_seed_sha256": "e7a25b1dc45e21295d3006780957056a1fa5b7da40ef41deeca431e7dceb47ea",
+  "levels": [
+    {
+      "fourier_modes": 3,
+      "hermite_modes": 8,
+      "max_iterations": 50,
+      "quadrature_order": 20,
+      "random_restarts": 0,
+      "scale": 0.5,
+      "z_points": 25
+    }
+  ],
+  "nu": 0.01,
+  "ode_absolute_tolerance": 1e-12,
+  "ode_relative_tolerance": 1e-09,
+  "random_seed": 6417,
+  "spanwise_mode": 1,
+  "streamwise_mode": 1,
+  "tail_modes": 4,
+  "target_kind": "roll_lift_up_streak",
+  "target_time_factor": 1.0,
+  "transfer_discretizations": [
+    {
+      "fourier_modes": 3,
+      "hermite_modes": 12,
+      "quadrature_order": 28,
+      "scale": 0.5,
+      "z_points": 25
+    },
+    {
+      "fourier_modes": 3,
+      "hermite_modes": 16,
+      "quadrature_order": 36,
+      "scale": 0.5,
+      "z_points": 25
+    },
+    {
+      "fourier_modes": 3,
+      "hermite_modes": 24,
+      "quadrature_order": 52,
+      "scale": 0.5,
+      "z_points": 25
+    },
+    {
+      "fourier_modes": 3,
+      "hermite_modes": 32,
+      "quadrature_order": 68,
+      "scale": 0.5,
+      "z_points": 25
+    }
+  ]
+}

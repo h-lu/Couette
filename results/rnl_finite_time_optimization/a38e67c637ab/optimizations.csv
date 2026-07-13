@@ -1,0 +1,3 @@
+level,hermite_modes,start_kind,initial_streak_l2,final_streak_l2,improvement_over_start,optimizer_success,optimizer_iterations,optimizer_function_evaluations,optimizer_message
+0,8,gaussian,5.367143609015606e-06,4.0105807087952e-05,7.472467668013053,True,47,63,CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH
+0,8,saved,3.760003001903695e-05,4.010580708784536e-05,1.0666429539428486,True,27,30,CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH

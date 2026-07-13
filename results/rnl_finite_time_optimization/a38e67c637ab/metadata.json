@@ -1,0 +1,21 @@
+{
+  "config_digest": "a38e67c637ab",
+  "git_commit": "bc376be85ca785c4b6c0fa00e786f846a74ef3dd",
+  "git_worktree_dirty": false,
+  "invocation": [
+    "/home/hblu/couette-codex/repo-bc376be/src/couette/cli.py",
+    "rnl-finite-time-optimize",
+    "--config",
+    "configs/rnl_finite_time_optimization.yaml"
+  ],
+  "packages": {
+    "matplotlib": "3.11.0",
+    "numpy": "2.5.1",
+    "pyyaml": "6.0.3",
+    "scipy": "1.18.0"
+  },
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.12.12",
+  "source_tree_sha256": "b478d5dbc32b5df59eadf0b5dfb835c413f40adf72864bf27cfd695ff11b9d8d",
+  "timestamp_utc": "2026-07-13T06:40:53.396985+00:00"
+}
