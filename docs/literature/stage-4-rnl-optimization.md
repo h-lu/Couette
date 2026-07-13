@@ -22,11 +22,63 @@ wave 对 mean roll--streak 的 Reynolds-stress 反馈。
 | Li--Masmoudi--Zhao (2024), Thm. 1.1 | 二维临界涡度空间中，在动态 Couette 邻域构造非线性瞬态增长 | 提供 time-dependent propagator 下界与 bootstrap 模板 | C3：模型不同，不能直接复用结论 |
 | Li--Zhao (2025), Thm. 1.1 | 二维无边界热演化 shear 穿过 embedded mode 并进入 Rayleigh 不稳定 | 两尺度 profile 与临界波数 continuation 可用于 shape design | C3：论文没有所需 nonlinear wave growth |
 | Rabin--Caulfield--Kerswell (2012) | 有壁 Couette 的全 Navier--Stokes direct--adjoint minimal seed | 说明 nonlinear optimal 不等于线性 optimal | C2：数值方法可信，范数与区域不匹配 |
+| Duguet--Brandt--Larsson (2010), §§III--IV | 有壁 Couette 中 \((1,\pm1)\) 等幅 oblique pair 是二模子空间局部最优，差频生成 \((0,2)\) roll；加入第三模只改善约 \(2\%\) | 支持 \(\beta=\pm1\) reflection 子空间和多启动搜索 | C3：对称与选择律已核；有限盒 \(L^2\) 阈值不能迁移 |
 | Duguet et al. (2013) | 有壁有限盒中得到经验 \(E_c\sim125\,{\rm Re}^{-2.7}\) | 给出 Orr→oblique interaction→roll→streak→breakdown 路线 | C2：有限 \(Re\) 数值标度，不是定理 |
+| Alizard (2020) | 单流向模 RNL 能近似有壁 Couette 的 oblique-wave 与 streamwise-vortex 两条数值路径 | 支持先用单模闭合筛选 wave→mean 反馈 | C3：RNL 方程已核；仍是有壁动能阈值 |
 | Alizard et al. (2021), §§2--4, App. A | 单个非零流向模的 RNL direct--adjoint 优化，经验 \(e_c\sim148\,{\rm Re}^{-2.654}\) | 与本仓库固定 \(\alpha\) 离散几乎同构，保留缺失的 wave→mean 反馈 | C3：方程和优化合同已核；阈值仍是有壁能量数值 |
+| Božić--Dwivedi--Jovanović (2026), §III, App. C | 单位 \(L^2\) 谐波 forcing 下，oblique response 的二次作用生成 steady streak；用主 resolvent 输入初始化四次非凸优化 | 与当前瞬时 Reynolds-forcing 目标最接近的优化蓝图 | C3：目标结构已核；Poiseuille、外力、resolvent 和范数均不同 |
 | Reddy et al. (1998) | 有壁 streak 的 modal/nonmodal 二次增长计算 | 表明最大 streak 能量不等于最危险的 breakdown profile | C2：物理筛选原则，不是无壁 PDE 上界 |
 
 这里的 C3 表示已经理解到方程/定理块和依赖层级；不表示形式验证。
+
+## Oblique-pair 对称与当前四次目标
+
+Duguet--Brandt--Larsson 的 pure oblique-wave 路径从 \((1,1)\) 与
+\((1,-1)\) 等幅模出发，其差频
+
+\[
+(1,1)-(1,-1)=(0,2)
+\]
+
+生成 streamwise-independent roll。对固定 \(+\alpha\) 的复 wave envelope，纯
+spanwise reflection 正确写成
+
+\[
+q_{-\beta}=\operatorname{diag}(1,1,-1)q_{+\beta},
+\]
+
+不取复共轭；完整实值条件联系的是
+\((-\alpha,-\beta)\) 与 \((+\alpha,+\beta)\)。这说明当前 \(\beta=\pm1\)
+约束是有文献依据的自然搜索子空间，但不证明全局最大值属于该子空间；后续仍需 unrestricted
+spanwise 搜索作对照。
+
+当前有限维目标为
+
+\[
+\max_{q^*M_{H^2}q=1}
+\left\|P_{\rm roll}\left[-\nabla\cdot
+\langle u'(q)\otimes u'(q)\rangle_x\right]\right\|_2^2.
+\]
+
+Reynolds forcing 对 \(q\) 二次，所以目标四次且非凸。Božić--Dwivedi--Jovanović
+在有壁 Poiseuille 中处理了相邻结构：一阶 oblique response 二次生成 steady streak，并以
+principal resolvent input 初始化梯度迭代。当前实现因此采用 exact-\(H^2\) 白化球面上的
+Gaussian、跨分辨率 transfer 与随机多启动 L-BFGS；所得数值只能称为已达到的有限维下界，
+不能称为全局最优。
+
+还可从对偶范数推导一个后续交叉验证算法。令 \(F(q)\) 为 projected roll forcing，则固定
+单位 roll test field \(\psi\) 时，
+\(\operatorname{Re}\langle\psi,F(q)\rangle=q^*A(\psi)q\) 是 Hermitian
+二次型。交替更新
+
+\[
+\psi=\frac{F(q)}{\|F(q)\|_2},
+\qquad
+A(\psi)q=\lambda M_{H^2}q
+\]
+
+会在每个子问题精确求最大值时使目标不下降。这个交替结构是针对当前目标的推导，不是上述论文
+已经证明的本问题定理；即使迭代收敛，也至多得到坐标驻点，不保证全局最优。
 
 ## Alizard 等人的最小 RNL 合同
 
@@ -110,6 +162,10 @@ mean--wave 能量交换出现约 \(2.7\%\) 相对缺陷。阶段 3 的 legacy �
 
 - [Alizard et al., HAL 全文](https://hal.science/hal-02972434)
 - [Alizard et al., published DOI](https://doi.org/10.1016/j.euromechflu.2020.10.004)
+- [Alizard 2020 RNL article](https://comptes-rendus.academie-sciences.fr/mecanique/articles/10.5802/crmeca.55/)
+- [Božić--Dwivedi--Jovanović, arXiv](https://arxiv.org/abs/2602.09137)
+- [Božić--Dwivedi--Jovanović, APS](https://doi.org/10.1103/sgrw-g148)
+- [Duguet--Brandt--Larsson, author PDF](https://perso.limsi.fr/duguet/publis/LUCA.pdf)
 - [Duguet et al., published DOI](https://doi.org/10.1063/1.4817328)
 - [Rabin et al., arXiv](https://arxiv.org/abs/1111.6654)
 - [BGM I, arXiv](https://arxiv.org/abs/1506.03720)

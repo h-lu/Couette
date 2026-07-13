@@ -18,8 +18,11 @@
 | Wang–Gibson–Waleffe (2007) | 数值相干结构 | lower branch 呈现强 streak、弱 roll 与临界层 wave | 支持 vortex–wave 图景 | 相干结构距 Couette 并非 $O(\nu)$ |
 | Schneider et al. (2008) | 数值 edge tracking | 层流–湍流边界与 edge state | 状态空间组织证据 | 有限 Reynolds 数与有限计算盒 |
 | Rabin–Caulfield–Kerswell (2012) | 非线性优化 | minimal seed 与线性最优扰动不同 | 初值优化路线 | 常用能量范数，不能直接比较 $H^2$ 指数 |
+| Duguet–Brandt–Larsson (2010) | 有壁有限盒、低维 nonlinear optimization | 等幅 $(1,\pm1)$ oblique pair 在二模子空间局部最优，并以差频生成 $(0,2)$ roll | 固定当前 reflection 子空间与多启动纪律 | $Re=400$ 的 $L^2$ 数值局部最优，不是全局或无壁结论 |
 | Duguet et al. (2013) | 有壁有限盒、full NS 非线性优化 | 经验能量阈值 $E_c\sim125Re^{-2.7}$，路线包含 Orr、oblique interaction、lift-up 与 streak breakdown | 给出联合 wave--mean 优化的机制顺序 | 有限 $Re$ 的 $L^2$ 数值拟合，不是无壁 $H^2$ 上界 |
+| Alizard (2020) | 有壁有限盒、单流向模 RNL | RNL 近似 oblique-wave 与 streamwise-vortex 两条 Couette 路径 | 单模 wave→mean 前向模型依据 | 阈值、区域与范数不匹配 |
 | Alizard et al. (2021) | 有壁有限盒、单流向模 RNL | wave Reynolds stress 生成 mean roll/streak；经验 $e_c\sim148Re^{-2.654}$ | 与当前固定流向模架构最接近的非线性下一模型 | 丢弃高谐波，且区域、范数与判据均不同 |
+| Božić–Dwivedi–Jovanović (2026) | 有壁 Poiseuille、弱非线性 resolvent | oblique waves 二次生成 steady streak，并用奇异输入初始化四次优化 | 当前瞬时 roll-forcing 四次目标的最近方法先例 | 外加谐波 forcing、$L^2$ 与 steady resolvent，不能迁移常数 |
 
 ## 证据结论
 
@@ -44,3 +47,6 @@ $O(\nu)$ 稳定端；定理复用资产见
 - [Bian–Grenier–Masmoudi–Zhao](https://arxiv.org/abs/2409.00307)
 - [Chapman, JFM](https://doi.org/10.1017/S0022112001006255)
 - [Waleffe, Physics of Fluids](https://doi.org/10.1063/1.869185)
+- [Božić–Dwivedi–Jovanović, arXiv](https://arxiv.org/abs/2602.09137)
+- [Duguet–Brandt–Larsson, author PDF](https://perso.limsi.fr/duguet/publis/LUCA.pdf)
+- [Alizard 2020 RNL article](https://doi.org/10.5802/crmeca.55)
