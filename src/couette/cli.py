@@ -12,6 +12,7 @@ from couette.experiments.nonmodal_streak import run_nonmodal_streak
 from couette.experiments.rnl_finite_time_optimization import (
     run_rnl_finite_time_optimization,
 )
+from couette.experiments.rnl_frozen_analysis import run_rnl_frozen_analysis
 from couette.experiments.rnl_scout import run_rnl_scout
 from couette.experiments.rnl_seed_optimization import (
     run_rnl_seed_optimization,
@@ -29,6 +30,7 @@ def _parser() -> argparse.ArgumentParser:
         "frozen-streak",
         "nonmodal-streak",
         "rnl-finite-time-optimize",
+        "rnl-frozen-analyze",
         "rnl-seed-optimize",
         "rnl-scout",
         "time-ordered-streak",
@@ -69,6 +71,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(result)
         elif arguments.command == "rnl-finite-time-optimize":
             result = run_rnl_finite_time_optimization(
+                load_yaml(arguments.config), repository_root
+            )
+            print(result)
+        elif arguments.command == "rnl-frozen-analyze":
+            result = run_rnl_frozen_analysis(
                 load_yaml(arguments.config), repository_root
             )
             print(result)

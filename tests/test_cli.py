@@ -71,3 +71,32 @@ def test_cli_runs_small_finite_time_seed_optimization(
     assert result_path.is_dir()
     assert (result_path / "seed.npz").is_file()
     assert (result_path / "summary.json").is_file()
+
+
+def test_cli_routes_rnl_frozen_analysis_configuration(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    config = tmp_path / "rnl_frozen_analysis.json"
+    config.write_text('{"amplitude_factor": 30.0}\n', encoding="utf-8")
+    expected = tmp_path / "analysis"
+    expected.mkdir()
+    received: dict[str, object] = {}
+
+    def fake_runner(configuration: dict[str, object], root: Path) -> Path:
+        received["configuration"] = configuration
+        received["root"] = root
+        return expected
+
+    monkeypatch.setattr(
+        "couette.cli.run_rnl_frozen_analysis",
+        fake_runner,
+    )
+
+    assert main(["rnl-frozen-analyze", "--config", str(config)]) == 0
+    assert Path(capsys.readouterr().out.strip()) == expected
+    assert received == {
+        "configuration": {"amplitude_factor": 30.0},
+        "root": Path.cwd(),
+    }

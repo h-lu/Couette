@@ -7,6 +7,7 @@ from couette.experiments.nonmodal_streak import run_nonmodal_streak
 from couette.experiments.rnl_finite_time_optimization import (
     run_rnl_finite_time_optimization,
 )
+from couette.experiments.rnl_frozen_analysis import run_rnl_frozen_analysis
 from couette.experiments.rnl_scout import run_rnl_scout
 from couette.experiments.rnl_seed_optimization import (
     run_rnl_seed_optimization,
@@ -23,6 +24,7 @@ __all__ = [
     "run_lift_up",
     "run_nonmodal_streak",
     "run_rnl_finite_time_optimization",
+    "run_rnl_frozen_analysis",
     "run_rnl_seed_optimization",
     "run_rnl_scout",
     "run_time_ordered_streak",
