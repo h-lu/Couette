@@ -1,0 +1,55 @@
+{
+  "gradient_audit_step": 1e-05,
+  "initial_seed_path": "results/rnl_finite_time_optimization/a38e67c637ab/finest_seed.npz",
+  "initial_seed_sha256": "f63e9abddad49b83722ba1c107e8980e064a2f9002e0b87c85cf6df558374f2c",
+  "levels": [
+    {
+      "fourier_modes": 3,
+      "hermite_modes": 8,
+      "max_iterations": 50,
+      "quadrature_order": 20,
+      "random_restarts": 0,
+      "scale": 0.5,
+      "z_points": 25
+    }
+  ],
+  "nu": 0.01,
+  "ode_absolute_tolerance": 1e-12,
+  "ode_relative_tolerance": 1e-09,
+  "random_seed": 7417,
+  "spanwise_mode": 1,
+  "streamwise_mode": 1,
+  "tail_modes": 4,
+  "target_kind": "total_beta_doubled_streak",
+  "target_time_factor": 1.0,
+  "transfer_discretizations": [
+    {
+      "fourier_modes": 3,
+      "hermite_modes": 12,
+      "quadrature_order": 28,
+      "scale": 0.5,
+      "z_points": 25
+    },
+    {
+      "fourier_modes": 3,
+      "hermite_modes": 16,
+      "quadrature_order": 36,
+      "scale": 0.5,
+      "z_points": 25
+    },
+    {
+      "fourier_modes": 3,
+      "hermite_modes": 24,
+      "quadrature_order": 52,
+      "scale": 0.5,
+      "z_points": 25
+    },
+    {
+      "fourier_modes": 3,
+      "hermite_modes": 32,
+      "quadrature_order": 68,
+      "scale": 0.5,
+      "z_points": 25
+    }
+  ]
+}
