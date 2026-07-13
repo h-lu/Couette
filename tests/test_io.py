@@ -1,7 +1,13 @@
 import json
 from pathlib import Path
 
-from couette.io import build_metadata, config_digest, load_yaml, prepare_run_directory
+from couette.io import (
+    build_metadata,
+    config_digest,
+    load_yaml,
+    prepare_run_directory,
+    write_csv,
+)
 
 
 def test_config_digest_is_order_independent() -> None:
@@ -65,3 +71,9 @@ def test_prepare_run_directory_rejects_source_mismatch(tmp_path: Path) -> None:
         assert "source tree differs" in str(error)
     else:
         raise AssertionError("source-mismatched result reuse should be rejected")
+
+
+def test_write_csv_uses_repository_newlines(tmp_path: Path) -> None:
+    path = tmp_path / "table.csv"
+    write_csv(path, [{"a": 1, "b": 2}], ("a", "b"))
+    assert path.read_bytes() == b"a,b\n1,2\n"

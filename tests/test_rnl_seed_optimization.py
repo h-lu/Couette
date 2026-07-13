@@ -43,6 +43,17 @@ def test_oblique_pair_is_unit_h2_solenoidal_and_forces_doubled_mode() -> None:
     assert diagnostics.mean_reality_defect < 1e-12
 
 
+def test_random_oblique_pair_has_exact_contracts() -> None:
+    problem = _problem()
+    vector = np.random.default_rng(28).normal(size=problem.real_dimension)
+    diagnostics = problem.diagnostics(vector)
+
+    assert diagnostics.h2 == pytest.approx(1.0)
+    assert diagnostics.relative_divergence < 1e-12
+    assert diagnostics.doubled_mode_fraction == pytest.approx(1.0, abs=1e-12)
+    assert diagnostics.mean_reality_defect < 1e-12
+
+
 def test_vector_transfer_preserves_exact_h2() -> None:
     source = _problem()
     vector = source.gaussian_vector()
@@ -95,6 +106,7 @@ def test_seed_optimization_writes_auditable_artifacts(tmp_path: Path) -> None:
 
     expected = {
         "config.json",
+        "finest_seed.npz",
         "levels.csv",
         "metadata.json",
         "optimizations.csv",
@@ -105,9 +117,29 @@ def test_seed_optimization_writes_auditable_artifacts(tmp_path: Path) -> None:
     assert expected <= {path.name for path in result.iterdir()}
     summary = json.loads((result / "summary.json").read_text(encoding="utf-8"))
     assert summary["final_optimized_kappa"] >= 0.0
-    assert summary["finest_improvement_over_gaussian"] > 0.0
+    assert summary["finest_improvement_over_gaussian"] >= 1.0 - 1e-12
     assert summary["all_levels"][0]["h2"] == pytest.approx(1.0)
     assert summary["transfers"][0]["relative_divergence"] < 1e-12
+
+
+def test_seed_optimization_rejects_fractional_discretization(
+    tmp_path: Path,
+) -> None:
+    config = {
+        "streamwise_mode": 1,
+        "spanwise_mode": 1,
+        "levels": [
+            {
+                "hermite_modes": 4.5,
+                "fourier_modes": 3,
+                "screening_samples": 0,
+                "random_restarts": 0,
+            }
+        ],
+        "output_root": str(tmp_path),
+    }
+    with pytest.raises(ValueError, match="hermite_modes"):
+        run_rnl_seed_optimization(config, Path.cwd())
 
 
 def test_oblique_pair_rejects_missing_doubled_mode() -> None:

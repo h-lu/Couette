@@ -41,16 +41,28 @@ def _nonzero_integer(value: Any, name: str) -> int:
 def _discretization(raw: Any) -> HermiteFourierDiscretization:
     if not isinstance(raw, dict):
         raise ValueError("each discretization must be a mapping")
+    quadrature_order = raw.get("quadrature_order")
+    z_points = raw.get("z_points")
     return HermiteFourierDiscretization(
-        hermite_modes=int(raw["hermite_modes"]),
-        fourier_modes=int(raw["fourier_modes"]),
+        hermite_modes=_integer(
+            raw.get("hermite_modes"), "hermite_modes", minimum=2
+        ),
+        fourier_modes=_integer(
+            raw.get("fourier_modes"), "fourier_modes"
+        ),
         scale=float(raw.get("scale", 1.0)),
         quadrature_order=(
             None
-            if raw.get("quadrature_order") is None
-            else int(raw["quadrature_order"])
+            if quadrature_order is None
+            else _integer(
+                quadrature_order, "quadrature_order", minimum=1
+            )
         ),
-        z_points=None if raw.get("z_points") is None else int(raw["z_points"]),
+        z_points=(
+            None
+            if z_points is None
+            else _integer(z_points, "z_points", minimum=1)
+        ),
     )
 
 
@@ -367,16 +379,18 @@ def run_rnl_seed_optimization(
             )
         )
     transfer_discretizations = [_discretization(raw) for raw in transfers_raw]
+    transfer_previous_modes = previous_modes
     for discretization in transfer_discretizations:
-        if discretization.hermite_modes < previous_modes:
+        if discretization.hermite_modes <= transfer_previous_modes:
             raise ValueError(
-                "transfer Hermite truncations cannot be smaller than the "
-                "final optimization level"
+                "transfer Hermite truncations must strictly increase beyond "
+                "the final optimization level"
             )
         if discretization.scale != scale:
             raise ValueError(
                 "transfer discretizations must preserve the optimization scale"
             )
+        transfer_previous_modes = discretization.hermite_modes
 
     run_config = {key: value for key, value in config.items() if key != "output_root"}
     metadata = build_metadata(repository_root, run_config)
@@ -515,6 +529,8 @@ def run_rnl_seed_optimization(
         raise RuntimeError("optimization levels produced no seed")
     final_wave = final_problem.wave_from_vector(best_vector)
     transfer_rows: list[dict[str, Any]] = []
+    finest_problem = final_problem
+    finest_vector = best_vector
     for transfer_index, discretization in enumerate(transfer_discretizations):
         problem = _problem(
             discretization, streamwise_mode, spanwise_mode, tail_modes
@@ -540,6 +556,8 @@ def run_rnl_seed_optimization(
                 **_diagnostic_row(diagnostics),
             }
         )
+        finest_problem = problem
+        finest_vector = vector
 
     np.savez_compressed(
         directory / "seed.npz",
@@ -556,6 +574,26 @@ def run_rnl_seed_optimization(
             [final_problem.model.discretization.fourier_modes]
         ),
         scale=np.array([final_problem.model.discretization.scale]),
+    )
+    finest_wave = finest_problem.wave_from_vector(finest_vector)
+    np.savez_compressed(
+        directory / "finest_seed.npz",
+        positive_oblique=finest_wave[finest_problem.positive_index],
+        unit_wave=finest_wave,
+        z_mode_numbers=finest_problem.model.discretization.z_mode_numbers,
+        streamwise_wavenumber=np.array([finest_problem.model.alpha]),
+        streamwise_mode=np.array([streamwise_mode]),
+        spanwise_mode=np.array([spanwise_mode]),
+        hermite_modes=np.array(
+            [finest_problem.model.discretization.hermite_modes]
+        ),
+        fourier_modes=np.array(
+            [finest_problem.model.discretization.fourier_modes]
+        ),
+        scale=np.array([finest_problem.model.discretization.scale]),
+        source_optimized_hermite_modes=np.array(
+            [final_problem.model.discretization.hermite_modes]
+        ),
     )
     write_csv(
         directory / "optimizations.csv",
@@ -595,6 +633,8 @@ def run_rnl_seed_optimization(
                 "not claimed; deterministic Gaussian, transfer, and seeded "
                 "random multistarts only"
             ),
+            "optimized_seed_file": "seed.npz",
+            "finest_transferred_seed_file": "finest_seed.npz",
             "streamwise_mode": streamwise_mode,
             "spanwise_mode": spanwise_mode,
             "final_optimized_kappa": final["kappa"],
