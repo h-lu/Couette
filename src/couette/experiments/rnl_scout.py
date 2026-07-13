@@ -1,0 +1,388 @@
+"""Reproducible wave-only mechanism scout for the single-mode RNL model."""
+
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from couette.io import build_metadata, prepare_run_directory, write_csv, write_json
+from couette.models.rnl import (
+    RNLParameters,
+    RNLState,
+    SingleStreamwiseModeRNL,
+    integrate_rnl,
+)
+from couette.numerics.hermite import HermiteFourierDiscretization
+
+
+def _positive_values(config: dict[str, Any], key: str) -> np.ndarray:
+    raw = config.get(key)
+    if not isinstance(raw, list) or not raw:
+        raise ValueError(f"{key} must be a nonempty list")
+    values = np.asarray(raw, dtype=float)
+    if not np.all(np.isfinite(values)) or np.any(values <= 0.0):
+        raise ValueError(f"all {key} values must be finite and positive")
+    return values
+
+
+def _discretization(config: dict[str, Any]) -> HermiteFourierDiscretization:
+    raw = config.get("discretization")
+    if not isinstance(raw, dict):
+        raise ValueError("discretization must be a mapping")
+    return HermiteFourierDiscretization(
+        hermite_modes=int(raw["hermite_modes"]),
+        fourier_modes=int(raw["fourier_modes"]),
+        scale=float(raw.get("scale", 1.0)),
+        quadrature_order=(
+            None
+            if raw.get("quadrature_order") is None
+            else int(raw["quadrature_order"])
+        ),
+        z_points=None if raw.get("z_points") is None else int(raw["z_points"]),
+    )
+
+
+def _relative_divergence(
+    space: Any, coefficients: np.ndarray
+) -> float:
+    return float(
+        np.linalg.norm(space.divergence(coefficients))
+        / max(float(np.linalg.norm(coefficients)), 1e-300)
+    )
+
+
+def _interaction_exchange_defect(
+    model: SingleStreamwiseModeRNL, state: RNLState
+) -> float:
+    mean_rate = model.mean_space.project(
+        -model.reynolds_stress_divergence(state.wave)
+    )
+    wave_rate = model.wave_space.project(
+        -model.mean_gradient_coupling(state.mean, state.wave)
+    )
+    mean_transfer = float(np.vdot(state.mean, mean_rate).real)
+    wave_transfer = float(np.vdot(state.wave, wave_rate).real)
+    scale = max(abs(mean_transfer), abs(wave_transfer), 1e-300)
+    return abs(mean_transfer + wave_transfer) / scale
+
+
+def _component_l2(coefficients: np.ndarray, components: tuple[int, ...]) -> float:
+    return float(np.linalg.norm(coefficients[:, components, :]))
+
+
+def _tensor_tail_fraction(coefficients: np.ndarray) -> float:
+    total = float(np.vdot(coefficients, coefficients).real)
+    if total == 0.0:
+        return 0.0
+    mask = np.zeros(coefficients.shape, dtype=bool)
+    mask[:, :, -min(2, coefficients.shape[2]) :] = True
+    if coefficients.shape[0] > 1:
+        mask[0] = True
+        mask[-1] = True
+    return float(np.vdot(coefficients[mask], coefficients[mask]).real / total)
+
+
+def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
+    """Run a deterministic projected-random wave-only RNL mechanism scout."""
+    nus = _positive_values(config, "nus")
+    amplitude_factors = _positive_values(config, "amplitude_factors")
+    streamwise_mode = config.get("streamwise_mode")
+    final_time_factor = float(config["final_time_factor"])
+    time_points = int(config["time_points"])
+    random_seed = int(config.get("random_seed", 0))
+    seed_hermite_decay = float(config.get("seed_hermite_decay", 1.5))
+    seed_spanwise_mode = int(config.get("seed_spanwise_mode", 1))
+    nonmonotonicity_ratio = float(config.get("nonmonotonicity_ratio", 1.05))
+    candidate_regrowth_ratio = float(config.get("candidate_regrowth_ratio", 2.0))
+    candidate_initial_fraction = float(config.get("candidate_initial_fraction", 0.1))
+    relative_tolerance = float(config.get("ode_relative_tolerance", 1e-9))
+    absolute_tolerance = float(config.get("ode_absolute_tolerance", 1e-11))
+    if not np.isfinite(final_time_factor) or final_time_factor <= 0.0:
+        raise ValueError("final_time_factor must be finite and positive")
+    if time_points < 2:
+        raise ValueError("time_points must be at least two")
+    if (
+        not np.isfinite(seed_hermite_decay)
+        or seed_hermite_decay < 0.0
+    ):
+        raise ValueError("seed Hermite decay must be finite and nonnegative")
+    if not np.isfinite(nonmonotonicity_ratio) or nonmonotonicity_ratio <= 1.0:
+        raise ValueError("nonmonotonicity_ratio must be finite and exceed one")
+    if not np.isfinite(candidate_regrowth_ratio) or candidate_regrowth_ratio <= 1.0:
+        raise ValueError("candidate_regrowth_ratio must be finite and exceed one")
+    if (
+        not np.isfinite(candidate_initial_fraction)
+        or not 0.0 < candidate_initial_fraction <= 1.0
+    ):
+        raise ValueError("candidate_initial_fraction must lie in (0, 1]")
+    discretization = _discretization(config)
+    if (
+        seed_spanwise_mode == 0
+        or 2 * abs(seed_spanwise_mode) >= discretization.fourier_modes
+    ):
+        raise ValueError(
+            "seed_spanwise_mode must be nonzero and its doubled Reynolds-stress "
+            "mode must lie strictly inside the Fourier truncation"
+        )
+
+    run_config = {key: value for key, value in config.items() if key != "output_root"}
+    metadata = build_metadata(repository_root, run_config)
+    output_root = Path(config.get("output_root", "results"))
+    if not output_root.is_absolute():
+        output_root = repository_root / output_root
+    directory = prepare_run_directory(
+        output_root,
+        "rnl_scout",
+        run_config,
+        source_tree_sha256=str(metadata["source_tree_sha256"]),
+    )
+
+    reference_model = SingleStreamwiseModeRNL(
+        RNLParameters(
+            float(nus[0]),
+            streamwise_mode,
+            final_time_factor
+            * (float(nus[0]) * (2.0 * np.pi * streamwise_mode) ** 2)
+            ** (-1.0 / 3.0),
+            relative_tolerance,
+            absolute_tolerance,
+        ),
+        discretization,
+    )
+    rng = np.random.default_rng(random_seed)
+    raw_wave = np.zeros(reference_model.tensor_shape, dtype=complex)
+    positive_oblique = rng.normal(
+        size=(3, discretization.hermite_modes)
+    ) + 1j * rng.normal(size=(3, discretization.hermite_modes))
+    positive_oblique *= np.exp(
+        -seed_hermite_decay
+        * np.arange(discretization.hermite_modes, dtype=float)[None, :]
+    )
+    positive_index = int(
+        np.flatnonzero(discretization.z_mode_numbers == seed_spanwise_mode)[0]
+    )
+    negative_index = int(
+        np.flatnonzero(discretization.z_mode_numbers == -seed_spanwise_mode)[0]
+    )
+    raw_wave[positive_index] = positive_oblique
+    raw_wave[negative_index] = positive_oblique
+    raw_wave[negative_index, 2] *= -1.0
+    zero_mean = np.zeros(reference_model.tensor_shape, dtype=complex)
+    unit_state = reference_model.normalize_joint_h2(
+        RNLState(mean=zero_mean, wave=raw_wave), 1.0
+    )
+    unit_mean_forcing = reference_model.mean_space.project(
+        -reference_model.reynolds_stress_divergence(unit_state.wave)
+    )
+    np.savez_compressed(
+        directory / "seed.npz",
+        unit_wave=unit_state.wave,
+        z_mode_numbers=discretization.z_mode_numbers,
+        streamwise_wavenumber=np.array([reference_model.alpha]),
+        seed_spanwise_mode=np.array([seed_spanwise_mode]),
+    )
+
+    series_rows: list[dict[str, float]] = []
+    summaries: list[dict[str, float | bool]] = []
+    for nu in nus:
+        enhanced_dissipation_time = (
+            float(nu) * reference_model.alpha**2
+        ) ** (-1.0 / 3.0)
+        final_time = final_time_factor * enhanced_dissipation_time
+        model = SingleStreamwiseModeRNL(
+            RNLParameters(
+                float(nu),
+                streamwise_mode,
+                final_time,
+                relative_tolerance,
+                absolute_tolerance,
+            ),
+            discretization,
+        )
+        times = np.linspace(0.0, final_time, time_points)
+        for amplitude_factor in amplitude_factors:
+            initial_state = RNLState(
+                mean=np.zeros(model.tensor_shape, dtype=complex),
+                wave=float(amplitude_factor * nu) * unit_state.wave,
+            )
+            trajectory = integrate_rnl(model, initial_state)
+            run_rows: list[dict[str, float]] = []
+            for time in times:
+                state = trajectory.evaluate(float(time))
+                l2 = model.l2_breakdown(state)
+                h2 = model.h2_breakdown(state)
+                row = {
+                    "nu": float(nu),
+                    "amplitude_factor": float(amplitude_factor),
+                    "time": float(time),
+                    "enhanced_dissipation_units": float(
+                        time / enhanced_dissipation_time
+                    ),
+                    "mean_l2": l2.mean,
+                    "streak_l2": _component_l2(state.mean, (0,)),
+                    "roll_l2": _component_l2(state.mean, (1, 2)),
+                    "wave_l2": l2.wave,
+                    "total_l2": l2.total,
+                    "mean_h2": h2.mean,
+                    "wave_h2": h2.wave,
+                    "total_h2": h2.total,
+                    "mean_divergence_defect": _relative_divergence(
+                        model.mean_space, state.mean
+                    ),
+                    "wave_divergence_defect": _relative_divergence(
+                        model.wave_space, state.wave
+                    ),
+                    "mean_reality_defect": model.real_symmetry_defect(state.mean),
+                    "interaction_exchange_defect": _interaction_exchange_defect(
+                        model, state
+                    ),
+                    "mean_tail_fraction": _tensor_tail_fraction(state.mean),
+                    "wave_tail_fraction": _tensor_tail_fraction(state.wave),
+                }
+                series_rows.append(row)
+                run_rows.append(row)
+
+            wave_values = np.asarray([row["wave_l2"] for row in run_rows])
+            streak_values = np.asarray([row["streak_l2"] for row in run_rows])
+            roll_values = np.asarray([row["roll_l2"] for row in run_rows])
+            minimum_index = int(np.argmin(wave_values))
+            late_index = minimum_index + int(np.argmax(wave_values[minimum_index:]))
+            streak_index = int(np.argmax(streak_values))
+            roll_index = int(np.argmax(roll_values))
+            joint_values = streak_values * wave_values
+            joint_index = int(np.argmax(joint_values))
+            late_from_minimum = float(
+                wave_values[late_index]
+                / max(wave_values[minimum_index], 1e-300)
+            )
+            late_from_initial = float(
+                wave_values[late_index] / max(wave_values[0], 1e-300)
+            )
+            minimum_is_interior = 0 < minimum_index < time_points - 1
+            summaries.append(
+                {
+                    "nu": float(nu),
+                    "amplitude_factor": float(amplitude_factor),
+                    "initial_h2_over_nu": float(amplitude_factor),
+                    "initial_h2": model.h2_breakdown(initial_state).total,
+                    "initial_wave_l2": float(wave_values[0]),
+                    "initial_h2_l2_ratio": float(
+                        model.h2_breakdown(initial_state).total
+                        / max(wave_values[0], 1e-300)
+                    ),
+                    "minimum_wave_l2": float(wave_values[minimum_index]),
+                    "minimum_wave_time": float(times[minimum_index]),
+                    "wave_minimum_is_interior": bool(minimum_is_interior),
+                    "wave_minimum_on_final_boundary": bool(
+                        minimum_index == time_points - 1
+                    ),
+                    "late_peak_wave_l2": float(wave_values[late_index]),
+                    "late_peak_wave_time": float(times[late_index]),
+                    "late_regrowth_from_minimum": late_from_minimum,
+                    "late_wave_relative_to_initial": late_from_initial,
+                    "sampled_wave_nonmonotonicity": bool(
+                        minimum_is_interior
+                        and late_index > minimum_index
+                        and late_from_minimum >= nonmonotonicity_ratio
+                    ),
+                    "regrowth_candidate": bool(
+                        minimum_is_interior
+                        and late_index > minimum_index
+                        and late_from_minimum >= candidate_regrowth_ratio
+                        and late_from_initial >= candidate_initial_fraction
+                    ),
+                    "peak_streak_l2": float(streak_values[streak_index]),
+                    "peak_streak_time": float(times[streak_index]),
+                    "peak_streak_on_final_boundary": bool(
+                        streak_index == time_points - 1
+                    ),
+                    "wave_at_peak_streak": float(wave_values[streak_index]),
+                    "peak_roll_l2": float(roll_values[roll_index]),
+                    "peak_roll_time": float(times[roll_index]),
+                    "peak_roll_on_final_boundary": bool(
+                        roll_index == time_points - 1
+                    ),
+                    "streak_at_late_peak_wave": float(streak_values[late_index]),
+                    "peak_streak_wave_product": float(joint_values[joint_index]),
+                    "peak_streak_wave_product_time": float(times[joint_index]),
+                    "maximum_interaction_exchange_defect": max(
+                        row["interaction_exchange_defect"] for row in run_rows
+                    ),
+                    "maximum_mean_divergence_defect": max(
+                        row["mean_divergence_defect"] for row in run_rows
+                    ),
+                    "maximum_wave_divergence_defect": max(
+                        row["wave_divergence_defect"] for row in run_rows
+                    ),
+                    "maximum_mean_reality_defect": max(
+                        row["mean_reality_defect"] for row in run_rows
+                    ),
+                    "maximum_mean_tail_fraction": max(
+                        row["mean_tail_fraction"] for row in run_rows
+                    ),
+                    "maximum_wave_tail_fraction": max(
+                        row["wave_tail_fraction"] for row in run_rows
+                    ),
+                    "nfev": float(trajectory.nfev),
+                }
+            )
+
+    fields = tuple(series_rows[0])
+    write_csv(directory / "series.csv", series_rows, fields)
+    write_json(directory / "runs.json", summaries)
+    write_json(
+        directory / "discretization.json",
+        {
+            "hermite_modes": discretization.hermite_modes,
+            "fourier_modes": discretization.fourier_modes,
+            "mode_count": discretization.mode_count,
+            "scale": discretization.scale,
+            "quadrature_order": discretization.resolved_quadrature_order,
+            "z_points": discretization.resolved_z_points,
+            "mean_reduced_dimension": reference_model.mean_space.reduced_dimension,
+            "wave_reduced_dimension": reference_model.wave_space.reduced_dimension,
+        },
+    )
+    write_json(
+        directory / "summary.json",
+        {
+            "evidence_level": "raw finite-dimensional RNL mechanism scout",
+            "conjecture_status": (
+                "not tested: this pilot covers only the enhanced-dissipation "
+                "window, not the O(nu^-1) late-regrowth window"
+            ),
+            "initial_condition": (
+                "zero mean plus a deterministic projected beta=+-b oblique pair; "
+                "u,v have equal signs and w has opposite signs"
+            ),
+            "normalization": (
+                "mean + (q exp(i alpha x) + c.c.) / sqrt(2); "
+                "initial exact-H2 norm = amplitude_factor * nu"
+            ),
+            "seed_h2": reference_model.h2_breakdown(unit_state).total,
+            "seed_wave_l2": reference_model.l2_breakdown(unit_state).wave,
+            "seed_tail_fraction": _tensor_tail_fraction(unit_state.wave),
+            "seed_spanwise_mode": seed_spanwise_mode,
+            "reynolds_stress_spanwise_mode": 2 * abs(seed_spanwise_mode),
+            "unit_seed_roll_forcing_l2": _component_l2(
+                unit_mean_forcing, (1, 2)
+            ),
+            "nonmonotonicity_ratio": nonmonotonicity_ratio,
+            "candidate_regrowth_ratio": candidate_regrowth_ratio,
+            "candidate_initial_fraction": candidate_initial_fraction,
+            "run_count": len(summaries),
+            "any_sampled_wave_nonmonotonicity": any(
+                bool(row["sampled_wave_nonmonotonicity"]) for row in summaries
+            ),
+            "any_regrowth_candidate": any(
+                bool(row["regrowth_candidate"]) for row in summaries
+            ),
+            "maximum_interaction_exchange_defect": max(
+                float(row["maximum_interaction_exchange_defect"])
+                for row in summaries
+            ),
+            "runs": summaries,
+        },
+    )
+    write_json(directory / "metadata.json", metadata)
+    return directory.resolve()

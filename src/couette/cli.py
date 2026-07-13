@@ -9,6 +9,7 @@ from couette.experiments.enhanced_dissipation import run_enhanced_dissipation
 from couette.experiments.frozen_streak import run_frozen_streak
 from couette.experiments.lift_up import run_lift_up
 from couette.experiments.nonmodal_streak import run_nonmodal_streak
+from couette.experiments.rnl_scout import run_rnl_scout
 from couette.experiments.time_ordered_streak import run_time_ordered_streak
 from couette.io import load_yaml
 
@@ -21,6 +22,7 @@ def _parser() -> argparse.ArgumentParser:
         "enhanced-dissipation",
         "frozen-streak",
         "nonmodal-streak",
+        "rnl-scout",
         "time-ordered-streak",
     ):
         command = subparsers.add_parser(name)
@@ -54,6 +56,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                 load_yaml(arguments.config), repository_root
             )
             print(result)
+        elif arguments.command == "rnl-scout":
+            result = run_rnl_scout(load_yaml(arguments.config), repository_root)
+            print(result)
         else:
             for config_path, runner in (
                 (Path("configs/lift_up.yaml"), run_lift_up),
@@ -67,6 +72,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     Path("configs/time_ordered_streak.yaml"),
                     run_time_ordered_streak,
                 ),
+                (Path("configs/rnl_scout.yaml"), run_rnl_scout),
             ):
                 print(runner(load_yaml(config_path), repository_root))
     except (KeyError, OSError, RuntimeError, TypeError, ValueError) as error:
