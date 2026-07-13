@@ -11,6 +11,10 @@ from couette.experiments.rnl_scout import run_rnl_scout
 from couette.experiments.rnl_seed_optimization import (
     run_rnl_seed_optimization,
 )
+from couette.experiments.rnl_snapshot import (
+    RNLPeakStreakSnapshot,
+    load_rnl_peak_streak_snapshot,
+)
 from couette.experiments.time_ordered_streak import run_time_ordered_streak
 
 __all__ = [
@@ -22,4 +26,6 @@ __all__ = [
     "run_rnl_seed_optimization",
     "run_rnl_scout",
     "run_time_ordered_streak",
+    "RNLPeakStreakSnapshot",
+    "load_rnl_peak_streak_snapshot",
 ]

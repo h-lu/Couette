@@ -330,9 +330,16 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
             [seed_file_sha256 if seed_file_sha256 is not None else "generated"]
         ),
     )
+    seed_artifact_sha256 = hashlib.sha256(
+        (directory / "seed.npz").read_bytes()
+    ).hexdigest()
 
     series_rows: list[dict[str, float]] = []
     summaries: list[dict[str, float | bool]] = []
+    peak_snapshot_means: list[np.ndarray] = []
+    peak_snapshot_nus: list[float] = []
+    peak_snapshot_amplitudes: list[float] = []
+    peak_snapshot_times: list[float] = []
     for nu in nus:
         enhanced_dissipation_time = (
             float(nu) * reference_model.alpha**2
@@ -416,6 +423,11 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
             roll_index = int(np.argmax(roll_values))
             joint_values = streak_values * wave_values
             joint_index = int(np.argmax(joint_values))
+            peak_snapshot = trajectory.evaluate(float(times[streak_index]))
+            peak_snapshot_means.append(peak_snapshot.mean)
+            peak_snapshot_nus.append(float(nu))
+            peak_snapshot_amplitudes.append(float(amplitude_factor))
+            peak_snapshot_times.append(float(times[streak_index]))
             late_from_minimum = float(
                 wave_values[late_index]
                 / max(wave_values[minimum_index], 1e-300)
@@ -523,6 +535,33 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
                 }
             )
 
+    np.savez_compressed(
+        directory / "peak_streak_snapshots.npz",
+        means=np.asarray(peak_snapshot_means),
+        streaks=np.asarray(
+            [mean[:, 0, :].T for mean in peak_snapshot_means]
+        ),
+        roll_ys=np.asarray(
+            [mean[:, 1, :].T for mean in peak_snapshot_means]
+        ),
+        roll_zs=np.asarray(
+            [mean[:, 2, :].T for mean in peak_snapshot_means]
+        ),
+        nus=np.asarray(peak_snapshot_nus),
+        amplitude_factors=np.asarray(peak_snapshot_amplitudes),
+        times=np.asarray(peak_snapshot_times),
+        z_mode_numbers=discretization.z_mode_numbers,
+        hermite_modes=np.array([discretization.hermite_modes]),
+        fourier_modes=np.array([discretization.fourier_modes]),
+        scale=np.array([discretization.scale]),
+        peak_selection=np.array(["maximum_over_configured_time_samples"]),
+        seed_artifact_sha256=np.array([seed_artifact_sha256]),
+        source_oblique_seed_sha256=np.array(
+            [seed_file_sha256 if seed_file_sha256 is not None else "generated"]
+        ),
+        source_tree_sha256=np.array([str(metadata["source_tree_sha256"])]),
+        config_digest=np.array([directory.name]),
+    )
     fields = tuple(series_rows[0])
     write_csv(directory / "series.csv", series_rows, fields)
     write_json(directory / "runs.json", summaries)
