@@ -5,8 +5,8 @@
 截至 2026-07-13，没有找到能直接给出本仓库主问题上界的论文：区域必须是
 \(\mathbb T_x\times\mathbb R_y\times\mathbb T_z\)，输入必须用非齐次 \(H^2\)，演化必须
 无外力，并且要从 \(O(\nu)\) 初值构造固定 \(L^2\) wave regrowth。Wei--Zhang 只闭合稳定
-下界；BGM above-threshold 只把解跟踪到大 streak；二维动态失稳和有壁 minimal-seed 结果
-只能提供方法。
+下界；BGM above-threshold 只把解跟踪到与 \(\nu\) 无关的固定小幅 streak；二维动态失稳和
+有壁 minimal-seed 结果只能提供方法。
 
 当前单 Gaussian roll 的共形 whole-path 计算又表明
 \(\|U_\nu(\tau,0)\|_{H^2\to L^2}=O(1)\)，所以继续细化同一固定轨道不能得到所需
@@ -18,7 +18,7 @@ wave 对 mean roll--streak 的 Reynolds-stress 反馈。
 | 来源 | 原文结果 | 对当前问题的作用 | 复用置信度 |
 |---|---|---|---|
 | Wei--Zhang (2021), Thm. 1.1, Remark 1, Prop. 2.1 | 同域、非齐次 \(H^2\) 的 \(O(\nu)\) 全局稳定 | 给出 \(r_{\rm br}^{H^2}\gtrsim\nu\) | C4：本仓库已完成假设匹配 |
-| BGM II (2022), Thm. 1 | Gevrey 数据在 \(T_F\sim\epsilon^{-1}\) 前产生 \(O(1)\) streak；二次失稳仍是预期步骤 | 可达大 streak 的严格背景，不是 breakdown | C3：定理块和边界已核 |
+| BGM II (2022), Thm. 1 | Gevrey 数据在 \(T_F\sim\epsilon^{-1}\) 前产生与 \(\nu\) 无关的固定小幅 \(O(c_0)\) streak；二次失稳仍是预期步骤 | 可达固定小幅 streak 的严格背景，不是 breakdown | C3：定理块和边界已核 |
 | Li--Masmoudi--Zhao (2024), Thm. 1.1 | 二维临界涡度空间中，在动态 Couette 邻域构造非线性瞬态增长 | 提供 time-dependent propagator 下界与 bootstrap 模板 | C3：模型不同，不能直接复用结论 |
 | Li--Zhao (2025), Thm. 1.1 | 二维无边界热演化 shear 穿过 embedded mode 并进入 Rayleigh 不稳定 | 两尺度 profile 与临界波数 continuation 可用于 shape design | C3：论文没有所需 nonlinear wave growth |
 | Rabin--Caulfield--Kerswell (2012) | 有壁 Couette 的全 Navier--Stokes direct--adjoint minimal seed | 说明 nonlinear optimal 不等于线性 optimal | C2：数值方法可信，范数与区域不匹配 |

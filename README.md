@@ -161,6 +161,9 @@ eigenpair、residual、convergence、tail-bound 和 uniformity 产物。
 - [阶段 3 共形 H2 与 whole-path 日志](docs/research-log/2026-07-13-stage-3-h2-time-ordered.md)
 - [阶段 4 RNL 与 sheared-coordinate 日志](docs/research-log/2026-07-13-stage-4-rnl.md)
 - [文献证据矩阵](docs/literature/evidence-matrix.md)
+- [2026-07-13 理论与数值文献更新](docs/literature/2026-07-13-theory-numerics-update.md)
+- [阶段 2 冻结 streak 文献核查](docs/literature/stage-2-frozen-streak-instability.md)
+- [阶段 4 单模 RNL 文献核查](docs/literature/stage-4-rnl-optimization.md)
 - [研究日志规范](docs/research-log/README.md)
 
 ## 当前没有证明什么

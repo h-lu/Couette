@@ -11,7 +11,11 @@ streak-\(L^2\) 或初值-\(H^2\) 常数。
 对当前区域最接近的是 Oxley--Kerswell (2025) 的无界常剪切
 \(U=y+\beta\cos(k_z z)\)。其简化无粘模型揭示 streak--Orr 与 push-over 的反馈；加入持续
 shearing 和黏性后，长期行为可以只有瞬态增长而没有普通冻结谱失稳。因此本轮必须把传播子与
-能量生产分解放在与谱同等、且实际更优先的位置。
+能量生产分解放在与谱同等、且实际更优先的位置。Li--Ren--Wang--Zhang (2026) 还表明二维
+neutral embedded eigenvalue 即使没有正实部谱点，也能以存在性方式实现任意预先指定的有限
+非正规增长；这不能移植为三维定理，但要求数值筛选保留 near-neutral、defective 和
+resolvent 诊断。跨理论与数值主线的完整核查见
+[2026-07-13 理论与数值文献更新](2026-07-13-theory-numerics-update.md)。
 
 ## 关键来源与可迁移边界
 
@@ -24,7 +28,8 @@ shearing 和黏性后，长期行为可以只有瞬态增长而没有普通冻�
 | [Schoppa--Hussain (2002)](https://doi.org/10.1017/S002211200100667X) | 近壁冻结 streak；多数谱稳定 profile 仍有强瞬态增长 | 负谱界不能淘汰非模态 breakdown 路线 | 近壁统计比例与经验强度阈值 |
 | [Hœpffner et al. (2005)](https://doi.org/10.1017/S0022112005005203) | 冻结边界层 streak 上的 propagator/SVD | sinuous/varicose 传播子与能量预算 | 边界层 profile 和 \(10^3\) 量级增益 |
 | [Markeviciute--Kerswell (2024)](https://doi.org/10.1017/jfm.2024.671) | 两阶段“先造 streak、再冻结传播”；push-over 是主要增益通道 | 分离 push-over 与 lift-up 的诊断 | 湍流 channel 的经验增益门槛 |
-| [Oxley--Kerswell (2025)](https://doi.org/10.1017/jfm.2025.10571) | 无界 \(U=y+\beta\cos(k_z z)\)；streak--Orr/push-over 协同，持续 shearing 下为瞬态机制 | 当前区域最接近的方法；优先计算 \(k_x=1\) 与 \(m\leftrightarrow m\pm2\) | 纯余弦、无 \(y\) 局域 profile 的闭式简化阈值 |
+| [Oxley--Kerswell (2025)](https://doi.org/10.1017/jfm.2025.10571) | 无界 \(U=y+\beta\cos(k_z z)\)；限制 \(k_x,k_z=O(1)\) 时能量增益 \(G\sim e^{C\sqrt{Re}}\)，持续 shearing 下为瞬态机制 | 当前区域最接近的方法；优先计算 \(k_x=1\) 与 \(m\leftrightarrow m\pm2\) | streak 外加，且在目标无界 \(y\) 域非 \(H^2\)；无约束最优为 \(k_x,k_z=O(Re)\)、\(G\sim e^{CRe}\)、\(T=O(1)\)，不是当前固定尺度 |
+| [Li--Ren--Wang--Zhang (2026)](https://arxiv.org/abs/2602.07807) | 对任意预先指定的有限 \(M\)，存在归一化数据和时间使二维 Euler 涡量增益 \(\ge M\)；多重情形对某些数据线性随时间增长 | 正谱点之外检查近中性、特征向量条件和 resolvent；负谱界不能排除增长 | 存在性结论、固定二维背景与涡量范数；无三维可达性、统一 \(M(\nu)\) 或非线性闭合 |
 
 这里的方法复用置信度为 C3：已经核对论文对象、主要数值结论和适用边界，但没有形成可直接
 复用的定理或常数链。
@@ -82,7 +87,8 @@ spanwise 侧带使 \(m\leftrightarrow m\pm2\) 不在截断边界；随后才扩�
 1. 正实部有限矩阵特征值仍须通过 Hermite/Fourier、scale、提升 residual 和尾项检查；无界
    Couette 的 \(-i\alpha y\) 使单个右端特征值特别容易受截断影响。
 2. 负谱界不能结束该分支；必须计算 finite-time \(L^2\to L^2\) 与 exact
-   \(H^2\to L^2\) propagator，并与零 streak 控制组比较。
+   \(H^2\to L^2\) propagator，并与零 streak 控制组比较；同时记录最靠近虚轴的谱点、
+   左右特征向量条件、最小奇异值和 resolvent 峰，避免漏掉 near-neutral/defective 通道。
 3. 即使冻结传播有增益，还要核查增益时间短于 snapshot 的显著演化时间；否则必须升级为
    time-ordered/full-orbit propagator。
 4. 文献的百分比幅值和有壁经验增益只作机制提示，不进入本猜想的常数链。

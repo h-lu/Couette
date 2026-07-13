@@ -44,6 +44,10 @@ $$
 \|P_{\ne0}u(t_2)\|_{L^2}\ge\delta_0.
 $$
 
+这里把整条 $\eta_\nu$ 序列视为定义的一部分并在 $\nu\to0$ 前固定；本页的 $c,C$ 可以依赖
+$a_0,\delta_0$ 和这条固定序列，但不依赖 $\nu$。若要对一类 $\eta_\nu$ 一致断言，必须另行
+写明量词和常数依赖。
+
 持续湍流阈值还要求长时间非层流动力学；它依赖计算区域、观察时长和湍流判据，不属于首个目标。
 
 ## 猜想
@@ -69,6 +73,14 @@ Remark 1 与局部适定性命题
 **数值证据。** Lower-branch 相干结构、edge tracking 和 minimal-seed 计算支持 roll–streak–wave
 机制，但常用能量范数和有限计算盒不能直接确定本定义中的 $H^2$ 指数。
 
+**文献核查结论（截至 2026-07-13）。** 没有找到在同一区域、同一非齐次 $H^2$ 输入和上述
+breakdown 事件下证明 $r_{\mathrm{br}}^{H^2}(\nu)\lesssim\nu$ 的论文。BGM above-threshold
+严格到达与 $\nu$ 无关的固定小幅 $O(c_0)$ streak，但把二次失稳留作预期步骤；二维动态失稳、
+neutral embedded mode、无界 Orr--push-over 和多 wave QL--VWI 结果提供方法与候选机制，
+均不满足本命题的完整接口。
+逐篇假设、数值范数与可迁移边界见
+[理论与数值文献更新](../literature/2026-07-13-theory-numerics-update.md)。
+
 **有限维候选族筛选。** 对 total-target RNL 的 \(C=30\) peak-streak snapshot、
 \(\nu\in\{0.02,0.01,0.005\}\)、首个非零流向 wave 和当前对称截断，冻结计算的
 exact \(H^2\to L^2\) 曲线从 \(t=0\) 起严格下降，full--zero 最大相对瞬态效应不超过
@@ -79,7 +91,9 @@ peak-streak wave-only 候选分支；这不排除其他可达 snapshot、模态�
 full-orbit 机制，也不改变上述下界或工作猜想。
 
 **工作猜想。** 缺失的是同一 $H^2$ 框架中的上界构造：waves 必须先受到增强耗散，随后由动态
-streak 重新增长到固定尺度。
+streak 重新增长到固定尺度。决定性数值量不是后期最优增益本身，而是“早期残余 wave 到后期
+增长子空间的交接系数”与 time-ordered 增益的净乘积；冻结正特征值、resolvent 或有限时 SVD
+都只能提供其中一部分。
 
 ## 可能的反例形态
 
