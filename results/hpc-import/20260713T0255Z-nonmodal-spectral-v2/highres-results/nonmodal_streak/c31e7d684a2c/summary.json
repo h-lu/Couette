@@ -1,0 +1,54 @@
+{
+  "entries": [
+    {
+      "control_resolvent_gain_at_peak_shift": 1.3646664979562164,
+      "control_spectral_abscissa": -0.10149442618334982,
+      "control_transient_gain_at_peak_time": 1.2863318092771812,
+      "early_interval_nonoverlap": true,
+      "early_log_decay": -0.2968998496802454,
+      "early_optimistic_eta": 6.798033351105428,
+      "early_requested_time": 2.163881222263982,
+      "initial_roll_h2": 7254.120431400945,
+      "maximum_kreiss_sample": 3.124401865731721,
+      "net_amplitude_proxy": 4.619299047451686,
+      "nu": 0.0025,
+      "numerical_abscissa": 2.126463487773648,
+      "peak_resolvent_gain": 27.747179365397656,
+      "peak_resolvent_shift": {
+        "imag": 8.75,
+        "real": 0.04621325744274171
+      },
+      "peak_transient_amplitude_gain": 6.216100755133194,
+      "peak_transient_time": 1.8933960694809842,
+      "profile_divergence_defect": 6.684360841332186e-16,
+      "profile_real_symmetry_defect": 8.138924867899499e-17,
+      "profile_tail_fraction": 0.0002180836637912658,
+      "refined_spectral_abscissa": -0.09116745624199618,
+      "snapshot_time": 6.0,
+      "spectral_abscissa": -0.03516392527071909,
+      "streak_to_control_transient_gain_ratio": 4.8324240373299645
+    }
+  ],
+  "evidence_level": "finite-dimensional frozen nonmodal candidate",
+  "resolvent_statuses": [
+    "raw_resolvent_candidate"
+  ],
+  "strict_pde_resolvent_validated": false,
+  "transient_statuses": [
+    "raw_transient_candidate"
+  ],
+  "validated_dynamic_regrowth": false,
+  "validation_tolerances": {
+    "frequency_grid_log_drift": 0.05,
+    "gain_log_drift": 0.25,
+    "generator_lift_defect": 0.5,
+    "peak_time_factor_drift": 0.25,
+    "profile_refinement": 0.05,
+    "scale_log_drift": 0.25,
+    "scale_transfer_efficiency": 0.5,
+    "singular_separation": 1.1,
+    "time_grid_log_drift": 0.05,
+    "vector_overlap": 0.5
+  },
+  "warning": "Frozen resolvent/propagator gains do not validate the slow, nonautonomous PDE evolution or nonlinear breakdown."
+}

@@ -1,0 +1,86 @@
+{
+  "base": {
+    "artifact_sha256": "6744b7ec5e1040c97422cf9081c887516687c6f5e0880dd0f040b062676bdcdd",
+    "divergence_defect": 3.7002193602475516e-16,
+    "initial_roll_h2": 3627.060215700474,
+    "initial_width": 1.5,
+    "nfev": 86,
+    "profile_l2": 0.7340799649001278,
+    "profile_real_symmetry_defect": 2.1806239969994366e-16,
+    "profile_tail_fraction": 0.0006993244239346329,
+    "roll_l2": 49.12258438151297,
+    "slow_time": 0.015,
+    "success": true,
+    "tangent_relative_error": 0.4711553023997251
+  },
+  "candidate_reachability_only": true,
+  "profile_refinement_relative_difference": 0.010663778789219817,
+  "refined": {
+    "artifact_sha256": "8eb9f8c5e705ecae2e10a8a4e6986f70f57789981f1f9d272d3a0d656d9af68e",
+    "divergence_defect": 2.790807025885739e-16,
+    "initial_roll_h2": 3627.0602157004723,
+    "initial_width": 1.5,
+    "nfev": 98,
+    "profile_l2": 0.7340194048690775,
+    "profile_real_symmetry_defect": 2.1854028090828752e-16,
+    "profile_tail_fraction": 0.00011047688675776516,
+    "roll_l2": 49.12256324190526,
+    "slow_time": 0.015,
+    "success": true,
+    "tangent_relative_error": 0.4711958351318496
+  },
+  "scale_scan": [
+    {
+      "diagnostics": {
+        "artifact_sha256": "4284abb2a18a85ab7dd4b9e9322a14e3492b92e6f986e0b4cbde16f63c70f71f",
+        "divergence_defect": 4.88569018062773e-16,
+        "initial_roll_h2": 3626.560677818035,
+        "initial_width": 1.5,
+        "nfev": 86,
+        "profile_l2": 0.7335211865749721,
+        "profile_real_symmetry_defect": 1.0655015343556758e-16,
+        "profile_tail_fraction": 0.006868261945897206,
+        "roll_l2": 49.09422859905168,
+        "slow_time": 0.015,
+        "success": true,
+        "tangent_relative_error": 0.4714538654097497
+      },
+      "scale": 1.0
+    },
+    {
+      "diagnostics": {
+        "artifact_sha256": "6744b7ec5e1040c97422cf9081c887516687c6f5e0880dd0f040b062676bdcdd",
+        "divergence_defect": 3.7002193602475516e-16,
+        "initial_roll_h2": 3627.060215700474,
+        "initial_width": 1.5,
+        "nfev": 86,
+        "profile_l2": 0.7340799649001278,
+        "profile_real_symmetry_defect": 2.1806239969994366e-16,
+        "profile_tail_fraction": 0.0006993244239346329,
+        "roll_l2": 49.12258438151297,
+        "slow_time": 0.015,
+        "success": true,
+        "tangent_relative_error": 0.4711553023997251
+      },
+      "scale": 1.5
+    },
+    {
+      "diagnostics": {
+        "artifact_sha256": "46b156cf8252571f798bda1bd8f4a670c1c421e066cc2f41189ecbfc95cc6357",
+        "divergence_defect": 2.9016868487801014e-16,
+        "initial_roll_h2": 3626.618234591693,
+        "initial_width": 1.5,
+        "nfev": 74,
+        "profile_l2": 0.7345405192195268,
+        "profile_real_symmetry_defect": 2.953994313944014e-17,
+        "profile_tail_fraction": 0.00457477387929252,
+        "roll_l2": 49.11900343394493,
+        "slow_time": 0.015,
+        "success": true,
+        "tangent_relative_error": 0.46927211775174593
+      },
+      "scale": 2.0
+    }
+  ],
+  "slow_time_symbol": "tau_snap"
+}

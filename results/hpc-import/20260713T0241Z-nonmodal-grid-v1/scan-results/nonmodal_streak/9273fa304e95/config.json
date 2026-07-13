@@ -1,0 +1,62 @@
+{
+  "amplitude": 40.0,
+  "base_discretization": {
+    "fourier_modes": 2,
+    "hermite_modes": 6,
+    "quadrature_order": 20,
+    "scale": 1.5,
+    "z_points": 17
+  },
+  "early_entry_time_factor": 1.0,
+  "frequency_grid_log_drift_tolerance": 0.05,
+  "frozen_slow_window": 0.1,
+  "gain_log_drift_tolerance": 0.25,
+  "generator_lift_defect_tolerance": 0.5,
+  "initial_width": 1.5,
+  "nus": [
+    0.01
+  ],
+  "ode_absolute_tolerance": 1e-11,
+  "ode_relative_tolerance": 1e-09,
+  "peak_time_factor_drift_tolerance": 0.25,
+  "profile_refinement_tolerance": 0.05,
+  "refined_discretization": {
+    "fourier_modes": 3,
+    "hermite_modes": 8,
+    "quadrature_order": 28,
+    "scale": 1.5,
+    "z_points": 25
+  },
+  "resolvent_eta_factors": [
+    0.1,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "resolvent_frequency_max": 35.0,
+  "resolvent_frequency_points": 41,
+  "resolvent_frequency_refinement_points": 9,
+  "roll_mode": 1,
+  "scale_log_drift_tolerance": 0.25,
+  "scale_scan": [
+    1.0,
+    1.5,
+    2.0
+  ],
+  "scale_transfer_efficiency_tolerance": 0.5,
+  "singular_separation_tolerance": 1.1,
+  "slow_time": 0.015,
+  "streamwise_mode": 1,
+  "symmetry_tolerance": 1e-08,
+  "time_grid_log_drift_tolerance": 0.05,
+  "transient_time_factors": [
+    0.0,
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "transient_time_refinement_points": 9,
+  "vector_overlap_tolerance": 0.5
+}

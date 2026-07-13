@@ -1,0 +1,35 @@
+{
+  "entries": [
+    {
+      "forcing_overlap": 0.9262126973325782,
+      "generator_lift_defect": 0.20189861794728145,
+      "maximum_resolvent_scale_log_drift": 0.5869675584699285,
+      "maximum_transient_scale_log_drift": 0.0,
+      "minimum_resolvent_scale_vector_overlap": 0.7677512202073714,
+      "minimum_transient_scale_transfer_efficiency": 1.0,
+      "nu": 0.02,
+      "profile_refinement_relative_difference": 0.021746236020481376,
+      "resolvent_frequency_grid_log_gain_drift": 0.0,
+      "resolvent_log_gain_drift": 0.16190824921027908,
+      "resolvent_peak_adjoint_residual": 7.800159645323287e-16,
+      "resolvent_peak_on_frequency_boundary": false,
+      "resolvent_peak_on_real_shift_boundary": true,
+      "resolvent_peak_primal_residual": 7.15640614741383e-16,
+      "resolvent_peak_singular_separation": 2.523448479264355,
+      "resolvent_status": "raw_resolvent_candidate",
+      "response_overlap": 0.92738061791416,
+      "symmetry_log_gain_error": 1.4988010832439613e-15,
+      "transfer_efficiency": 1.0,
+      "transient_final_direction_overlap": 1.0,
+      "transient_log_gain_drift": 0.0,
+      "transient_peak_adjoint_residual": 0.0,
+      "transient_peak_on_time_boundary": true,
+      "transient_peak_primal_residual": 0.0,
+      "transient_peak_time_drift": 0.0,
+      "transient_peak_time_factor_drift": 0.0,
+      "transient_status": "raw_transient_candidate",
+      "transient_time_grid_log_gain_drift": 0.0,
+      "within_frozen_slow_window": true
+    }
+  ]
+}

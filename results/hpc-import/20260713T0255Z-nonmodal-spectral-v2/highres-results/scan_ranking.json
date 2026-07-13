@@ -1,0 +1,40 @@
+{
+  "failed_records": 0,
+  "ranking": [
+    {
+      "amplitude": 40.0,
+      "beta_gain": 1.0449006577279991,
+      "classification": "raw_spectral_instability_branch",
+      "gain_monotone_as_nu_decreases": true,
+      "gain_r_squared": 0.9538896835100262,
+      "initial_roll_h2": 7254.120431400945,
+      "maximum_generator_lift_defect": 0.8290694198358391,
+      "maximum_profile_refinement_difference": 0.00894322732674928,
+      "maximum_spectral_abscissa": 0.1096742047051927,
+      "minimum_transfer_efficiency": 0.22377719060406906,
+      "nus": [
+        0.01,
+        0.005,
+        0.0025,
+        0.00125
+      ],
+      "peak_gains": [
+        2.151106824661036,
+        3.8480028418421006,
+        6.216100755133194,
+        20.498522516997348
+      ],
+      "positive_spectrum_any_nu": true,
+      "screened_status_all_nus": false,
+      "slow_time": 0.015,
+      "smallest_nu": 0.00125,
+      "smallest_nu_gain": 20.498522516997348,
+      "smallest_nu_net_amplitude_proxy": 16.485496644470693,
+      "smallest_nu_streak_control_ratio": 7.9565677993752555,
+      "streamwise_mode": 1,
+      "strict_numerics_all_nus": false,
+      "time_boundary_any_nu": true
+    }
+  ],
+  "warning": "Rankings screen finite-dimensional frozen propagation only; they do not validate H2-to-L2 matching or dynamic regrowth."
+}

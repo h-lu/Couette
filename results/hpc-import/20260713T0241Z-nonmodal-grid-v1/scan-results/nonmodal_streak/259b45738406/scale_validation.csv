@@ -1,0 +1,4 @@
+nu,scale,resolvent_gain,resolvent_log_drift,resolvent_vector_overlap,transient_gain,transient_log_drift,transient_transfer_efficiency
+0.02,1.0,0.8347582384385164,0.5869675584699285,0.7677512202073714,1.0,0.0,1.0
+0.02,1.5,1.5013345725972864,0.0,1.0,1.0,0.0,1.0
+0.02,2.0,0.8495193058414632,0.5694390396165958,0.8871363921658655,1.0,0.0,1.0

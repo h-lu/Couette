@@ -1,0 +1,52 @@
+{
+  "entries": [
+    {
+      "control_resolvent_gain_at_peak_shift": 0.6573184162885887,
+      "control_transient_gain_at_peak_time": 0.7069371954193808,
+      "early_interval_nonoverlap": true,
+      "early_log_decay": -0.6214872323297176,
+      "early_optimistic_eta": 4.282492658472557,
+      "early_requested_time": 1.363159750701319,
+      "initial_roll_h2": 10881.180647101417,
+      "maximum_kreiss_sample": 1.394115981394887,
+      "net_amplitude_proxy": 1.4194014461987026,
+      "nu": 0.01,
+      "numerical_abscissa": 1.9932854461820666,
+      "peak_resolvent_gain": 5.9507430818971105,
+      "peak_resolvent_shift": {
+        "imag": 10.9375,
+        "real": 0.07335897347948542
+      },
+      "peak_transient_amplitude_gain": 2.642492229888132,
+      "peak_transient_time": 0.9371723286071567,
+      "profile_divergence_defect": 7.057486066425067e-16,
+      "profile_real_symmetry_defect": 5.258576502140359e-16,
+      "profile_tail_fraction": 0.009188317837018014,
+      "snapshot_time": 1.5,
+      "spectral_abscissa": -0.28347039871040847,
+      "streak_to_control_transient_gain_ratio": 3.7379448231189896
+    }
+  ],
+  "evidence_level": "finite-dimensional frozen nonmodal candidate",
+  "resolvent_statuses": [
+    "raw_resolvent_candidate"
+  ],
+  "strict_pde_resolvent_validated": false,
+  "transient_statuses": [
+    "raw_transient_candidate"
+  ],
+  "validated_dynamic_regrowth": false,
+  "validation_tolerances": {
+    "frequency_grid_log_drift": 0.05,
+    "gain_log_drift": 0.25,
+    "generator_lift_defect": 0.5,
+    "peak_time_factor_drift": 0.25,
+    "profile_refinement": 0.05,
+    "scale_log_drift": 0.25,
+    "scale_transfer_efficiency": 0.5,
+    "singular_separation": 1.1,
+    "time_grid_log_drift": 0.05,
+    "vector_overlap": 0.5
+  },
+  "warning": "Frozen resolvent/propagator gains do not validate the slow, nonautonomous PDE evolution or nonlinear breakdown."
+}

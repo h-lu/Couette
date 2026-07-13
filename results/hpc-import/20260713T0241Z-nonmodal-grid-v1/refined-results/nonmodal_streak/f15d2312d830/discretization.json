@@ -1,0 +1,14 @@
+{
+  "base": {
+    "fourier_modes": 3,
+    "hermite_modes": 8,
+    "scale": 1.5
+  },
+  "domain": "(R/Z)_x x R_y x (R/Z)_z",
+  "norm": "discrete L2 amplitude; energy gain is amplitude gain squared",
+  "refined": {
+    "fourier_modes": 4,
+    "hermite_modes": 10,
+    "scale": 1.5
+  }
+}

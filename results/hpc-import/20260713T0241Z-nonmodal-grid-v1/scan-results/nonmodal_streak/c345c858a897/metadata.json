@@ -1,0 +1,34 @@
+{
+  "config_digest": "c345c858a897",
+  "git_commit": "116b10eda8a29c75165edcc4b6d0645f02c3f13c",
+  "git_worktree_dirty": true,
+  "invocation": [
+    "scripts/run_nonmodal_scan.py",
+    "--base-config",
+    "configs/nonmodal_streak.yaml",
+    "--output-root",
+    "/home/hblu/couette-runs/20260713T0241Z-nonmodal-grid-v1/scan-results",
+    "--workers",
+    "16",
+    "--amplitudes",
+    "20,40,60,80",
+    "--slow-times",
+    "0.015,0.025,0.04",
+    "--nus",
+    "0.02,0.01,0.005,0.0025",
+    "--streamwise-modes",
+    "1",
+    "--snapshot-sha256",
+    "c3388c76b5f2f625afec39cb47be4ec2f13b978bcc220106b228603abd6d0a65"
+  ],
+  "packages": {
+    "matplotlib": "3.11.0",
+    "numpy": "2.5.1",
+    "pyyaml": "6.0.3",
+    "scipy": "1.18.0"
+  },
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.12.12",
+  "source_tree_sha256": "eae51c67956f37126a2be925fc2ff945f06294167981fa33b5feeb89366ef348",
+  "timestamp_utc": "2026-07-13T02:42:07.837599+00:00"
+}

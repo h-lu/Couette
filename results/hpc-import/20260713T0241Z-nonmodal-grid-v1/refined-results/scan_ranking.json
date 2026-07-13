@@ -1,0 +1,108 @@
+{
+  "failed_records": 0,
+  "ranking": [
+    {
+      "amplitude": 40.0,
+      "beta_gain": 1.6801306301970063,
+      "classification": "raw_spectral_instability_branch",
+      "gain_monotone_as_nu_decreases": true,
+      "gain_r_squared": 0.8876415316446025,
+      "initial_roll_h2": 7254.120431400945,
+      "maximum_generator_lift_defect": 0.8050175218076465,
+      "maximum_profile_refinement_difference": 0.027093948243870528,
+      "maximum_spectral_abscissa": 0.2694603049577862,
+      "minimum_transfer_efficiency": 0.2863800658253639,
+      "nus": [
+        0.01,
+        0.005,
+        0.0025,
+        0.00125
+      ],
+      "peak_gains": [
+        2.1588684620699743,
+        3.766482824198436,
+        8.068674492396973,
+        81.25245684029673
+      ],
+      "positive_spectrum_any_nu": true,
+      "screened_status_all_nus": false,
+      "slow_time": 0.025,
+      "smallest_nu": 0.00125,
+      "smallest_nu_gain": 81.25245684029673,
+      "smallest_nu_net_amplitude_proxy": 65.34554397688957,
+      "smallest_nu_streak_control_ratio": 31.323752538965408,
+      "streamwise_mode": 1,
+      "strict_numerics_all_nus": false,
+      "time_boundary_any_nu": true
+    },
+    {
+      "amplitude": 40.0,
+      "beta_gain": 1.597696704947849,
+      "classification": "raw_spectral_instability_branch",
+      "gain_monotone_as_nu_decreases": true,
+      "gain_r_squared": 0.8918060864606,
+      "initial_roll_h2": 7254.120431400945,
+      "maximum_generator_lift_defect": 0.719813450921325,
+      "maximum_profile_refinement_difference": 0.015226598132363937,
+      "maximum_spectral_abscissa": 0.25974012435187077,
+      "minimum_transfer_efficiency": 0.2887843030852728,
+      "nus": [
+        0.01,
+        0.005,
+        0.0025,
+        0.00125
+      ],
+      "peak_gains": [
+        2.1375522726301885,
+        3.8120253052518986,
+        7.622303447672949,
+        68.04382172567892
+      ],
+      "positive_spectrum_any_nu": true,
+      "screened_status_all_nus": false,
+      "slow_time": 0.015,
+      "smallest_nu": 0.00125,
+      "smallest_nu_gain": 68.04382172567892,
+      "smallest_nu_net_amplitude_proxy": 54.72278276668475,
+      "smallest_nu_streak_control_ratio": 26.231672449362716,
+      "streamwise_mode": 1,
+      "strict_numerics_all_nus": false,
+      "time_boundary_any_nu": true
+    },
+    {
+      "amplitude": 40.0,
+      "beta_gain": 1.5398584463850187,
+      "classification": "raw_spectral_instability_branch",
+      "gain_monotone_as_nu_decreases": true,
+      "gain_r_squared": 0.9135668125093459,
+      "initial_roll_h2": 7254.120431400945,
+      "maximum_generator_lift_defect": 0.8126475943607584,
+      "maximum_profile_refinement_difference": 0.04271007372094408,
+      "maximum_spectral_abscissa": 0.21259856310190225,
+      "minimum_transfer_efficiency": 0.3086019574261481,
+      "nus": [
+        0.01,
+        0.005,
+        0.0025,
+        0.00125
+      ],
+      "peak_gains": [
+        1.7722135083574175,
+        3.209656265652926,
+        6.721945529217235,
+        48.601442486640636
+      ],
+      "positive_spectrum_any_nu": true,
+      "screened_status_all_nus": false,
+      "slow_time": 0.04,
+      "smallest_nu": 0.00125,
+      "smallest_nu_gain": 48.601442486640636,
+      "smallest_nu_net_amplitude_proxy": 39.08666667880965,
+      "smallest_nu_streak_control_ratio": 18.73641261679702,
+      "streamwise_mode": 1,
+      "strict_numerics_all_nus": false,
+      "time_boundary_any_nu": true
+    }
+  ],
+  "warning": "Rankings screen finite-dimensional frozen propagation only; they do not validate H2-to-L2 matching or dynamic regrowth."
+}
