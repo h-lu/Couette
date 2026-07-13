@@ -102,6 +102,9 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
     candidate_regrowth_ratio = float(config.get("candidate_regrowth_ratio", 2.0))
     candidate_initial_fraction = float(config.get("candidate_initial_fraction", 0.1))
     tail_fraction_tolerance = float(config.get("tail_fraction_tolerance", 0.05))
+    resolution_amplitude_fraction = float(
+        config.get("resolution_amplitude_fraction", 1e-6)
+    )
     relative_tolerance = float(config.get("ode_relative_tolerance", 1e-9))
     absolute_tolerance = float(config.get("ode_absolute_tolerance", 1e-11))
     if not np.isfinite(final_time_factor) or final_time_factor <= 0.0:
@@ -135,6 +138,11 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
         or not 0.0 < tail_fraction_tolerance < 1.0
     ):
         raise ValueError("tail_fraction_tolerance must lie in (0, 1)")
+    if (
+        not np.isfinite(resolution_amplitude_fraction)
+        or not 0.0 < resolution_amplitude_fraction < 1.0
+    ):
+        raise ValueError("resolution_amplitude_fraction must lie in (0, 1)")
     discretization = _discretization(config)
     if (
         seed_spanwise_mode == 0
@@ -318,14 +326,24 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
                 wave_values[late_index] / max(wave_values[0], 1e-300)
             )
             minimum_is_interior = 0 < minimum_index < time_points - 1
-            maximum_mean_tail = max(
-                row["mean_tail_fraction"] for row in run_rows
-            )
-            maximum_wave_tail = max(
+            active_rows = [
+                row
+                for row in run_rows
+                if row["wave_l2"]
+                >= resolution_amplitude_fraction * wave_values[0]
+            ]
+            maximum_mean_tail = max(row["mean_tail_fraction"] for row in run_rows)
+            maximum_wave_tail_all = max(
                 row["wave_tail_fraction"] for row in run_rows
             )
-            maximum_h2_overflow = max(
+            maximum_h2_overflow_all = max(
                 row["wave_h2_overflow_fraction"] for row in run_rows
+            )
+            maximum_wave_tail = max(
+                row["wave_tail_fraction"] for row in active_rows
+            )
+            maximum_h2_overflow = max(
+                row["wave_h2_overflow_fraction"] for row in active_rows
             )
             wave_resolution_resolved = (
                 maximum_wave_tail <= tail_fraction_tolerance
@@ -352,6 +370,9 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
                     "late_peak_wave_time": float(times[late_index]),
                     "late_regrowth_from_minimum": late_from_minimum,
                     "late_wave_relative_to_initial": late_from_initial,
+                    "late_wave_below_resolution_amplitude": bool(
+                        late_from_initial < resolution_amplitude_fraction
+                    ),
                     "sampled_wave_nonmonotonicity": bool(
                         minimum_is_interior
                         and late_index > minimum_index
@@ -392,7 +413,13 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
                     ),
                     "maximum_mean_tail_fraction": maximum_mean_tail,
                     "maximum_wave_tail_fraction": maximum_wave_tail,
+                    "maximum_wave_tail_fraction_all_samples": (
+                        maximum_wave_tail_all
+                    ),
                     "maximum_wave_h2_overflow_fraction": maximum_h2_overflow,
+                    "maximum_wave_h2_overflow_fraction_all_samples": (
+                        maximum_h2_overflow_all
+                    ),
                     "wave_resolution_resolved": wave_resolution_resolved,
                     "nfev": float(trajectory.nfev),
                 }
@@ -444,6 +471,7 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
             "candidate_regrowth_ratio": candidate_regrowth_ratio,
             "candidate_initial_fraction": candidate_initial_fraction,
             "tail_fraction_tolerance": tail_fraction_tolerance,
+            "resolution_amplitude_fraction": resolution_amplitude_fraction,
             "run_count": len(summaries),
             "all_runs_wave_resolution_resolved": all(
                 bool(row["wave_resolution_resolved"]) for row in summaries

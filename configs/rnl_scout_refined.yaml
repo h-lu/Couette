@@ -19,6 +19,7 @@ nonmonotonicity_ratio: 1.05
 candidate_regrowth_ratio: 2.0
 candidate_initial_fraction: 0.1
 tail_fraction_tolerance: 0.05
+resolution_amplitude_fraction: 1.0e-6
 discretization:
   hermite_modes: 24
   fourier_modes: 4
