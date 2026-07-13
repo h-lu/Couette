@@ -1,5 +1,6 @@
 """Reproducible wave-only mechanism scout for the single-mode RNL model."""
 
+import hashlib
 from pathlib import Path
 from typing import Any
 
@@ -118,7 +119,11 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
         or seed_hermite_decay < 0.0
     ):
         raise ValueError("seed Hermite decay must be finite and nonnegative")
-    if seed_kind not in {"gaussian_oblique_pair", "projected_random_oblique_pair"}:
+    if seed_kind not in {
+        "gaussian_oblique_pair",
+        "projected_random_oblique_pair",
+        "saved_oblique_pair",
+    }:
         raise ValueError("unsupported seed_kind")
     if not np.isfinite(seed_width) or seed_width <= 0.0:
         raise ValueError("seed_width must be finite and positive")
@@ -153,7 +158,25 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
             "mode must lie strictly inside the Fourier truncation"
         )
 
+    seed_file: Path | None = None
+    seed_file_sha256: str | None = None
+    configured_seed_path = config.get("seed_path")
+    if seed_kind == "saved_oblique_pair":
+        if not isinstance(configured_seed_path, (str, Path)):
+            raise ValueError("saved_oblique_pair requires seed_path")
+        seed_file = Path(configured_seed_path)
+        if not seed_file.is_absolute():
+            seed_file = repository_root / seed_file
+        seed_file = seed_file.resolve()
+        if not seed_file.is_file():
+            raise ValueError(f"saved seed does not exist: {seed_file}")
+        seed_file_sha256 = hashlib.sha256(seed_file.read_bytes()).hexdigest()
+    elif configured_seed_path is not None:
+        raise ValueError("seed_path is only valid for saved_oblique_pair")
+
     run_config = {key: value for key, value in config.items() if key != "output_root"}
+    if seed_file_sha256 is not None:
+        run_config["seed_file_sha256"] = seed_file_sha256
     metadata = build_metadata(repository_root, run_config)
     output_root = Path(config.get("output_root", "results"))
     if not output_root.is_absolute():
@@ -189,7 +212,73 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
     negative_index = int(
         np.flatnonzero(discretization.z_mode_numbers == -seed_spanwise_mode)[0]
     )
-    if seed_kind == "projected_random_oblique_pair":
+    seed_source_hermite_modes: int | None = None
+    seed_source_scale: float | None = None
+    if seed_kind == "saved_oblique_pair":
+        if seed_file is None:
+            raise RuntimeError("saved seed path was not resolved")
+        required = {
+            "positive_oblique",
+            "streamwise_wavenumber",
+            "streamwise_mode",
+            "spanwise_mode",
+            "hermite_modes",
+            "scale",
+        }
+        with np.load(seed_file, allow_pickle=False) as saved:
+            missing = required.difference(saved.files)
+            if missing:
+                raise ValueError(
+                    "saved seed is missing fields: " + ", ".join(sorted(missing))
+                )
+            source_positive = np.asarray(
+                saved["positive_oblique"], dtype=complex
+            )
+            source_alpha = float(np.asarray(saved["streamwise_wavenumber"]).item())
+            source_streamwise_mode = int(
+                np.asarray(saved["streamwise_mode"]).item()
+            )
+            source_spanwise_mode = int(
+                np.asarray(saved["spanwise_mode"]).item()
+            )
+            seed_source_hermite_modes = int(
+                np.asarray(saved["hermite_modes"]).item()
+            )
+            seed_source_scale = float(np.asarray(saved["scale"]).item())
+        if (
+            source_positive.shape != (3, seed_source_hermite_modes)
+            or not np.all(np.isfinite(source_positive))
+        ):
+            raise ValueError("saved positive_oblique has invalid shape or values")
+        if seed_source_hermite_modes > discretization.hermite_modes:
+            raise ValueError(
+                "saved seed Hermite truncation exceeds the scout truncation"
+            )
+        if not np.isclose(
+            seed_source_scale,
+            discretization.scale,
+            rtol=0.0,
+            atol=1e-14,
+        ):
+            raise ValueError("saved seed and scout must use the same Hermite scale")
+        if source_streamwise_mode != int(streamwise_mode):
+            raise ValueError("saved seed streamwise_mode does not match the scout")
+        if source_spanwise_mode != seed_spanwise_mode:
+            raise ValueError("saved seed spanwise_mode does not match the scout")
+        if not np.isclose(
+            source_alpha,
+            reference_model.alpha,
+            rtol=0.0,
+            atol=1e-13,
+        ):
+            raise ValueError(
+                "saved seed streamwise wavenumber does not match the scout"
+            )
+        positive_oblique = np.zeros(
+            (3, discretization.hermite_modes), dtype=complex
+        )
+        positive_oblique[:, :seed_source_hermite_modes] = source_positive
+    elif seed_kind == "projected_random_oblique_pair":
         rng = np.random.default_rng(random_seed)
         positive_oblique = rng.normal(
             size=(3, discretization.hermite_modes)
@@ -217,6 +306,12 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
     raw_wave[positive_index] = positive_oblique
     raw_wave[negative_index] = positive_oblique
     raw_wave[negative_index, 2] *= -1.0
+    raw_projection_defect = float(
+        np.linalg.norm(reference_model.wave_space.project(raw_wave) - raw_wave)
+        / max(float(np.linalg.norm(raw_wave)), 1e-300)
+    )
+    if seed_kind == "saved_oblique_pair" and raw_projection_defect > 1e-10:
+        raise ValueError("saved seed is not divergence free after exact embedding")
     zero_mean = np.zeros(reference_model.tensor_shape, dtype=complex)
     unit_state = reference_model.normalize_joint_h2(
         RNLState(mean=zero_mean, wave=raw_wave), 1.0
@@ -231,6 +326,9 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
         streamwise_wavenumber=np.array([reference_model.alpha]),
         seed_spanwise_mode=np.array([seed_spanwise_mode]),
         seed_kind=np.array([seed_kind]),
+        source_seed_sha256=np.array(
+            [seed_file_sha256 if seed_file_sha256 is not None else "generated"]
+        ),
     )
 
     series_rows: list[dict[str, float]] = []
@@ -450,10 +548,23 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
                 "window, not the O(nu^-1) late-regrowth window"
             ),
             "initial_condition": (
-                "zero mean plus a deterministic projected beta=+-b oblique pair; "
-                "u,v have equal signs and w has opposite signs"
+                "zero mean plus a saved optimized beta=+-b reflection pair"
+                if seed_kind == "saved_oblique_pair"
+                else (
+                    "zero mean plus a deterministic projected beta=+-b "
+                    "oblique pair; u,v have equal signs and w has opposite signs"
+                )
             ),
             "seed_kind": seed_kind,
+            "seed_path": (
+                str(configured_seed_path)
+                if seed_kind == "saved_oblique_pair"
+                else None
+            ),
+            "seed_file_sha256": seed_file_sha256,
+            "seed_source_hermite_modes": seed_source_hermite_modes,
+            "seed_source_scale": seed_source_scale,
+            "seed_raw_projection_defect": raw_projection_defect,
             "coordinate_system": coordinate_system,
             "normalization": (
                 "mean + (q exp(i alpha x) + c.c.) / sqrt(2); "

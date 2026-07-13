@@ -19,6 +19,7 @@ def test_required_research_documents_exist() -> None:
         "assets/math_papers/wei_zhang_2021/theorem_assets/theorem_1_1.yaml",
         "configs/nonmodal_streak.yaml",
         "configs/rnl_seed_optimization.yaml",
+        "configs/rnl_scout_optimized.yaml",
         "configs/time_ordered_streak.yaml",
         "references/references.bib",
         "CITATION.cff",
