@@ -175,6 +175,10 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
         raise ValueError("seed_path is only valid for saved_oblique_pair")
 
     run_config = {key: value for key, value in config.items() if key != "output_root"}
+    # Materialize the physical coordinate convention in the provenance even
+    # when the caller relies on the runtime default.  Older artifacts omitted
+    # this field and therefore require an explicit legacy compatibility rule.
+    run_config["coordinate_system"] = coordinate_system
     if seed_file_sha256 is not None:
         run_config["seed_file_sha256"] = seed_file_sha256
     metadata = build_metadata(repository_root, run_config)
@@ -554,6 +558,7 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
         hermite_modes=np.array([discretization.hermite_modes]),
         fourier_modes=np.array([discretization.fourier_modes]),
         scale=np.array([discretization.scale]),
+        coordinate_system=np.array([coordinate_system]),
         peak_selection=np.array(["maximum_over_configured_time_samples"]),
         seed_artifact_sha256=np.array([seed_artifact_sha256]),
         source_oblique_seed_sha256=np.array(

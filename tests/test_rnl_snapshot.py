@@ -16,12 +16,13 @@ from couette.numerics.hermite import HermiteFourierDiscretization
 from couette.numerics.solenoidal import HermiteFourierSolenoidalSpace
 
 
-def _small_sheared_scout(tmp_path: Path) -> Path:
+def _small_sheared_scout(
+    tmp_path: Path, *, explicit_coordinate_system: bool = True
+) -> Path:
     config = {
         "nus": [0.05],
         "amplitude_factors": [2.0],
         "streamwise_mode": 1,
-        "coordinate_system": "sheared",
         "final_time_factor": 0.001,
         "time_points": 3,
         "seed_kind": "gaussian_oblique_pair",
@@ -36,6 +37,8 @@ def _small_sheared_scout(tmp_path: Path) -> Path:
         },
         "output_root": str(tmp_path / "results"),
     }
+    if explicit_coordinate_system:
+        config["coordinate_system"] = "sheared"
     return run_rnl_scout(config, Path.cwd())
 
 
@@ -54,6 +57,7 @@ def test_scout_peak_snapshot_loads_native_physical_mean(tmp_path: Path) -> None:
             "hermite_modes",
             "fourier_modes",
             "scale",
+            "coordinate_system",
             "peak_selection",
             "seed_artifact_sha256",
             "source_oblique_seed_sha256",
@@ -70,6 +74,8 @@ def test_scout_peak_snapshot_loads_native_physical_mean(tmp_path: Path) -> None:
     run = json.loads((result / "runs.json").read_text(encoding="utf-8"))[0]
 
     assert snapshot.source == "stored"
+    assert snapshot.coordinate_system == "sheared"
+    assert snapshot.coordinate_system_source == "config"
     assert len(snapshot.seed_artifact_sha256) == 64
     assert len(snapshot.source_tree_sha256) == 64
     assert len(snapshot.config_digest) == 12
@@ -150,4 +156,74 @@ def test_peak_snapshot_selection_requires_an_exact_run(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="exactly one run matching"):
         load_rnl_peak_streak_snapshot(
             result, nu=0.01, amplitude_factor=2.0
+        )
+
+
+def test_legacy_missing_coordinate_system_defaults_to_eulerian() -> None:
+    repository_root = Path(__file__).resolve().parents[1]
+    artifact = repository_root / "results" / "rnl_scout" / "9cbcf5cdf57b"
+
+    snapshot = load_rnl_peak_streak_snapshot(
+        artifact, nu=0.02, amplitude_factor=1.0
+    )
+
+    assert snapshot.source == "replayed"
+    assert snapshot.coordinate_system == "eulerian"
+    assert snapshot.coordinate_system_source == "legacy_default_eulerian"
+
+
+def test_new_snapshot_schema_records_sheared_default(tmp_path: Path) -> None:
+    result = _small_sheared_scout(
+        tmp_path, explicit_coordinate_system=False
+    )
+
+    snapshot = load_rnl_peak_streak_snapshot(
+        result, nu=0.05, amplitude_factor=2.0
+    )
+
+    assert snapshot.source == "stored"
+    assert snapshot.coordinate_system == "sheared"
+    assert snapshot.coordinate_system_source == "config"
+    config = json.loads((result / "config.json").read_text(encoding="utf-8"))
+    assert config["coordinate_system"] == "sheared"
+
+    (result / "peak_streak_snapshots.npz").unlink()
+    replayed = load_rnl_peak_streak_snapshot(
+        result, nu=0.05, amplitude_factor=2.0
+    )
+    assert replayed.source == "replayed"
+    assert replayed.coordinate_system == "sheared"
+    assert replayed.coordinate_system_source == "config"
+
+
+def test_loader_rejects_tampered_config_digest(tmp_path: Path) -> None:
+    result = _small_sheared_scout(tmp_path)
+    config_path = result / "config.json"
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    config["streamwise_mode"] = 2
+    config_path.write_text(
+        json.dumps(config, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match="config digest mismatch"):
+        load_rnl_peak_streak_snapshot(
+            result, nu=0.05, amplitude_factor=2.0
+        )
+
+
+def test_loader_rejects_non_solenoidal_stored_mean(tmp_path: Path) -> None:
+    result = _small_sheared_scout(tmp_path)
+    snapshot_path = result / "peak_streak_snapshots.npz"
+    with np.load(snapshot_path, allow_pickle=False) as archive:
+        contents = {name: np.asarray(archive[name]) for name in archive.files}
+    contents["means"] = contents["means"].copy()
+    contents["roll_ys"] = contents["roll_ys"].copy()
+    contents["means"][0, 0, 1, 0] += 1.0
+    contents["roll_ys"][0, 0, 0] += 1.0
+    np.savez_compressed(snapshot_path, **contents)
+
+    with pytest.raises(ValueError, match="not discretely divergence free"):
+        load_rnl_peak_streak_snapshot(
+            result, nu=0.05, amplitude_factor=2.0
         )

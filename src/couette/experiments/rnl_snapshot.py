@@ -8,6 +8,7 @@ from typing import Any, Literal
 
 import numpy as np
 
+from couette.io import config_digest as compute_config_digest
 from couette.models.frozen_streak import (
     FrozenStreakOperator,
     FrozenStreakParameters,
@@ -40,6 +41,7 @@ class RNLPeakStreakSnapshot:
     mean: ComplexArray
     streamwise_mode: int
     coordinate_system: str
+    coordinate_system_source: str
     reported_peak_streak_l2: float
     reconstructed_peak_streak_l2: float
     source: Literal["stored", "replayed"]
@@ -60,6 +62,27 @@ class RNLPeakStreakSnapshot:
             raise ValueError(f"mean must have shape {expected}")
         if not np.all(np.isfinite(self.mean)):
             raise ValueError("mean coefficients must be finite")
+        scale = max(float(np.linalg.norm(self.mean)), 1e-300)
+        mean_space = HermiteFourierSolenoidalSpace(self.discretization, 0.0)
+        divergence_defect = float(
+            np.linalg.norm(mean_space.divergence(self.mean)) / scale
+        )
+        reality_defect = float(
+            np.linalg.norm(
+                SingleStreamwiseModeRNL.sharp_tensor(self.mean) - self.mean
+            )
+            / scale
+        )
+        if divergence_defect > 1e-9:
+            raise ValueError(
+                "mean snapshot is not discretely divergence free: "
+                f"relative defect {divergence_defect:.3e}"
+            )
+        if reality_defect > 1e-9:
+            raise ValueError(
+                "mean snapshot does not represent a real physical field: "
+                f"relative defect {reality_defect:.3e}"
+            )
 
     @property
     def streak(self) -> ComplexArray:
@@ -103,9 +126,11 @@ class RNLPeakStreakSnapshot:
     ) -> "RNLPeakStreakSnapshot":
         """Physically reproject the mean, then apply the alpha-zero Leray map.
 
-        This changes only the Galerkin representation.  It performs no norm or
-        amplitude rescaling, and the source artifact's reported peak norm is
-        retained separately from the norm of the reprojected coefficients.
+        This computes the target Galerkin approximation without norm or
+        amplitude rescaling.  Truncation, cross-scale quadrature, and the
+        target Leray map can change the resolved field; the source artifact's
+        reported peak norm is therefore retained separately from the norm of
+        the reprojected coefficients.
         """
         coefficients = reproject_coefficients(
             self.mean,
@@ -187,6 +212,38 @@ def _selected_run(
     return selected
 
 
+def _coordinate_system(
+    config: dict[str, Any], snapshot_path: Path
+) -> tuple[str, str]:
+    """Resolve the coordinate convention with an auditable schema rule."""
+    configured = config.get("coordinate_system")
+    if configured is not None:
+        coordinate_system = str(configured)
+        source = "config"
+    elif snapshot_path.is_file():
+        try:
+            archive = np.load(snapshot_path, allow_pickle=False)
+        except (OSError, ValueError) as error:
+            raise ValueError(
+                f"could not read RNL snapshot archive: {snapshot_path}"
+            ) from error
+        with archive:
+            if "coordinate_system" in archive.files:
+                coordinate_system = str(
+                    np.asarray(archive["coordinate_system"]).item()
+                )
+                source = "snapshot_schema"
+            else:
+                coordinate_system = "sheared"
+                source = "snapshot_schema_default_sheared"
+    else:
+        coordinate_system = "eulerian"
+        source = "legacy_default_eulerian"
+    if coordinate_system not in {"eulerian", "sheared"}:
+        raise ValueError("RNL artifact has unsupported coordinate_system")
+    return coordinate_system, source
+
+
 def _selector_index(
     nus: np.ndarray,
     amplitude_factors: np.ndarray,
@@ -218,6 +275,7 @@ def _stored_mean(
     source_tree_sha256: str,
     config_digest: str,
     source_oblique_seed_sha256: str | None,
+    coordinate_system: str,
 ) -> ComplexArray:
     required = {
         "means",
@@ -270,6 +328,11 @@ def _stored_mean(
             np.asarray(archive["source_oblique_seed_sha256"]).item()
         )
         stored_config_digest = str(np.asarray(archive["config_digest"]).item())
+        stored_coordinate_system = (
+            str(np.asarray(archive["coordinate_system"]).item())
+            if "coordinate_system" in archive.files
+            else None
+        )
     index = _selector_index(nus, amplitudes, nu, amplitude_factor)
     expected_shape = (
         nus.size,
@@ -323,6 +386,11 @@ def _stored_mean(
         raise ValueError("stored snapshot oblique-seed SHA-256 does not match config")
     if stored_config_digest != config_digest:
         raise ValueError("stored snapshot config digest does not match metadata")
+    if (
+        stored_coordinate_system is not None
+        and stored_coordinate_system != coordinate_system
+    ):
+        raise ValueError("stored snapshot coordinate system does not match config")
     if not np.isclose(times[index], expected_time, rtol=1e-13, atol=1e-14):
         raise ValueError("stored snapshot time does not match runs.json")
     return np.asarray(means[index], dtype=complex)
@@ -335,6 +403,7 @@ def _replayed_mean(
     nu: float,
     amplitude_factor: float,
     peak_time: float,
+    coordinate_system: str,
 ) -> ComplexArray:
     streamwise_mode = int(config["streamwise_mode"])
     alpha = 2.0 * np.pi * streamwise_mode
@@ -355,14 +424,11 @@ def _replayed_mean(
         float(config.get("ode_relative_tolerance", 1e-9)),
         float(config.get("ode_absolute_tolerance", 1e-11)),
     )
-    coordinate_system = str(config.get("coordinate_system", "sheared"))
     model_type = (
         ShearedSingleStreamwiseModeRNL
         if coordinate_system == "sheared"
         else SingleStreamwiseModeRNL
     )
-    if coordinate_system not in {"eulerian", "sheared"}:
-        raise ValueError("RNL artifact has unsupported coordinate_system")
     model = model_type(parameters, discretization)
 
     seed_path = directory / "seed.npz"
@@ -417,18 +483,27 @@ def load_rnl_peak_streak_snapshot(
     config = _json(directory / "config.json")
     if not isinstance(config, dict):
         raise ValueError("RNL artifact config.json must contain a mapping")
-    selected = _selected_run(
-        _json(directory / "runs.json"), float(nu), float(amplitude_factor)
-    )
-    discretization = _discretization(config)
     metadata = _json(directory / "metadata.json")
     if not isinstance(metadata, dict):
         raise ValueError("RNL artifact metadata.json must contain a mapping")
     source_tree_sha256 = str(metadata.get("source_tree_sha256", ""))
     source_git_commit = str(metadata.get("git_commit", ""))
-    config_digest = str(metadata.get("config_digest", ""))
-    if len(source_tree_sha256) != 64 or len(config_digest) != 12:
+    metadata_config_digest = str(metadata.get("config_digest", ""))
+    computed_config_digest = compute_config_digest(config)
+    if computed_config_digest != metadata_config_digest:
+        raise ValueError(
+            "config digest mismatch between config.json and metadata.json"
+        )
+    if directory.name != computed_config_digest:
+        raise ValueError(
+            "config digest mismatch between config.json and run directory"
+        )
+    if len(source_tree_sha256) != 64:
         raise ValueError("RNL artifact metadata is missing source provenance")
+    selected = _selected_run(
+        _json(directory / "runs.json"), float(nu), float(amplitude_factor)
+    )
+    discretization = _discretization(config)
     seed_path = directory / "seed.npz"
     try:
         seed_artifact_sha256 = hashlib.sha256(seed_path.read_bytes()).hexdigest()
@@ -441,6 +516,9 @@ def load_rnl_peak_streak_snapshot(
     peak_time = float(selected["peak_streak_time"])
     reported = float(selected["peak_streak_l2"])
     snapshot_path = directory / "peak_streak_snapshots.npz"
+    coordinate_system, coordinate_system_source = _coordinate_system(
+        config, snapshot_path
+    )
     if snapshot_path.is_file():
         mean = _stored_mean(
             snapshot_path,
@@ -450,8 +528,9 @@ def load_rnl_peak_streak_snapshot(
             peak_time,
             seed_artifact_sha256,
             source_tree_sha256,
-            config_digest,
+            computed_config_digest,
             source_oblique_seed_sha256,
+            coordinate_system,
         )
         source: Literal["stored", "replayed"] = "stored"
     else:
@@ -462,6 +541,7 @@ def load_rnl_peak_streak_snapshot(
             float(nu),
             float(amplitude_factor),
             peak_time,
+            coordinate_system,
         )
         source = "replayed"
     reconstructed = float(np.linalg.norm(mean[:, 0, :]))
@@ -479,7 +559,8 @@ def load_rnl_peak_streak_snapshot(
         time=peak_time,
         mean=mean,
         streamwise_mode=int(config["streamwise_mode"]),
-        coordinate_system=str(config.get("coordinate_system", "sheared")),
+        coordinate_system=coordinate_system,
+        coordinate_system_source=coordinate_system_source,
         reported_peak_streak_l2=reported,
         reconstructed_peak_streak_l2=reconstructed,
         source=source,
@@ -487,5 +568,5 @@ def load_rnl_peak_streak_snapshot(
         source_oblique_seed_sha256=source_oblique_seed_sha256,
         source_tree_sha256=source_tree_sha256,
         source_git_commit=source_git_commit,
-        config_digest=config_digest,
+        config_digest=computed_config_digest,
     )
