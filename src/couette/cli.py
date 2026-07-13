@@ -17,6 +17,9 @@ from couette.experiments.rnl_scout import run_rnl_scout
 from couette.experiments.rnl_seed_optimization import (
     run_rnl_seed_optimization,
 )
+from couette.experiments.rnl_selected_snapshot_export import (
+    run_rnl_selected_snapshot_export,
+)
 from couette.experiments.time_ordered_streak import run_time_ordered_streak
 from couette.io import load_yaml
 
@@ -33,6 +36,7 @@ def _parser() -> argparse.ArgumentParser:
         "rnl-frozen-analyze",
         "rnl-seed-optimize",
         "rnl-scout",
+        "rnl-selected-export",
         "time-ordered-streak",
     ):
         command = subparsers.add_parser(name)
@@ -68,6 +72,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(result)
         elif arguments.command == "rnl-scout":
             result = run_rnl_scout(load_yaml(arguments.config), repository_root)
+            print(result)
+        elif arguments.command == "rnl-selected-export":
+            result = run_rnl_selected_snapshot_export(
+                load_yaml(arguments.config), repository_root
+            )
             print(result)
         elif arguments.command == "rnl-finite-time-optimize":
             result = run_rnl_finite_time_optimization(

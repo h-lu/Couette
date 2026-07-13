@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import subprocess
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
@@ -105,7 +106,7 @@ class RNLSelectedSnapshot:
     selection_rule: str
     selection_version: str
     geometry_definition_version: str
-    source: Literal["stored", "replayed_legacy"]
+    source: Literal["stored", "replayed_legacy", "replayed_forced"]
     source_config_sha256: str
     trajectory_sha256: str
     mean_sha256: str
@@ -206,17 +207,24 @@ def trajectory_sha256(times: np.ndarray, means: np.ndarray, waves: np.ndarray) -
 def resolve_snapshot_diagnostic_grid(
     config: dict[str, Any],
     discretization: HermiteFourierDiscretization,
+    *,
+    quadrature_order: int | None = None,
+    z_points: int | None = None,
 ) -> tuple[int, int]:
     """Resolve and validate the common ``N+2`` snapshot collocation grid."""
     default_quadrature = max(
         discretization.resolved_quadrature_order,
         2 * (discretization.hermite_modes + 2),
     )
-    raw_quadrature = config.get(
-        "snapshot_diagnostic_quadrature_order", default_quadrature
+    raw_quadrature = (
+        config.get("snapshot_diagnostic_quadrature_order", default_quadrature)
+        if quadrature_order is None
+        else quadrature_order
     )
-    raw_z_points = config.get(
-        "snapshot_diagnostic_z_points", discretization.resolved_z_points
+    raw_z_points = (
+        config.get("snapshot_diagnostic_z_points", discretization.resolved_z_points)
+        if z_points is None
+        else z_points
     )
     if isinstance(raw_quadrature, bool) or not isinstance(
         raw_quadrature, (int, np.integer)
@@ -561,6 +569,45 @@ def _configured_run_pairs(
     return pairs
 
 
+def _requested_run_pairs(
+    configured_pairs: tuple[tuple[float, float], ...],
+    run_pairs: Sequence[tuple[float, float]],
+) -> tuple[tuple[float, float], ...]:
+    """Validate an ordered exact subset of configured trajectory selectors."""
+    if isinstance(run_pairs, (str, bytes)) or not run_pairs:
+        raise ValueError("requested RNL run_pairs must be a nonempty sequence")
+    requested: list[tuple[float, float]] = []
+    for raw_pair in run_pairs:
+        if (
+            isinstance(raw_pair, (str, bytes))
+            or not isinstance(raw_pair, Sequence)
+            or len(raw_pair) != 2
+        ):
+            raise ValueError(
+                "each requested RNL run pair must contain nu and amplitude"
+            )
+        raw_nu, raw_amplitude = raw_pair
+        if isinstance(raw_nu, bool) or isinstance(raw_amplitude, bool):
+            raise ValueError("requested RNL run selectors must be numeric")
+        try:
+            pair = (float(raw_nu), float(raw_amplitude))
+        except (TypeError, ValueError) as error:
+            raise ValueError("requested RNL run selectors must be numeric") from error
+        if not np.isfinite(pair[0]) or pair[0] <= 0.0:
+            raise ValueError("requested RNL viscosity must be finite and positive")
+        if not np.isfinite(pair[1]) or pair[1] <= 0.0:
+            raise ValueError("requested RNL amplitude must be finite and positive")
+        if pair not in configured_pairs:
+            raise ValueError(
+                "requested RNL run pair is not an exact configured selector: "
+                f"nu={pair[0]} and amplitude_factor={pair[1]}"
+            )
+        if pair in requested:
+            raise ValueError("requested RNL run pairs must be unique")
+        requested.append(pair)
+    return tuple(requested)
+
+
 _SERIES_BASE_COLUMNS = {
     "nu",
     "amplitude_factor",
@@ -575,6 +622,7 @@ _SERIES_GEOMETRY_COLUMNS = set(DANGEROUS_SNAPSHOT_CRITERIA[:-1]) | {
 
 def _series_by_run(
     directory: Path,
+    config: dict[str, Any],
     pairs: tuple[tuple[float, float], ...],
     time_points: int,
     *,
@@ -615,6 +663,15 @@ def _series_by_run(
             grouped[pair].append(row)
     if any(len(rows) != time_points for rows in grouped.values()):
         raise ValueError("RNL series.csv run sample count mismatches config")
+    for (nu, _amplitude_factor), rows in grouped.items():
+        streak_values = np.asarray([row["streak_l2"] for row in rows])
+        wave_values = np.asarray([row["wave_l2"] for row in rows])
+        if np.any(streak_values < 0.0) or np.any(wave_values < 0.0):
+            raise ValueError("RNL series.csv L2 norm columns must be nonnegative")
+        actual_times = np.asarray([row["time"] for row in rows])
+        expected_times = np.linspace(0.0, _scout_final_time(config, nu), time_points)
+        if not np.all(np.isclose(actual_times, expected_times, rtol=1e-13, atol=1e-14)):
+            raise ValueError("RNL series.csv time samples do not match config grid")
     return grouped
 
 
@@ -629,6 +686,7 @@ def _series_selector_values(rows: list[dict[str, float]], criterion: str) -> np.
 
 def _validate_stored_selection_against_series(
     directory: Path,
+    config: dict[str, Any],
     pairs: tuple[tuple[float, float], ...],
     time_points: int,
     sample_indices: np.ndarray,
@@ -638,6 +696,7 @@ def _validate_stored_selection_against_series(
 ) -> None:
     grouped = _series_by_run(
         directory,
+        config,
         pairs,
         time_points,
         require_geometry=True,
@@ -1034,6 +1093,7 @@ def _stored_selected_snapshots(
     time_points = int(config["time_points"])
     _validate_stored_selection_against_series(
         directory,
+        config,
         pairs,
         time_points,
         sample_indices,
@@ -1131,10 +1191,22 @@ def _replayed_selected_snapshots(
     coordinate_system_source: str,
     source_config_sha256: str,
     seed_artifact_sha256: str,
+    run_pairs: Sequence[tuple[float, float]] | None = None,
+    diagnostic_quadrature_order: int | None = None,
+    diagnostic_z_points: int | None = None,
+    replay_source: Literal["replayed_legacy", "replayed_forced"] = ("replayed_legacy"),
 ) -> tuple[RNLSelectedSnapshot, ...]:
-    pairs = _configured_run_pairs(config, runs)
+    configured_pairs = _configured_run_pairs(config, runs)
+    pairs = (
+        configured_pairs
+        if run_pairs is None
+        else _requested_run_pairs(configured_pairs, run_pairs)
+    )
     quadrature_order, z_points = resolve_snapshot_diagnostic_grid(
-        config, discretization
+        config,
+        discretization,
+        quadrature_order=diagnostic_quadrature_order,
+        z_points=diagnostic_z_points,
     )
     streamwise_mode = int(config["streamwise_mode"])
     alpha = 2.0 * np.pi * streamwise_mode
@@ -1144,7 +1216,8 @@ def _replayed_selected_snapshots(
         raise ValueError("RNL artifact time_points must be at least two")
     series = _series_by_run(
         directory,
-        pairs,
+        config,
+        configured_pairs,
         time_points,
         require_geometry=False,
     )
@@ -1223,7 +1296,7 @@ def _replayed_selected_snapshots(
                     selection_rule=RNL_SNAPSHOT_SELECTION_RULE,
                     selection_version=RNL_SNAPSHOT_SELECTION_VERSION,
                     geometry_definition_version=(STREAK_GEOMETRY_DEFINITION_VERSION),
-                    source="replayed_legacy",
+                    source=replay_source,
                     source_config_sha256=source_config_sha256,
                     trajectory_sha256=trajectory_hash,
                     mean_sha256=array_sha256(selected.mean),
@@ -1239,17 +1312,10 @@ def _replayed_selected_snapshots(
     return tuple(snapshots)
 
 
-def load_rnl_selected_snapshots(
+def _selection_artifact_context(
     run_directory: Path | str,
-) -> tuple[RNLSelectedSnapshot, ...]:
-    """Bulk-load all four candidate-coverage samples for every scout run.
-
-    Current artifacts are loaded from ``selected_snapshots.npz`` with array,
-    selector, grid, and provenance validation.  For an older artifact without
-    that archive, every configured trajectory is replayed once in memory and
-    selected under the current versioned rule.  The compatibility path never
-    writes into the old artifact directory.
-    """
+) -> tuple[Path, dict[str, Any]]:
+    """Read and validate the immutable inputs shared by selection loaders."""
     directory = Path(run_directory).resolve()
     config_path = directory / "config.json"
     config = _json(config_path)
@@ -1295,6 +1361,47 @@ def load_rnl_selected_snapshots(
         "source_config_sha256": source_config_sha256,
         "seed_artifact_sha256": seed_artifact_sha256,
     }
+    return selected_path, common
+
+
+def replay_rnl_selected_snapshots(
+    run_directory: Path | str,
+    *,
+    run_pairs: Sequence[tuple[float, float]],
+    diagnostic_quadrature_order: int | None = None,
+    diagnostic_z_points: int | None = None,
+) -> tuple[RNLSelectedSnapshot, ...]:
+    """Force one replay of each requested exact scout trajectory.
+
+    The complete parent ``series.csv`` is parsed and validated before any
+    requested trajectory is integrated.  Only the exact configured pairs in
+    ``run_pairs`` are then replayed, and each replay supplies all four declared
+    selectors on one explicitly resolved diagnostic grid.  This function is
+    read-only with respect to the source artifact, including when that artifact
+    has no stored selected-snapshot archive.
+    """
+    _selected_path, common = _selection_artifact_context(run_directory)
+    return _replayed_selected_snapshots(
+        **common,
+        run_pairs=run_pairs,
+        diagnostic_quadrature_order=diagnostic_quadrature_order,
+        diagnostic_z_points=diagnostic_z_points,
+        replay_source="replayed_forced",
+    )
+
+
+def load_rnl_selected_snapshots(
+    run_directory: Path | str,
+) -> tuple[RNLSelectedSnapshot, ...]:
+    """Bulk-load all four candidate-coverage samples for every scout run.
+
+    Current artifacts are loaded from ``selected_snapshots.npz`` with array,
+    selector, grid, and provenance validation.  For an older artifact without
+    that archive, every configured trajectory is replayed once in memory and
+    selected under the current versioned rule.  The compatibility path never
+    writes into the old artifact directory.
+    """
+    selected_path, common = _selection_artifact_context(run_directory)
     if selected_path.is_file():
         return _stored_selected_snapshots(selected_path, **common)
     return _replayed_selected_snapshots(**common)
@@ -1312,6 +1419,7 @@ __all__ = [
     "array_sha256",
     "diagnose_dangerous_snapshots",
     "load_rnl_selected_snapshots",
+    "replay_rnl_selected_snapshots",
     "resolve_snapshot_diagnostic_grid",
     "trajectory_sha256",
     "write_selected_snapshots",

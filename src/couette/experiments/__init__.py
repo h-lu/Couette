@@ -12,6 +12,10 @@ from couette.experiments.rnl_scout import run_rnl_scout
 from couette.experiments.rnl_seed_optimization import (
     run_rnl_seed_optimization,
 )
+from couette.experiments.rnl_selected_snapshot_export import (
+    run_rnl_selected_snapshot_export,
+)
+from couette.experiments.rnl_selection import replay_rnl_selected_snapshots
 from couette.experiments.rnl_snapshot import (
     RNLPeakStreakSnapshot,
     RNLSelectedSnapshot,
@@ -29,6 +33,8 @@ __all__ = [
     "run_rnl_frozen_analysis",
     "run_rnl_seed_optimization",
     "run_rnl_scout",
+    "run_rnl_selected_snapshot_export",
+    "replay_rnl_selected_snapshots",
     "run_time_ordered_streak",
     "RNLPeakStreakSnapshot",
     "RNLSelectedSnapshot",
