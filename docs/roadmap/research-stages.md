@@ -4,9 +4,9 @@
 |---|---|---|
 | 0 | 固定区域、范数、投影和 breakdown 判据 | 本仓库首版完成 |
 | 1 | 严格写出 $r_{\mathrm{exc}}\asymp\nu$ | 已完成；同域、同范数、同输出已核查 |
-| 2 | 显式可达 streak 的冻结三维谱失稳 | 进行中；先筛选收敛的离散候选谱点 |
-| 3 | 慢变动态 streak 上的线性 wave regrowth | 核心开放问题 |
-| 4 | 高正则度或带损失的非线性 breakdown | 开放 |
+| 2 | 显式可达 streak 的冻结三维谱失稳 | 单 Gaussian 家族未得到收敛谱点 |
+| 3 | 慢变动态 streak 上的线性 wave regrowth | 共形 whole-path 已完成；单 Gaussian 家族只有 $O(1)$ 增益 |
+| 4 | wave--mean 联合优化与非线性 breakdown | 转入单流向模 RNL；先实现精确 $H^2$ 前向合同 |
 | 5 | 无壁区域中的尖锐 $H^2$ 匹配 | 核心猜想完整解决 |
 | 6 | 有限 no-slip 通道中的尖锐匹配 | 需边界层与临界层理论 |
 | 7 | 一轮 roll–streak–wave–roll 自维持过程 | 更强开放问题 |
@@ -15,11 +15,11 @@
 
 ## 当前优先级
 
-1. 用阶段 1 的无外力精确轨道生成候选可达 profile artifact，并闭合 profile 误差。
-2. 对该 Galerkin 快照建立 Hermite--Fourier 冻结谱计算和过分辨残差。
-3. 闭合无限维尾项、resolvent 与 profile 可达误差的后验不等式。
-4. 计算早期增强耗散损失与后期不稳定增益的净平衡。
-5. 在高正则度和允许尺度损失的设定中先证明 waves 先降后升。
+1. 实现单个非零流向模与 \(k_x=0\) mean 的 RNL 前向系统，保留 Reynolds-stress 反馈。
+2. 在 \(U_0=0\) 的精确 \(H^2\) 球上验证 wave→roll→streak，并检查 mean--wave 能量交换。
+3. 建立 direct--adjoint 优化或经伴随校验的低维前导模型，同时优化目标时间。
+4. 对 \(\nu\) 网格检查早期 wave 小窗口、后期 wave regrowth 和固定 streak 三项判据。
+5. 只有离散净匹配达到 \(\nu^{-1}\) 后，才闭合高谐波、无限维尾项和 nonlinear remainder。
 
 直接从有限通道的尖锐 $H^2$ 定理开始，会同时引入物理边界层、内部临界层和非自治非自伴增长，
 不作为首个里程碑。

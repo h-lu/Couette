@@ -12,12 +12,14 @@
 | BGM Below threshold | 高正则/Gevrey | $O(\mathrm{Re}^{-1})$ 数据全局并最终返回 Couette | 展示大瞬态增长仍可稳定 | 不是 breakdown 构造 |
 | BGM Above threshold | 高正则 | 跟踪较大数据至大 streak；论文将二次失稳称为预期阶段 | 最接近严格“到达大 streak” | 没有穿过 breakdown |
 | Wei--Zhang (2021) | 单位周期无壁三维 Couette，非齐次 $H^2$ | Theorem 1.1、Remark 1 与 Proposition 2.1 给出 $O(\nu)$ 全局稳定及全时段定量控制 | 已推出 $r_{\mathrm{exc}},r_{\mathrm{br}}\gtrsim\nu$ | 不提供同范数失稳上界；公式核对基于 arXiv v1 |
-| Chen–Wei–Zhang (2020) | 有限 no-slip 通道，$H^2$ | 同尺度全局稳定并在 $t\gg\mathrm{Re}^{1/3}$ 趋于 streak | 有壁稳定端 | 边界使失稳端更困难 |
+| Chen–Wei–Zhang (2024) | 有限 no-slip 通道，$H^2$ | 同尺度全局稳定并在 $t\gg\mathrm{Re}^{1/3}$ 趋于 streak | 有壁稳定端 | 边界使失稳端更困难 |
 | Li–Masmoudi–Zhao (2022/23) | 二维临界空间 | 构造动态背景上的瞬态指数增长并得尖锐 $\nu^{1/2}$ 阈值 | 非自治动态失稳方法类比 | 维数、范数和机制不同 |
 | Bian–Grenier–Masmoudi–Zhao (2025) | 有边界、高正则 | 动态 Prandtl 层的边界驱动二次失稳 | 展示“动态层形成→二次失稳”可组织 | 不是无壁三维 $H^2$ 问题 |
 | Wang–Gibson–Waleffe (2007) | 数值相干结构 | lower branch 呈现强 streak、弱 roll 与临界层 wave | 支持 vortex–wave 图景 | 相干结构距 Couette 并非 $O(\nu)$ |
 | Schneider et al. (2008) | 数值 edge tracking | 层流–湍流边界与 edge state | 状态空间组织证据 | 有限 Reynolds 数与有限计算盒 |
 | Rabin–Caulfield–Kerswell (2012) | 非线性优化 | minimal seed 与线性最优扰动不同 | 初值优化路线 | 常用能量范数，不能直接比较 $H^2$ 指数 |
+| Duguet et al. (2013) | 有壁有限盒、full NS 非线性优化 | 经验能量阈值 $E_c\sim125Re^{-2.7}$，路线包含 Orr、oblique interaction、lift-up 与 streak breakdown | 给出联合 wave--mean 优化的机制顺序 | 有限 $Re$ 的 $L^2$ 数值拟合，不是无壁 $H^2$ 上界 |
+| Alizard et al. (2021) | 有壁有限盒、单流向模 RNL | wave Reynolds stress 生成 mean roll/streak；经验 $e_c\sim148Re^{-2.654}$ | 与当前固定流向模架构最接近的非线性下一模型 | 丢弃高谐波，且区域、范数与判据均不同 |
 
 ## 证据结论
 
@@ -27,6 +29,9 @@ $O(\nu)$ 稳定端；定理复用资产见
 
 **工作猜想。** 尚缺从 $O(\nu)$ 的三维 $H^2$ 初值出发，经过早期 wave 衰减后，在动态 streak 上
 重新产生固定大小 wave 的无外力构造。
+
+阶段 3 已排除当前单 Gaussian roll 家族作为直接线性匹配候选。阶段 4 的文献决策与 RNL
+兼容性核查见 [单模 RNL 优化笔记](stage-4-rnl-optimization.md)。
 
 ## 核验入口
 
