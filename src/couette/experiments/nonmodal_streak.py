@@ -134,7 +134,12 @@ def run_nonmodal_streak(config: dict[str, Any], repository_root: Path) -> Path:
     output_root = Path(config.get("output_root", "results"))
     if not output_root.is_absolute():
         output_root = repository_root / output_root
-    directory = prepare_run_directory(output_root, "nonmodal_streak", run_config)
+    directory = prepare_run_directory(
+        output_root,
+        "nonmodal_streak",
+        run_config,
+        source_tree_sha256=str(metadata["source_tree_sha256"]),
+    )
 
     base_discretization = _discretization(dict(config["base_discretization"]))
     refined_discretization = _discretization(

@@ -60,9 +60,13 @@ def write_csv(
 
 
 def prepare_run_directory(
-    output_root: Path, experiment: str, config: Mapping[str, Any]
+    output_root: Path,
+    experiment: str,
+    config: Mapping[str, Any],
+    *,
+    source_tree_sha256: str | None = None,
 ) -> Path:
-    """Create a content-addressed result directory and freeze its config."""
+    """Create a result directory without mixing distinct source trees."""
     if not experiment or any(character in experiment for character in "/\\"):
         raise ValueError("experiment must be a nonempty path-safe name")
     directory = output_root / experiment / config_digest(config)
@@ -72,6 +76,27 @@ def prepare_run_directory(
         existing = json.loads(config_path.read_text(encoding="utf-8"))
         if _canonical_json(existing) != _canonical_json(config):
             raise RuntimeError(f"configuration digest collision at {directory}")
+        if source_tree_sha256 is not None:
+            metadata_path = directory / "metadata.json"
+            if not metadata_path.exists():
+                other_artifacts = [
+                    path for path in directory.iterdir() if path != config_path
+                ]
+                if other_artifacts:
+                    raise RuntimeError(
+                        "existing result artifacts have no source provenance at "
+                        f"{directory}; archive them or choose another output_root"
+                    )
+            else:
+                existing_metadata = json.loads(
+                    metadata_path.read_text(encoding="utf-8")
+                )
+                existing_source = existing_metadata.get("source_tree_sha256")
+                if existing_source != source_tree_sha256:
+                    raise RuntimeError(
+                        "source tree differs from the existing result at "
+                        f"{directory}; archive it or choose another output_root"
+                    )
     else:
         write_json(config_path, dict(config))
     return directory

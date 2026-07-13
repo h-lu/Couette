@@ -48,7 +48,12 @@ def run_lift_up(config: dict[str, Any], repository_root: Path) -> Path:
     output_root = Path(config.get("output_root", "results"))
     if not output_root.is_absolute():
         output_root = repository_root / output_root
-    directory = prepare_run_directory(output_root, "lift_up", run_config)
+    directory = prepare_run_directory(
+        output_root,
+        "lift_up",
+        run_config,
+        source_tree_sha256=str(metadata["source_tree_sha256"]),
+    )
 
     series_rows: list[dict[str, float]] = []
     scaling_rows: list[dict[str, float]] = []

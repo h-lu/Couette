@@ -57,7 +57,10 @@ def run_enhanced_dissipation(
     if not output_root.is_absolute():
         output_root = repository_root / output_root
     directory = prepare_run_directory(
-        output_root, "enhanced_dissipation", run_config
+        output_root,
+        "enhanced_dissipation",
+        run_config,
+        source_tree_sha256=str(metadata["source_tree_sha256"]),
     )
 
     series_rows: list[dict[str, float]] = []

@@ -136,7 +136,10 @@ def run_time_ordered_streak(
     if not output_root.is_absolute():
         output_root = repository_root / output_root
     directory = prepare_run_directory(
-        output_root, "time_ordered_streak", run_config
+        output_root,
+        "time_ordered_streak",
+        run_config,
+        source_tree_sha256=str(metadata["source_tree_sha256"]),
     )
 
     base_discretization = _discretization(dict(config["base_discretization"]))

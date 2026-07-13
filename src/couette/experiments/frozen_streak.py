@@ -58,7 +58,12 @@ def run_frozen_streak(config: dict[str, Any], repository_root: Path) -> Path:
     output_root = Path(config.get("output_root", "results"))
     if not output_root.is_absolute():
         output_root = repository_root / output_root
-    directory = prepare_run_directory(output_root, "frozen_streak", run_config)
+    directory = prepare_run_directory(
+        output_root,
+        "frozen_streak",
+        run_config,
+        source_tree_sha256=str(metadata["source_tree_sha256"]),
+    )
 
     slow_time = float(config["slow_time"])
     roll_mode = int(config.get("roll_mode", 1))
