@@ -28,8 +28,9 @@ $$
 
 它允许解始终位于 $\mathcal M_{\mathrm{streak}}$，因此不能代表三维 breakdown。
 
-对固定 $a_0,\delta_0>0$ 和满足 $\eta_\nu\to0$ 的序列，定义
-$r_{\mathrm{br}}^{H^2}(\nu)$ 为所有以下初值范数的下确界：存在 $0<t_1<t_2$ 使
+记 $T_*(u_0,\nu)$ 为 $H^2$ 强解的最大存在时间。对固定 $a_0,\delta_0>0$ 和满足
+$\eta_\nu\to0$ 的序列，定义 $r_{\mathrm{br}}^{H^2}(\nu)$ 为所有以下初值范数的下确界：
+存在 $0<t_1<t_2<T_*(u_0,\nu)$ 使
 
 $$
 \|P_{\ne0}u(t_1)\|_{L^2}\le\eta_\nu,
@@ -58,9 +59,12 @@ $$
 
 ## 已知端与缺失端
 
-**已证明事实。** Wei–Zhang 在无壁周期设定中给出 $H^2$、$O(\nu)$ 的全局稳定结果；
-Chen–Wei–Zhang 在有限 no-slip 通道中得到同尺度稳定结论。具体定理必须以原文的区域、均值条件和
-范数为准。
+**可直接推论（本仓库复用链 C4；原论文全证明仅 C2）。** Wei--Zhang 的 Theorem 1.1、
+Remark 1 与局部适定性命题
+已经在同一单位周期无壁区域、同一非齐次 $H^2$ 范数和 streak-$L^2$ 输出下完成兼容性核查，
+因此 $r_{\mathrm{br}}^{H^2}(\nu)\ge c\nu$。完整常数链见
+[弱偏离阈值定理](../theory/weak-excursion-threshold.md)。Chen--Wei--Zhang 的有限 no-slip
+通道结果属于另一区域，不参与这里的常数链。
 
 **数值证据。** Lower-branch 相干结构、edge tracking 和 minimal-seed 计算支持 roll–streak–wave
 机制，但常用能量范数和有限计算盒不能直接确定本定义中的 $H^2$ 指数。

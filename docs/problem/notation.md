@@ -2,9 +2,11 @@
 
 ## 主区域
 
-首版固定
+首版固定单位环面
 
 $$
+\mathbb T=\mathbb R/\mathbb Z,
+\qquad
 \Omega_\infty=\mathbb T_x\times\mathbb R_y\times\mathbb T_z.
 $$
 
@@ -27,8 +29,10 @@ $$
 
 ## 范数约定
 
-阈值的输入范数固定为非齐次 $H^2(\Omega_\infty)$。输出使用 $L^2$ 时必须写明作用于总扰动、
-streak 还是 waves。隐藏的 $\nu$ 依赖域、各向异性权重或随 $\nu$ 变化的周期长度都必须单独声明。
+阈值的输入范数固定为 Wei--Zhang 的非齐次范数
+$\|f\|_{H^2}=\|(I-\Delta)f\|_{L^2}$。周期变量使用未归一化 Lebesgue 测度；单位周期因此
+没有额外体积因子。输出使用 $L^2$ 时必须写明作用于总扰动、streak 还是 waves。隐藏的
+$\nu$ 依赖域、各向异性权重或随 $\nu$ 变化的周期长度都必须单独声明。
 
 ## 证据约定
 

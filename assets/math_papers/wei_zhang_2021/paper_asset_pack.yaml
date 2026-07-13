@@ -1,0 +1,112 @@
+paper:
+  title: Transition Threshold for the 3D Couette Flow in Sobolev Space
+  authors:
+    - Dongyi Wei
+    - Zhifei Zhang
+  source: https://arxiv.org/abs/1803.01359
+  version: arXiv v1, 2018-03-04
+  publication: Communications on Pure and Applied Mathematics 74 (2021), 2398-2479
+  arxiv: "1803.01359"
+  doi: 10.1002/cpa.21948
+  reading_goal: Reuse the quantitative stability theorem for the Stage 1 weak-excursion lower bound.
+executive_summary:
+  main_results:
+    - Global stability for divergence-free H2 perturbations of size at most c0 times nu.
+    - Quantitative zero-mode control and enhanced decay of streamwise-dependent modes.
+  main_methods:
+    - Enhanced dissipation and inviscid damping estimates.
+    - Bootstrap control separating streamwise zero and nonzero modes.
+  novelty: Establishes the O(nu) Sobolev stability scale in the unbounded wall-normal domain.
+  reuse_value: Theorem 1.1, Remark 1, and Proposition 2.1 give the two time-regime estimates needed for r_exc greater than or equal to c_delta nu.
+notation_map:
+  - source: "Omega = T x R x T"
+    repository: "Omega_infty = T_x x R_y x T_z with T = R/Z"
+  - source: "bar u = P0 u"
+    repository: streamwise mean
+  - source: "u_neq"
+    repository: "P_{not equal to 0} u"
+definition_assets:
+  - id: wei_zhang_2021.Def.H2
+    statement: "The H^N norm uses multiplier [1 + (2 pi)^2(k^2+eta^2+l^2)]^(N/2); in particular H2 is ||(I-Delta)f||_2."
+theorem_assets:
+  - id: wei_zhang_2021.Thm.1.1
+    type: Theorem
+    normalized_statement: "On the unit-period infinite channel, divergence-free H2 data of size at most c0 nu generate a global solution with the uniform estimates (1.5)-(1.6)."
+    assumptions:
+      explicit:
+        - "0 < nu < 1"
+        - divergence-free H2 perturbation
+        - "||u0||_H2 <= c0 nu"
+      implicit:
+        - Unit periods in x and z.
+      ambient:
+        - "(R/Z) x R x (R/Z)"
+    conclusion: Global solution; Remark 1 gives full H3 control by C nu^(-1)||u0||_H2 for t >= 1.
+    proof_status:
+      confidence_level: C2
+      audit_depth: Statement normalized; full proof not audited.
+proof_audits:
+  - theorem_id: couette.Stage1.LowerBound
+    proof_strategy: Combine the early-time H2 estimate with the late-time full H3 estimate.
+    proof_blocks:
+      - early_time
+      - late_time
+      - threshold_choice
+    confidence_level: C4
+dependency_graph:
+  nodes:
+    - wei_zhang_2021.Prop.2.1
+    - wei_zhang_2021.Thm.1.1
+    - wei_zhang_2021.Remark.1
+    - couette.Stage1.LowerBound
+  edges:
+    - from: wei_zhang_2021.Prop.2.1
+      to: couette.Stage1.LowerBound
+      use: Controls total H2 norm for 0 <= t <= 2.
+    - from: wei_zhang_2021.Thm.1.1
+      to: wei_zhang_2021.Remark.1
+      use: The uniform estimates and x-Poincare inequality give total H3 control for t >= 1.
+    - from: wei_zhang_2021.Remark.1
+      to: couette.Stage1.LowerBound
+      use: Controls total L2 norm for t >= 1.
+  critical_path:
+    - wei_zhang_2021.Prop.2.1
+    - wei_zhang_2021.Thm.1.1
+    - wei_zhang_2021.Remark.1
+    - couette.Stage1.LowerBound
+technique_cards: []
+example_cards: []
+gap_cards:
+  - gap_cards/version_comparison.yaml
+reuse_recipes:
+  - id: wei_zhang_2021.Reuse.stage_1_lower_bound
+    target_problem_type: Fixed-output L2 excursion threshold near 3D Couette flow.
+    reusable_asset: wei_zhang_2021.Thm.1.1
+    required_conditions:
+      - Unit periods in x and z.
+      - Unbounded y and no physical boundary.
+      - Divergence-free perturbation in the inhomogeneous H2 norm.
+      - Fixed output delta independent of nu.
+    adaptation_steps:
+      - Use Proposition 2.1 on 0 <= t <= 2.
+      - Use Remark 1 on t >= 1.
+      - Choose c_delta as the minimum of the theorem constants and delta divided by the estimate constants.
+    common_failure_modes:
+      - Treating the finite no-slip channel as the same domain.
+      - Allowing the periods or output threshold to depend on nu.
+      - Claiming a breakdown upper bound from a stability theorem.
+    minimal_citation: "Wei and Zhang, CPAM 74 (2021), Theorem 1.1; formulas checked against arXiv:1803.01359v1."
+    confidence_level: C4
+citation_index:
+  - asset: wei_zhang_2021.Thm.1.1
+    source_location: arXiv v1, pages 2-3, equations (1.5)-(1.6)
+  - asset: wei_zhang_2021.Prop.2.1
+    source_location: arXiv v1, page 6
+  - asset: wei_zhang_2021.Remark.1
+    source_location: arXiv v1, page 3
+confidence_report:
+  overall_level: C4
+  audit_depth: The theorem statement, local proposition, Remark 1, norm convention, and hypothesis matching were locally audited; the full paper proof was not audited line by line.
+  unresolved_items:
+    - The Version of Record full text was not accessible for a line-by-line comparison with arXiv v1.
+    - No official erratum was found as of 2026-07-13, but absence is not proved.

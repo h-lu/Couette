@@ -11,7 +11,7 @@
 | Bedrossian–Germain–Masmoudi (2017) | 周期三维 Couette，$H^\sigma$ | $\mathrm{Re}^{-3/2}$ 数据全局、$t\gtrsim\mathrm{Re}^{1/3}$ 后趋于 streak | 严格控制混合、lift-up 与增强耗散 | 指数未到 $\mathrm{Re}^{-1}$ |
 | BGM Below threshold | 高正则/Gevrey | $O(\mathrm{Re}^{-1})$ 数据全局并最终返回 Couette | 展示大瞬态增长仍可稳定 | 不是 breakdown 构造 |
 | BGM Above threshold | 高正则 | 跟踪较大数据至大 streak；论文将二次失稳称为预期阶段 | 最接近严格“到达大 streak” | 没有穿过 breakdown |
-| Wei–Zhang (2018) | 无壁三维 Couette，$H^2$ | 摘要给出 $\|u_0\|_{H^2}\le c_0\mathrm{Re}^{-1}$ 的全局稳定 | 匹配猜想的稳定端 | 不提供同范数失稳上界 |
+| Wei--Zhang (2021) | 单位周期无壁三维 Couette，非齐次 $H^2$ | Theorem 1.1、Remark 1 与 Proposition 2.1 给出 $O(\nu)$ 全局稳定及全时段定量控制 | 已推出 $r_{\mathrm{exc}},r_{\mathrm{br}}\gtrsim\nu$ | 不提供同范数失稳上界；公式核对基于 arXiv v1 |
 | Chen–Wei–Zhang (2020) | 有限 no-slip 通道，$H^2$ | 同尺度全局稳定并在 $t\gg\mathrm{Re}^{1/3}$ 趋于 streak | 有壁稳定端 | 边界使失稳端更困难 |
 | Li–Masmoudi–Zhao (2022/23) | 二维临界空间 | 构造动态背景上的瞬态指数增长并得尖锐 $\nu^{1/2}$ 阈值 | 非自治动态失稳方法类比 | 维数、范数和机制不同 |
 | Bian–Grenier–Masmoudi–Zhao (2025) | 有边界、高正则 | 动态 Prandtl 层的边界驱动二次失稳 | 展示“动态层形成→二次失稳”可组织 | 不是无壁三维 $H^2$ 问题 |
@@ -21,7 +21,9 @@
 
 ## 证据结论
 
-**已证明事实。** 已有理论严密覆盖 $O(\nu)$ 稳定端和从混合到大 streak 的多段动力学。
+**可直接推论（本仓库复用链 C4；原论文全证明仅 C2）。** Wei--Zhang 的同域、同范数估计已经闭合本仓库
+$O(\nu)$ 稳定端；定理复用资产见
+[`assets/math_papers/wei_zhang_2021/`](../../assets/math_papers/wei_zhang_2021/)。
 
 **工作猜想。** 尚缺从 $O(\nu)$ 的三维 $H^2$ 初值出发，经过早期 wave 衰减后，在动态 streak 上
 重新产生固定大小 wave 的无外力构造。

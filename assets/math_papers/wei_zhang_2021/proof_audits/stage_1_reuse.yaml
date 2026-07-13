@@ -1,0 +1,62 @@
+theorem_id: couette.Stage1.LowerBound
+source_location: "Derived from arXiv:1803.01359v1, Theorem 1.1, Remark 1, and Proposition 2.1."
+proof_strategy: Split time into an early interval controlled by local H2 well-posedness and a late interval controlled by the global H3 estimate.
+proof_blocks:
+  - block_id: early_time
+    goal: Bound total L2 output for 0 <= t <= 1.
+    method: Apply Proposition 2.1 and H2 dominates L2.
+    inputs:
+      - "||u0||_H2 <= c00 nu"
+      - "0 < nu < 1"
+    output: "sup_[0,1] ||u(t)||_L2 <= C0 ||u0||_H2"
+    steps:
+      - step_id: early_1
+        claim: Proposition 2.1 applies on [0,2].
+        justification: The target domain, norm, viscosity range, and divergence constraint match exactly.
+        depends_on:
+          - wei_zhang_2021.Prop.2.1
+        status: clear
+        hidden_lemma: null
+  - block_id: late_time
+    goal: Bound total L2 output for t >= 1.
+    method: Use Theorem 1.1, Remark 1, and the x-Poincare inequality for nonzero modes.
+    inputs:
+      - "||u0||_H2 <= c0 nu"
+    output: "sup_[1,infinity) ||u(t)||_L2 <= C_infinity nu^(-1)||u0||_H2"
+    steps:
+      - step_id: late_1
+        claim: Remark 1 controls the full perturbation, not only its streamwise mean.
+        justification: The nonzero mode is controlled from partial_x u by unit-period Poincare, and the zero mode is controlled directly by (1.5).
+        depends_on:
+          - wei_zhang_2021.Thm.1.1
+          - wei_zhang_2021.Remark.1
+        status: expanded
+        hidden_lemma: Unit-period x-Poincare inequality.
+  - block_id: threshold_choice
+    goal: Choose a viscosity-independent lower-bound constant.
+    method: "Set c_delta = min(c0, c00, delta/(2 max(C0,C_infinity)))."
+    inputs:
+      - early_time
+      - late_time
+    output: "||u0||_H2 < c_delta nu implies sup_t ||u(t)||_L2 < delta."
+    steps:
+      - step_id: threshold_1
+        claim: The same bound applies to the streak output.
+        justification: P0 is an L2 orthogonal projection on the unit torus and a component norm is bounded by the vector norm.
+        depends_on:
+          - early_time
+          - late_time
+        status: clear
+        hidden_lemma: null
+local_risks:
+  - Replacing the unit torus by a variable period changes Poincare and volume constants.
+  - The Version of Record was not compared line by line with arXiv v1.
+global_checks:
+  - The conclusion is only a stability-side lower bound and does not imply instability.
+  - No zero-mean assumption was inserted; the source requires only divergence-free data.
+external_dependencies:
+  - Standard unit-period Poincare inequality.
+  - L2 contractivity of an orthogonal projection.
+confidence_level: C4
+unresolved_items:
+  - Full proof of Wei-Zhang Theorem 1.1 was not independently reconstructed.
