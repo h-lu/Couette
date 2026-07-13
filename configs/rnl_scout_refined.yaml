@@ -1,0 +1,29 @@
+nus:
+  - 0.02
+  - 0.01
+  - 0.005
+amplitude_factors:
+  - 1.0
+  - 3.0
+  - 10.0
+  - 30.0
+streamwise_mode: 1
+final_time_factor: 4.0
+time_points: 41
+seed_kind: gaussian_oblique_pair
+seed_spanwise_mode: 1
+seed_width: 1.0
+seed_crossflow_ratio: 1.0
+nonmonotonicity_ratio: 1.05
+candidate_regrowth_ratio: 2.0
+candidate_initial_fraction: 0.1
+tail_fraction_tolerance: 0.05
+discretization:
+  hermite_modes: 96
+  fourier_modes: 4
+  scale: 0.25
+  quadrature_order: 196
+  z_points: 33
+ode_relative_tolerance: 1.0e-9
+ode_absolute_tolerance: 1.0e-11
+output_root: results

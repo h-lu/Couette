@@ -13,8 +13,10 @@ def test_rnl_scout_writes_wave_only_contract(tmp_path: Path) -> None:
         "streamwise_mode": 1,
         "final_time_factor": 0.001,
         "time_points": 3,
-        "random_seed": 4,
+        "seed_kind": "gaussian_oblique_pair",
         "seed_spanwise_mode": 1,
+        "seed_width": 1.0,
+        "seed_crossflow_ratio": 1.0,
         "discretization": {
             "hermite_modes": 4,
             "fourier_modes": 3,

@@ -83,18 +83,22 @@ def _tensor_tail_fraction(coefficients: np.ndarray) -> float:
 
 
 def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
-    """Run a deterministic projected-random wave-only RNL mechanism scout."""
+    """Run a deterministic wave-only RNL mechanism scout."""
     nus = _positive_values(config, "nus")
     amplitude_factors = _positive_values(config, "amplitude_factors")
     streamwise_mode = config.get("streamwise_mode")
     final_time_factor = float(config["final_time_factor"])
     time_points = int(config["time_points"])
+    seed_kind = str(config.get("seed_kind", "gaussian_oblique_pair"))
     random_seed = int(config.get("random_seed", 0))
     seed_hermite_decay = float(config.get("seed_hermite_decay", 1.5))
     seed_spanwise_mode = int(config.get("seed_spanwise_mode", 1))
+    seed_width = float(config.get("seed_width", 1.0))
+    seed_crossflow_ratio = float(config.get("seed_crossflow_ratio", 1.0))
     nonmonotonicity_ratio = float(config.get("nonmonotonicity_ratio", 1.05))
     candidate_regrowth_ratio = float(config.get("candidate_regrowth_ratio", 2.0))
     candidate_initial_fraction = float(config.get("candidate_initial_fraction", 0.1))
+    tail_fraction_tolerance = float(config.get("tail_fraction_tolerance", 0.05))
     relative_tolerance = float(config.get("ode_relative_tolerance", 1e-9))
     absolute_tolerance = float(config.get("ode_absolute_tolerance", 1e-11))
     if not np.isfinite(final_time_factor) or final_time_factor <= 0.0:
@@ -106,6 +110,12 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
         or seed_hermite_decay < 0.0
     ):
         raise ValueError("seed Hermite decay must be finite and nonnegative")
+    if seed_kind not in {"gaussian_oblique_pair", "projected_random_oblique_pair"}:
+        raise ValueError("unsupported seed_kind")
+    if not np.isfinite(seed_width) or seed_width <= 0.0:
+        raise ValueError("seed_width must be finite and positive")
+    if not np.isfinite(seed_crossflow_ratio):
+        raise ValueError("seed_crossflow_ratio must be finite")
     if not np.isfinite(nonmonotonicity_ratio) or nonmonotonicity_ratio <= 1.0:
         raise ValueError("nonmonotonicity_ratio must be finite and exceed one")
     if not np.isfinite(candidate_regrowth_ratio) or candidate_regrowth_ratio <= 1.0:
@@ -115,6 +125,11 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
         or not 0.0 < candidate_initial_fraction <= 1.0
     ):
         raise ValueError("candidate_initial_fraction must lie in (0, 1]")
+    if (
+        not np.isfinite(tail_fraction_tolerance)
+        or not 0.0 < tail_fraction_tolerance < 1.0
+    ):
+        raise ValueError("tail_fraction_tolerance must lie in (0, 1)")
     discretization = _discretization(config)
     if (
         seed_spanwise_mode == 0
@@ -149,21 +164,38 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
         ),
         discretization,
     )
-    rng = np.random.default_rng(random_seed)
     raw_wave = np.zeros(reference_model.tensor_shape, dtype=complex)
-    positive_oblique = rng.normal(
-        size=(3, discretization.hermite_modes)
-    ) + 1j * rng.normal(size=(3, discretization.hermite_modes))
-    positive_oblique *= np.exp(
-        -seed_hermite_decay
-        * np.arange(discretization.hermite_modes, dtype=float)[None, :]
-    )
     positive_index = int(
         np.flatnonzero(discretization.z_mode_numbers == seed_spanwise_mode)[0]
     )
     negative_index = int(
         np.flatnonzero(discretization.z_mode_numbers == -seed_spanwise_mode)[0]
     )
+    if seed_kind == "projected_random_oblique_pair":
+        rng = np.random.default_rng(random_seed)
+        positive_oblique = rng.normal(
+            size=(3, discretization.hermite_modes)
+        ) + 1j * rng.normal(size=(3, discretization.hermite_modes))
+        positive_oblique *= np.exp(
+            -seed_hermite_decay
+            * np.arange(discretization.hermite_modes, dtype=float)[None, :]
+        )
+    else:
+        y_nodes, weights, basis, _ = discretization.collocation()
+        gaussian = (
+            np.pi ** (-0.25)
+            * np.exp(-0.5 * (y_nodes / seed_width) ** 2)
+            / np.sqrt(seed_width)
+        )
+        wall_normal = basis.T @ (weights * gaussian)
+        spanwise = seed_crossflow_ratio * wall_normal
+        beta = float(discretization.z_wavenumbers[positive_index])
+        streamwise = -(
+            reference_model.derivative @ wall_normal + 1j * beta * spanwise
+        ) / (1j * reference_model.alpha)
+        positive_oblique = np.stack(
+            [streamwise, wall_normal, spanwise], axis=0
+        ).astype(complex)
     raw_wave[positive_index] = positive_oblique
     raw_wave[negative_index] = positive_oblique
     raw_wave[negative_index, 2] *= -1.0
@@ -180,6 +212,7 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
         z_mode_numbers=discretization.z_mode_numbers,
         streamwise_wavenumber=np.array([reference_model.alpha]),
         seed_spanwise_mode=np.array([seed_spanwise_mode]),
+        seed_kind=np.array([seed_kind]),
     )
 
     series_rows: list[dict[str, float]] = []
@@ -259,6 +292,13 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
                 wave_values[late_index] / max(wave_values[0], 1e-300)
             )
             minimum_is_interior = 0 < minimum_index < time_points - 1
+            maximum_mean_tail = max(
+                row["mean_tail_fraction"] for row in run_rows
+            )
+            maximum_wave_tail = max(
+                row["wave_tail_fraction"] for row in run_rows
+            )
+            wave_tail_resolved = maximum_wave_tail <= tail_fraction_tolerance
             summaries.append(
                 {
                     "nu": float(nu),
@@ -286,7 +326,8 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
                         and late_from_minimum >= nonmonotonicity_ratio
                     ),
                     "regrowth_candidate": bool(
-                        minimum_is_interior
+                        wave_tail_resolved
+                        and minimum_is_interior
                         and late_index > minimum_index
                         and late_from_minimum >= candidate_regrowth_ratio
                         and late_from_initial >= candidate_initial_fraction
@@ -317,12 +358,9 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
                     "maximum_mean_reality_defect": max(
                         row["mean_reality_defect"] for row in run_rows
                     ),
-                    "maximum_mean_tail_fraction": max(
-                        row["mean_tail_fraction"] for row in run_rows
-                    ),
-                    "maximum_wave_tail_fraction": max(
-                        row["wave_tail_fraction"] for row in run_rows
-                    ),
+                    "maximum_mean_tail_fraction": maximum_mean_tail,
+                    "maximum_wave_tail_fraction": maximum_wave_tail,
+                    "wave_tail_resolved": wave_tail_resolved,
                     "nfev": float(trajectory.nfev),
                 }
             )
@@ -355,6 +393,7 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
                 "zero mean plus a deterministic projected beta=+-b oblique pair; "
                 "u,v have equal signs and w has opposite signs"
             ),
+            "seed_kind": seed_kind,
             "normalization": (
                 "mean + (q exp(i alpha x) + c.c.) / sqrt(2); "
                 "initial exact-H2 norm = amplitude_factor * nu"
@@ -370,7 +409,11 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
             "nonmonotonicity_ratio": nonmonotonicity_ratio,
             "candidate_regrowth_ratio": candidate_regrowth_ratio,
             "candidate_initial_fraction": candidate_initial_fraction,
+            "tail_fraction_tolerance": tail_fraction_tolerance,
             "run_count": len(summaries),
+            "all_runs_wave_tail_resolved": all(
+                bool(row["wave_tail_resolved"]) for row in summaries
+            ),
             "any_sampled_wave_nonmonotonicity": any(
                 bool(row["sampled_wave_nonmonotonicity"]) for row in summaries
             ),
