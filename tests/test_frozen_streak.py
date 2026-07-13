@@ -7,6 +7,7 @@ from couette.experiments.frozen_streak import run_frozen_streak
 from couette.models.frozen_streak import (
     FrozenStreakOperator,
     FrozenStreakParameters,
+    MeanWaveOperator,
     ReachableOrbitWaveOperator,
     reproject_coefficients,
 )
@@ -75,6 +76,38 @@ def test_full_orbit_operator_reduces_to_frozen_operator_for_zero_roll() -> None:
         np.zeros_like(streak),
     )
     assert np.allclose(full.reduced_matrix(), frozen.reduced_matrix())
+
+
+def test_physical_mean_operator_matches_reachable_roll_scaling() -> None:
+    discretization = HermiteFourierDiscretization(
+        4, 1, quadrature_order=16, z_points=9
+    )
+    parameters = FrozenStreakParameters(0.02, 1)
+    shape = (discretization.hermite_modes, discretization.mode_count)
+    streak = np.zeros(shape, dtype=complex)
+    roll_y = np.zeros(shape, dtype=complex)
+    roll_z = np.zeros(shape, dtype=complex)
+    roll_y[0, 0] = 0.2j
+    roll_y[0, -1] = -0.2j
+    roll_z[1, 0] = 0.1
+    roll_z[1, -1] = 0.1
+
+    reachable = ReachableOrbitWaveOperator(
+        parameters, discretization, streak, roll_y, roll_z
+    )
+    physical = MeanWaveOperator(
+        parameters,
+        discretization,
+        streak,
+        parameters.nu * roll_y,
+        parameters.nu * roll_z,
+    )
+
+    assert np.allclose(
+        reachable.reduced_matrix(),
+        physical.reduced_matrix(),
+        atol=1e-12,
+    )
 
 
 def test_reprojection_preserves_coefficients_at_identical_scale() -> None:

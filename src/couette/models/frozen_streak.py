@@ -3,9 +3,10 @@
 from dataclasses import dataclass
 
 import numpy as np
-from scipy.linalg import block_diag, eig, null_space
+from scipy.linalg import block_diag, eig
 
 from couette.numerics.hermite import ComplexArray, HermiteFourierDiscretization
+from couette.numerics.solenoidal import HermiteFourierSolenoidalSpace
 
 
 @dataclass(frozen=True)
@@ -60,10 +61,9 @@ class FrozenStreakOperator:
         self.wavenumbers = discretization.z_wavenumbers
         self.streak_y = self.derivative @ self.streak
         self.streak_z = self.streak * (1j * self.wavenumbers[None, :])
-        self.extended_derivative = discretization.first_derivative_matrix(
-            discretization.hermite_modes + 1
+        self.solenoidal_space = HermiteFourierSolenoidalSpace(
+            discretization, self.alpha
         )
-        self._projectors = self._build_projectors()
         self._null_basis: ComplexArray | None = None
         self._matrix: ComplexArray | None = None
         self._reduced_matrix: ComplexArray | None = None
@@ -78,34 +78,10 @@ class FrozenStreakOperator:
 
     @property
     def reduced_dimension(self) -> int:
-        return (
-            (2 * self.discretization.hermite_modes - 1)
-            * self.discretization.mode_count
-        )
+        return self.solenoidal_space.reduced_dimension
 
     def _divergence_matrix(self, wavenumber: float) -> ComplexArray:
-        count = self.discretization.hermite_modes
-        embedding = np.zeros((count + 1, count), dtype=complex)
-        embedding[:count] = np.eye(count, dtype=complex)
-        return np.hstack(
-            [
-                1j * self.alpha * embedding,
-                self.extended_derivative.astype(complex),
-                1j * wavenumber * embedding,
-            ]
-        )
-
-    def _build_projectors(self) -> list[ComplexArray]:
-        projectors: list[ComplexArray] = []
-        identity = np.eye(3 * self.discretization.hermite_modes, dtype=complex)
-        for wavenumber in self.wavenumbers:
-            divergence = self._divergence_matrix(float(wavenumber))
-            gram = divergence @ divergence.conj().T
-            projectors.append(
-                identity
-                - divergence.conj().T @ np.linalg.solve(gram, divergence)
-            )
-        return projectors
+        return self.solenoidal_space.divergence_matrix(wavenumber)
 
     def divergence(self, coefficients: ComplexArray) -> ComplexArray:
         """Return divergence for coefficients shaped ``(z, component, y)``."""
@@ -116,30 +92,11 @@ class FrozenStreakOperator:
         )
         if coefficients.shape != expected:
             raise ValueError(f"coefficients must have shape {expected}")
-        result = np.zeros(
-            (
-                self.discretization.mode_count,
-                self.discretization.hermite_modes + 1,
-            ),
-            dtype=complex,
-        )
-        count = self.discretization.hermite_modes
-        for index, wavenumber in enumerate(self.wavenumbers):
-            result[index, :count] = (
-                1j * self.alpha * coefficients[index, 0]
-                + 1j * wavenumber * coefficients[index, 2]
-            )
-            result[index] += self.extended_derivative @ coefficients[index, 1]
-        return result
+        return self.solenoidal_space.divergence(coefficients)
 
     def project(self, coefficients: ComplexArray) -> ComplexArray:
         """Apply the discrete Leray projection to every z mode."""
-        projected = np.empty_like(coefficients)
-        for index, projector in enumerate(self._projectors):
-            projected[index] = (projector @ coefficients[index].ravel()).reshape(
-                3, self.discretization.hermite_modes
-            )
-        return projected
+        return self.solenoidal_space.project(coefficients)
 
     def _multiply_gradient(
         self, profile_gradient: ComplexArray, coefficients: ComplexArray
@@ -182,11 +139,7 @@ class FrozenStreakOperator:
     def null_basis(self) -> ComplexArray:
         """Return an orthonormal basis for the discrete solenoidal space."""
         if self._null_basis is None:
-            blocks = [
-                null_space(self._divergence_matrix(float(wavenumber)))
-                for wavenumber in self.wavenumbers
-            ]
-            self._null_basis = np.asarray(block_diag(*blocks), dtype=complex)
+            self._null_basis = self.solenoidal_space.null_basis()
         return self._null_basis
 
     def matrix(self) -> ComplexArray:
@@ -287,7 +240,53 @@ class FrozenStreakOperator:
         )
 
 
-class ReachableOrbitWaveOperator(FrozenStreakOperator):
+class MeanWaveOperator(FrozenStreakOperator):
+    r"""Wave operator about an arbitrary physical mean ``(y+S,V,W)``."""
+
+    def __init__(
+        self,
+        parameters: FrozenStreakParameters,
+        discretization: HermiteFourierDiscretization,
+        streak: ComplexArray,
+        mean_y: ComplexArray,
+        mean_z: ComplexArray,
+    ) -> None:
+        super().__init__(parameters, discretization, streak)
+        expected = (discretization.hermite_modes, discretization.mode_count)
+        if mean_y.shape != expected or mean_z.shape != expected:
+            raise ValueError(f"mean cross-flow components must have shape {expected}")
+        self.mean_y = np.asarray(mean_y, dtype=complex)
+        self.mean_z = np.asarray(mean_z, dtype=complex)
+        self.mean_y_y = self.derivative @ self.mean_y
+        self.mean_y_z = self.mean_y * (1j * self.wavenumbers[None, :])
+        self.mean_z_y = self.derivative @ self.mean_z
+        self.mean_z_z = self.mean_z * (1j * self.wavenumbers[None, :])
+
+    def apply(self, coefficients: ComplexArray) -> ComplexArray:
+        """Apply the projected physical-mean wave operator."""
+        base = super().apply(coefficients)
+        mean_terms = np.empty_like(coefficients)
+        for component in range(3):
+            matrix = coefficients[:, component, :].T
+            advected = self.discretization.multiply(
+                self.mean_y, self.derivative @ matrix
+            ) + self.discretization.multiply(
+                self.mean_z,
+                matrix * (1j * self.wavenumbers[None, :]),
+            )
+            mean_terms[:, component, :] = (-advected).T
+        mean_terms[:, 1, :] -= (
+            self._multiply_gradient(self.mean_y_y, coefficients[:, 1, :])
+            + self._multiply_gradient(self.mean_y_z, coefficients[:, 2, :])
+        )
+        mean_terms[:, 2, :] -= (
+            self._multiply_gradient(self.mean_z_y, coefficients[:, 1, :])
+            + self._multiply_gradient(self.mean_z_z, coefficients[:, 2, :])
+        )
+        return base + self.project(mean_terms)
+
+
+class ReachableOrbitWaveOperator(MeanWaveOperator):
     r"""Wave operator about ``(y+S, nu V, nu W)`` on the reachable orbit."""
 
     def __init__(
@@ -298,39 +297,18 @@ class ReachableOrbitWaveOperator(FrozenStreakOperator):
         roll_y: ComplexArray,
         roll_z: ComplexArray,
     ) -> None:
-        super().__init__(parameters, discretization, streak)
         expected = (discretization.hermite_modes, discretization.mode_count)
         if roll_y.shape != expected or roll_z.shape != expected:
             raise ValueError(f"roll components must have shape {expected}")
         self.roll_y = np.asarray(roll_y, dtype=complex)
         self.roll_z = np.asarray(roll_z, dtype=complex)
-        self.roll_y_y = self.derivative @ self.roll_y
-        self.roll_y_z = self.roll_y * (1j * self.wavenumbers[None, :])
-        self.roll_z_y = self.derivative @ self.roll_z
-        self.roll_z_z = self.roll_z * (1j * self.wavenumbers[None, :])
-
-    def apply(self, coefficients: ComplexArray) -> ComplexArray:
-        """Apply the projected full-orbit wave operator in physical time."""
-        base = super().apply(coefficients)
-        roll_terms = np.empty_like(coefficients)
-        for component in range(3):
-            matrix = coefficients[:, component, :].T
-            advected = self.discretization.multiply(
-                self.roll_y, self.derivative @ matrix
-            ) + self.discretization.multiply(
-                self.roll_z,
-                matrix * (1j * self.wavenumbers[None, :]),
-            )
-            roll_terms[:, component, :] = (-self.parameters.nu * advected).T
-        roll_terms[:, 1, :] -= self.parameters.nu * (
-            self._multiply_gradient(self.roll_y_y, coefficients[:, 1, :])
-            + self._multiply_gradient(self.roll_y_z, coefficients[:, 2, :])
+        super().__init__(
+            parameters,
+            discretization,
+            streak,
+            parameters.nu * self.roll_y,
+            parameters.nu * self.roll_z,
         )
-        roll_terms[:, 2, :] -= self.parameters.nu * (
-            self._multiply_gradient(self.roll_z_y, coefficients[:, 1, :])
-            + self._multiply_gradient(self.roll_z_z, coefficients[:, 2, :])
-        )
-        return base + self.project(roll_terms)
 
 
 def lift_coefficients(
