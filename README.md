@@ -29,6 +29,12 @@ c\nu\le r_{\mathrm{br},\theta}^{H^2}(\nu;a_0,\delta_0)\le C\nu,
 $$
 
 版本 1 的证否状态和版本 2 的精确量词见 [问题定义](docs/problem/conjecture.md)。
+下一解析里程碑由 [GitHub issue #1](https://github.com/h-lu/Couette/issues/1) 跟踪：先证明
+同一初始 wave 的非自治净交接可以通过 Duhamel/bootstrap 闭合成 full Navier--Stokes
+版本 2 见证，再分别寻找满足假设的可达 profile 或统一 no-go 界。当前
+[设计](docs/superpowers/specs/2026-07-13-v2-conditional-closure-design.md)与
+[执行计划](docs/superpowers/plans/2026-07-13-v2-conditional-closure.md)不声称该条件引理或匹配上界
+已经证明。
 
 ## 证据标签
 
@@ -157,6 +163,8 @@ eigenpair、residual、convergence、tail-bound 和 uniformity 产物。
 - [Lift-up 推导](docs/theory/lift-up.md)
 - [增强耗散推导](docs/theory/enhanced-dissipation.md)
 - [阶段 1 完整定理与兼容性核查](docs/theory/weak-excursion-threshold.md)
+- [版本 2 条件闭合设计](docs/superpowers/specs/2026-07-13-v2-conditional-closure-design.md)
+- [版本 2 条件闭合执行计划](docs/superpowers/plans/2026-07-13-v2-conditional-closure.md)
 - [阶段 0–9 路线图](docs/roadmap/research-stages.md)
 - [阶段 2 冻结谱接口](docs/roadmap/stage-2-frozen-streak-interface.md)
 - [阶段 2 非模态增长接口](docs/roadmap/stage-2-nonmodal-interface.md)
