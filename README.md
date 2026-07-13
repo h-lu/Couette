@@ -52,6 +52,8 @@ python -m venv .venv
 .venv/bin/couette frozen-streak --config configs/frozen_streak.yaml
 .venv/bin/couette nonmodal-streak --config configs/nonmodal_streak.yaml
 .venv/bin/couette time-ordered-streak --config configs/time_ordered_streak.yaml
+.venv/bin/couette rnl-seed-optimize --config configs/rnl_seed_optimization.yaml
+.venv/bin/couette rnl-scout --config configs/rnl_scout.yaml
 .venv/bin/couette reproduce --all
 ```
 
@@ -119,6 +121,14 @@ reachable roll 的完整线性化轨道。输入范数直接使用
 \(\|(I-\Delta)q\|_2\)，并保留 Hermite 导数外溢模和连续无散约束；输出使用 \(L^2\)。
 该工作流仍是有限维线性筛选，不包含非线性反馈或无限维尾界。
 
+### 单流向模 RNL 与 oblique seed 优化
+
+阶段 4 保留一个非零流向模、流向平均 mean 及两者之间的 Reynolds-stress 反馈。
+RNL seed optimizer 在精确 \(H^2\) 球和
+\(q_{-\beta}=\operatorname{diag}(1,1,-1)q_{+\beta}\) 对称类中，以初始 mean-roll
+forcing 的 \(L^2\) 范数为四次目标，执行 Gaussian、跨分辨率 transfer 和确定性随机
+多启动 L-BFGS 搜索。该目标只是有限时间优化的初始化器，不等于 wave regrowth 或猜想上界。
+
 ## 结果格式
 
 每组配置对应
@@ -149,6 +159,7 @@ eigenpair、residual、convergence、tail-bound 和 uniformity 产物。
 - [阶段 3 time-ordered 接口](docs/roadmap/stage-3-time-ordered-interface.md)
 - [阶段 2 非模态 HPC 筛选日志](docs/research-log/2026-07-13-stage-2-nonmodal-hpc.md)
 - [阶段 3 共形 H2 与 whole-path 日志](docs/research-log/2026-07-13-stage-3-h2-time-ordered.md)
+- [阶段 4 RNL 与 sheared-coordinate 日志](docs/research-log/2026-07-13-stage-4-rnl.md)
 - [文献证据矩阵](docs/literature/evidence-matrix.md)
 - [研究日志规范](docs/research-log/README.md)
 

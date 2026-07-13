@@ -40,3 +40,16 @@ def test_projection_of_real_coefficients_retains_required_complex_parts() -> Non
     projected = space.project(coefficients)
     assert np.issubdtype(projected.dtype, np.complexfloating)
     assert np.linalg.norm(space.divergence(projected)) < 1e-11
+
+
+def test_block_basis_is_orthonormal_and_returned_by_copy() -> None:
+    discretization = HermiteFourierDiscretization(4, 1)
+    space = HermiteFourierSolenoidalSpace(discretization, 2.0 * np.pi)
+    basis = space.block_basis(2)
+    np.testing.assert_allclose(
+        basis.conj().T @ basis,
+        np.eye(basis.shape[1]),
+        atol=1e-12,
+    )
+    basis[0, 0] = 0.0
+    assert not np.array_equal(basis, space.block_basis(2))

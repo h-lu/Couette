@@ -1,0 +1,51 @@
+streamwise_mode: 1
+spanwise_mode: 1
+random_seed: 5013
+tail_modes: 8
+gaussian_width: 1.0
+gaussian_crossflow_ratio: 1.0
+levels:
+  - hermite_modes: 24
+    fourier_modes: 3
+    scale: 0.5
+    quadrature_order: 52
+    z_points: 25
+    screening_samples: 500
+    random_restarts: 5
+    max_iterations: 600
+  - hermite_modes: 32
+    fourier_modes: 3
+    scale: 0.5
+    quadrature_order: 68
+    z_points: 25
+    screening_samples: 500
+    random_restarts: 5
+    max_iterations: 600
+  - hermite_modes: 48
+    fourier_modes: 3
+    scale: 0.5
+    quadrature_order: 100
+    z_points: 25
+    screening_samples: 500
+    random_restarts: 5
+    max_iterations: 600
+  - hermite_modes: 64
+    fourier_modes: 3
+    scale: 0.5
+    quadrature_order: 132
+    z_points: 25
+    screening_samples: 200
+    random_restarts: 4
+    max_iterations: 700
+transfer_discretizations:
+  - hermite_modes: 96
+    fourier_modes: 4
+    scale: 0.5
+    quadrature_order: 196
+    z_points: 33
+  - hermite_modes: 128
+    fourier_modes: 5
+    scale: 0.5
+    quadrature_order: 260
+    z_points: 41
+output_root: results

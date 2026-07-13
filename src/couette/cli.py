@@ -10,6 +10,9 @@ from couette.experiments.frozen_streak import run_frozen_streak
 from couette.experiments.lift_up import run_lift_up
 from couette.experiments.nonmodal_streak import run_nonmodal_streak
 from couette.experiments.rnl_scout import run_rnl_scout
+from couette.experiments.rnl_seed_optimization import (
+    run_rnl_seed_optimization,
+)
 from couette.experiments.time_ordered_streak import run_time_ordered_streak
 from couette.io import load_yaml
 
@@ -22,6 +25,7 @@ def _parser() -> argparse.ArgumentParser:
         "enhanced-dissipation",
         "frozen-streak",
         "nonmodal-streak",
+        "rnl-seed-optimize",
         "rnl-scout",
         "time-ordered-streak",
     ):
@@ -58,6 +62,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(result)
         elif arguments.command == "rnl-scout":
             result = run_rnl_scout(load_yaml(arguments.config), repository_root)
+            print(result)
+        elif arguments.command == "rnl-seed-optimize":
+            result = run_rnl_seed_optimization(
+                load_yaml(arguments.config), repository_root
+            )
             print(result)
         else:
             for config_path, runner in (

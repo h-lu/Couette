@@ -37,6 +37,16 @@ class HermiteFourierSolenoidalSpace:
     def reduced_dimension(self) -> int:
         return sum(block.shape[1] for block in self._block_bases)
 
+    def block_basis(self, mode_index: int) -> ComplexArray:
+        """Return a copy of one Fourier block's orthonormal null basis."""
+        if (
+            isinstance(mode_index, bool)
+            or not isinstance(mode_index, (int, np.integer))
+            or not 0 <= int(mode_index) < len(self._block_bases)
+        ):
+            raise ValueError("mode_index lies outside the retained Fourier blocks")
+        return np.asarray(self._block_bases[int(mode_index)].copy(), dtype=complex)
+
     def divergence_matrix(self, spanwise_wavenumber: float) -> ComplexArray:
         """Return the rectangular N-to-N+1 divergence block."""
         count = self.discretization.hermite_modes
