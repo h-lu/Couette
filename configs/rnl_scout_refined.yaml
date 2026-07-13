@@ -8,6 +8,7 @@ amplitude_factors:
   - 10.0
   - 30.0
 streamwise_mode: 1
+coordinate_system: sheared
 final_time_factor: 4.0
 time_points: 41
 seed_kind: gaussian_oblique_pair
@@ -19,10 +20,10 @@ candidate_regrowth_ratio: 2.0
 candidate_initial_fraction: 0.1
 tail_fraction_tolerance: 0.05
 discretization:
-  hermite_modes: 96
+  hermite_modes: 24
   fourier_modes: 4
-  scale: 0.25
-  quadrature_order: 196
+  scale: 1.0
+  quadrature_order: 52
   z_points: 33
 ode_relative_tolerance: 1.0e-9
 ode_absolute_tolerance: 1.0e-11

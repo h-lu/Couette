@@ -6,11 +6,15 @@ import pytest
 from couette.experiments.rnl_scout import run_rnl_scout
 
 
-def test_rnl_scout_writes_wave_only_contract(tmp_path: Path) -> None:
+@pytest.mark.parametrize("coordinate_system", ["eulerian", "sheared"])
+def test_rnl_scout_writes_wave_only_contract(
+    tmp_path: Path, coordinate_system: str
+) -> None:
     config = {
         "nus": [0.05],
         "amplitude_factors": [1.0],
         "streamwise_mode": 1,
+        "coordinate_system": coordinate_system,
         "final_time_factor": 0.001,
         "time_points": 3,
         "seed_kind": "gaussian_oblique_pair",
@@ -23,7 +27,7 @@ def test_rnl_scout_writes_wave_only_contract(tmp_path: Path) -> None:
             "quadrature_order": 16,
             "z_points": 13,
         },
-        "output_root": str(tmp_path),
+        "output_root": str(tmp_path / coordinate_system),
     }
     result = run_rnl_scout(config, Path.cwd())
     expected = {
@@ -45,3 +49,4 @@ def test_rnl_scout_writes_wave_only_contract(tmp_path: Path) -> None:
     assert run["maximum_wave_divergence_defect"] < 1e-10
     assert run["maximum_mean_reality_defect"] < 1e-10
     assert run["maximum_interaction_exchange_defect"] < 1e-10
+    assert summary["coordinate_system"] == coordinate_system

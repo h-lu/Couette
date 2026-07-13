@@ -12,6 +12,10 @@ from couette.models.rnl import (
     SingleStreamwiseModeRNL,
     integrate_rnl,
 )
+from couette.models.sheared_rnl import (
+    ShearedSingleStreamwiseModeRNL,
+    integrate_sheared_rnl,
+)
 from couette.numerics.hermite import HermiteFourierDiscretization
 
 
@@ -57,9 +61,7 @@ def _interaction_exchange_defect(
     mean_rate = model.mean_space.project(
         -model.reynolds_stress_divergence(state.wave)
     )
-    wave_rate = model.wave_space.project(
-        -model.mean_gradient_coupling(state.mean, state.wave)
-    )
+    wave_rate = -model.mean_gradient_coupling(state.mean, state.wave)
     mean_transfer = float(np.vdot(state.mean, mean_rate).real)
     wave_transfer = float(np.vdot(state.wave, wave_rate).real)
     scale = max(abs(mean_transfer), abs(wave_transfer), 1e-300)
@@ -89,6 +91,7 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
     streamwise_mode = config.get("streamwise_mode")
     final_time_factor = float(config["final_time_factor"])
     time_points = int(config["time_points"])
+    coordinate_system = str(config.get("coordinate_system", "sheared"))
     seed_kind = str(config.get("seed_kind", "gaussian_oblique_pair"))
     random_seed = int(config.get("random_seed", 0))
     seed_hermite_decay = float(config.get("seed_hermite_decay", 1.5))
@@ -105,6 +108,8 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
         raise ValueError("final_time_factor must be finite and positive")
     if time_points < 2:
         raise ValueError("time_points must be at least two")
+    if coordinate_system not in {"eulerian", "sheared"}:
+        raise ValueError("coordinate_system must be eulerian or sheared")
     if (
         not np.isfinite(seed_hermite_decay)
         or seed_hermite_decay < 0.0
@@ -152,7 +157,12 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
         source_tree_sha256=str(metadata["source_tree_sha256"]),
     )
 
-    reference_model = SingleStreamwiseModeRNL(
+    model_type = (
+        ShearedSingleStreamwiseModeRNL
+        if coordinate_system == "sheared"
+        else SingleStreamwiseModeRNL
+    )
+    reference_model = model_type(
         RNLParameters(
             float(nus[0]),
             streamwise_mode,
@@ -222,7 +232,7 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
             float(nu) * reference_model.alpha**2
         ) ** (-1.0 / 3.0)
         final_time = final_time_factor * enhanced_dissipation_time
-        model = SingleStreamwiseModeRNL(
+        model = model_type(
             RNLParameters(
                 float(nu),
                 streamwise_mode,
@@ -238,12 +248,29 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
                 mean=np.zeros(model.tensor_shape, dtype=complex),
                 wave=float(amplitude_factor * nu) * unit_state.wave,
             )
-            trajectory = integrate_rnl(model, initial_state)
+            if isinstance(model, ShearedSingleStreamwiseModeRNL):
+                trajectory = integrate_sheared_rnl(model, initial_state)
+            else:
+                trajectory = integrate_rnl(model, initial_state)
             run_rows: list[dict[str, float]] = []
             for time in times:
                 state = trajectory.evaluate(float(time))
                 l2 = model.l2_breakdown(state)
-                h2 = model.h2_breakdown(state)
+                if isinstance(model, ShearedSingleStreamwiseModeRNL):
+                    h2 = model.physical_h2_breakdown(state, float(time))
+                    wave_divergence = float(
+                        np.linalg.norm(model.wave_divergence(state.wave, float(time)))
+                        / max(float(np.linalg.norm(state.wave)), 1e-300)
+                    )
+                    h2_overflow = model.wave_h2_overflow_fraction(
+                        state.wave, float(time)
+                    )
+                else:
+                    h2 = model.h2_breakdown(state)
+                    wave_divergence = _relative_divergence(
+                        model.wave_space, state.wave
+                    )
+                    h2_overflow = 0.0
                 row = {
                     "nu": float(nu),
                     "amplitude_factor": float(amplitude_factor),
@@ -262,15 +289,14 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
                     "mean_divergence_defect": _relative_divergence(
                         model.mean_space, state.mean
                     ),
-                    "wave_divergence_defect": _relative_divergence(
-                        model.wave_space, state.wave
-                    ),
+                    "wave_divergence_defect": wave_divergence,
                     "mean_reality_defect": model.real_symmetry_defect(state.mean),
                     "interaction_exchange_defect": _interaction_exchange_defect(
                         model, state
                     ),
                     "mean_tail_fraction": _tensor_tail_fraction(state.mean),
                     "wave_tail_fraction": _tensor_tail_fraction(state.wave),
+                    "wave_h2_overflow_fraction": h2_overflow,
                 }
                 series_rows.append(row)
                 run_rows.append(row)
@@ -298,7 +324,13 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
             maximum_wave_tail = max(
                 row["wave_tail_fraction"] for row in run_rows
             )
-            wave_tail_resolved = maximum_wave_tail <= tail_fraction_tolerance
+            maximum_h2_overflow = max(
+                row["wave_h2_overflow_fraction"] for row in run_rows
+            )
+            wave_resolution_resolved = (
+                maximum_wave_tail <= tail_fraction_tolerance
+                and maximum_h2_overflow <= tail_fraction_tolerance
+            )
             summaries.append(
                 {
                     "nu": float(nu),
@@ -326,7 +358,7 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
                         and late_from_minimum >= nonmonotonicity_ratio
                     ),
                     "regrowth_candidate": bool(
-                        wave_tail_resolved
+                        wave_resolution_resolved
                         and minimum_is_interior
                         and late_index > minimum_index
                         and late_from_minimum >= candidate_regrowth_ratio
@@ -360,7 +392,8 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
                     ),
                     "maximum_mean_tail_fraction": maximum_mean_tail,
                     "maximum_wave_tail_fraction": maximum_wave_tail,
-                    "wave_tail_resolved": wave_tail_resolved,
+                    "maximum_wave_h2_overflow_fraction": maximum_h2_overflow,
+                    "wave_resolution_resolved": wave_resolution_resolved,
                     "nfev": float(trajectory.nfev),
                 }
             )
@@ -394,6 +427,7 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
                 "u,v have equal signs and w has opposite signs"
             ),
             "seed_kind": seed_kind,
+            "coordinate_system": coordinate_system,
             "normalization": (
                 "mean + (q exp(i alpha x) + c.c.) / sqrt(2); "
                 "initial exact-H2 norm = amplitude_factor * nu"
@@ -411,8 +445,8 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
             "candidate_initial_fraction": candidate_initial_fraction,
             "tail_fraction_tolerance": tail_fraction_tolerance,
             "run_count": len(summaries),
-            "all_runs_wave_tail_resolved": all(
-                bool(row["wave_tail_resolved"]) for row in summaries
+            "all_runs_wave_resolution_resolved": all(
+                bool(row["wave_resolution_resolved"]) for row in summaries
             ),
             "any_sampled_wave_nonmonotonicity": any(
                 bool(row["sampled_wave_nonmonotonicity"]) for row in summaries
