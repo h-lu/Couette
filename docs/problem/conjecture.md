@@ -69,6 +69,15 @@ Remark 1 与局部适定性命题
 **数值证据。** Lower-branch 相干结构、edge tracking 和 minimal-seed 计算支持 roll–streak–wave
 机制，但常用能量范数和有限计算盒不能直接确定本定义中的 $H^2$ 指数。
 
+**有限维候选族筛选。** 对 total-target RNL 的 \(C=30\) peak-streak snapshot、
+\(\nu\in\{0.02,0.01,0.005\}\)、首个非零流向 wave 和当前对称截断，冻结计算的
+exact \(H^2\to L^2\) 曲线从 \(t=0\) 起严格下降，full--zero 最大相对瞬态效应不超过
+\(3.81\times10^{-8}\)，低于预设 \(10^{-5}\) materiality 门；谱结果则因 eigenvector
+tail 未过门而仍是 raw。完整有限维产物见
+[`45d0d0da69a4`](../../results/rnl_frozen_analysis/45d0d0da69a4/)。因此只退出当前
+peak-streak wave-only 候选分支；这不排除其他可达 snapshot、模态或 roll+wave 联合
+full-orbit 机制，也不改变上述下界或工作猜想。
+
 **工作猜想。** 缺失的是同一 $H^2$ 框架中的上界构造：waves 必须先受到增强耗散，随后由动态
 streak 重新增长到固定尺度。
 

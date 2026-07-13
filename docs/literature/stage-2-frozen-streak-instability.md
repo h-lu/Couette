@@ -64,3 +64,27 @@ spanwise 侧带使 \(m\leftrightarrow m\pm2\) 不在截断边界；随后才扩�
 3. 即使冻结传播有增益，还要核查增益时间短于 snapshot 的显著演化时间；否则必须升级为
    time-ordered/full-orbit propagator。
 4. 文献的百分比幅值和有壁经验增益只作机制提示，不进入本猜想的常数链。
+
+## total-target peak-streak artifact 的解释
+
+RNL peak-streak 冻结产物
+[`45d0d0da69a4`](../../results/rnl_frozen_analysis/45d0d0da69a4/) 对
+\(\nu=0.02,0.01,0.005\) 得到 full 谱界 base/refined 分别为
+\((-1.123,-1.177)\)、\((-0.5637,-0.5926)\)、\((-0.2821,-0.2968)\)。但所有谱项都因
+eigenvector tail 未过门而只能保留为 raw；特别是 full--zero 谱通道仍是
+`unresolved_participant_screen`，不能用其极小有限矩阵差值作谱稳定结论。
+
+更可靠的 exact \(H^2\to L^2\) 曲线在
+\(t/t_{ED}=0,0.001,0.003,0.01,0.03,0.1,0.25,\ldots,2.5\) 上严格递减，峰值均在
+\(t=0\)，base/refined 增益为 \(0.024609/0.024641\)。full--zero 最大相对瞬态效应不超过
+\(3.81\times10^{-8}\)，低于 \(10^{-5}\) materiality 门。只有 \(\nu=0.005\) 的 numerical
+abscissa 为正；预算显示这是 base Couette 的 \(P_C\approx0.460\) 超过
+\(D\approx0.287\)，而 streak \(P_y\approx-1.45\times10^{-8}\) 略微稳定化。
+
+pure/full 的事后 Duhamel 连续/条件公式 collocation 代入值约为
+\(6\times10^{-5}\)--\(8\times10^{-5}\) 与
+\(4\times10^{-4}\)--\(1.3\times10^{-3}\)；它们尚不是连续 \(L^\infty\) 证书，只作量级
+诊断，不能证明直接 SVD 对照中的
+\(10^{-8}\) 差异。这个结果与文献中“最大 streak 未必是最危险 profile”一致：当前
+peak-streak wave-only 分支可以退出，但应继续扫描最大局部剪切、拐点和
+streak--wave product snapshots，随后进入 \(O(\nu)\) roll+wave 联合 full-orbit 路线。
