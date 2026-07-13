@@ -1,0 +1,21 @@
+{
+  "config_digest": "5dbe7562d9c3",
+  "git_commit": "116b10eda8a29c75165edcc4b6d0645f02c3f13c",
+  "git_worktree_dirty": true,
+  "invocation": [
+    "/Users/wangxq/Documents/Couette/src/couette/cli.py",
+    "time-ordered-streak",
+    "--config",
+    "configs/time_ordered_streak.yaml"
+  ],
+  "packages": {
+    "matplotlib": "3.10.8",
+    "numpy": "2.2.6",
+    "pyyaml": "6.0.3",
+    "scipy": "1.16.3"
+  },
+  "platform": "macOS-26.5-arm64-arm-64bit",
+  "python": "3.12.7",
+  "source_tree_sha256": "a6688883aea9b45dfb67db407dc8f9de324cff778f04edffd34a7279c02be682",
+  "timestamp_utc": "2026-07-13T03:22:18.221086+00:00"
+}

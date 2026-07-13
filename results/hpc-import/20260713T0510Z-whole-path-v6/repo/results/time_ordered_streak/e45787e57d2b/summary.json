@@ -1,0 +1,38 @@
+{
+  "entries": [
+    {
+      "frozen_start_gain_at_dynamic_peak_time": 0.05091028146512646,
+      "full_vs_pure_log_gain_drift": 0.7221482004596642,
+      "nu": 0.01,
+      "nu_times_peak_h2_to_l2_gain": 0.0003950471114562198,
+      "peak_elapsed_physical_time": 1.3631597507013191,
+      "peak_elapsed_tau": 0.013631597507013192,
+      "peak_elapsed_tau_ed_factor": 1.0,
+      "peak_h2_to_l2_gain": 0.03950471114562198,
+      "pure_streak_gain_at_dynamic_peak_time": 0.01918774384584276,
+      "streak_control_gain_ratio": 2.7907840810836304
+    },
+    {
+      "frozen_start_gain_at_dynamic_peak_time": 0.04407467862782051,
+      "full_vs_pure_log_gain_drift": 0.39619268959752807,
+      "nu": 0.005,
+      "nu_times_peak_h2_to_l2_gain": 0.0002058312985989714,
+      "peak_elapsed_physical_time": 1.28810524820853,
+      "peak_elapsed_tau": 0.00644052624104265,
+      "peak_elapsed_tau_ed_factor": 0.75,
+      "peak_h2_to_l2_gain": 0.04116625971979428,
+      "pure_streak_gain_at_dynamic_peak_time": 0.027699830454666736,
+      "streak_control_gain_ratio": 2.172603918347853
+    }
+  ],
+  "evidence_level": "finite-dimensional time-ordered full-orbit candidate",
+  "included_reachable_roll": true,
+  "statuses": [
+    "raw_time_ordered_candidate",
+    "screened_discrete_full_orbit_candidate"
+  ],
+  "validated_full_orbit_linear_regrowth": false,
+  "validated_linear_dynamic_pde_regrowth": false,
+  "validated_nonlinear_breakdown": false,
+  "warning": "Time ordering remains finite-dimensional and omits infinite-dimensional tails and nonlinear feedback."
+}

@@ -1,0 +1,33 @@
+{
+  "entries": [
+    {
+      "frozen_start_gain_at_dynamic_peak_time": 0.024652770393080472,
+      "nu": 0.01,
+      "nu_times_peak_h2_to_l2_gain": 0.0002465277039308047,
+      "peak_elapsed_physical_time": 0.0,
+      "peak_elapsed_tau": 0.0,
+      "peak_elapsed_tau_ed_factor": 0.0,
+      "peak_h2_to_l2_gain": 0.024652770393080472,
+      "streak_control_gain_ratio": 1.0
+    },
+    {
+      "frozen_start_gain_at_dynamic_peak_time": 0.029083632398876267,
+      "nu": 0.005,
+      "nu_times_peak_h2_to_l2_gain": 0.00014630257322405395,
+      "peak_elapsed_physical_time": 0.8587368321390199,
+      "peak_elapsed_tau": 0.0042936841606950995,
+      "peak_elapsed_tau_ed_factor": 0.5,
+      "peak_h2_to_l2_gain": 0.02926051464481079,
+      "streak_control_gain_ratio": 1.4139407910907063
+    }
+  ],
+  "evidence_level": "finite-dimensional time-ordered pure-streak candidate",
+  "statuses": [
+    "raw_time_ordered_candidate",
+    "screened_discrete_pure_streak_candidate"
+  ],
+  "validated_full_orbit_linear_regrowth": false,
+  "validated_linear_dynamic_pde_regrowth": false,
+  "validated_nonlinear_breakdown": false,
+  "warning": "Pure-streak time ordering omits the reachable roll terms, infinite-dimensional tails, and nonlinear feedback."
+}

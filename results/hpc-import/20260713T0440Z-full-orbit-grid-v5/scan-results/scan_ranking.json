@@ -1,0 +1,303 @@
+{
+  "failed_records": 0,
+  "ranking": [
+    {
+      "amplitude": 60.0,
+      "beta_h2_to_l2_gain": 1.4177363104159906,
+      "classification": "raw_full_orbit_scaling_signal",
+      "gain_monotone_as_nu_decreases": true,
+      "gain_r_squared": 0.9937255321271647,
+      "initial_roll_h2": 10881.180647101417,
+      "maximum_full_vs_pure_log_gain_drift": 0.6247798478955007,
+      "minimum_final_direction_overlap": 0.6064367032646001,
+      "minimum_transfer_efficiency": 0.35315172932007194,
+      "nu_times_gain_nondecreasing_as_nu_decreases": true,
+      "nu_times_gains": [
+        0.0005432251268086865,
+        0.0006338591271360857,
+        0.0009693534702459977
+      ],
+      "nus": [
+        0.01,
+        0.005,
+        0.0025
+      ],
+      "peak_h2_to_l2_gains": [
+        0.054322512680868656,
+        0.12677182542721713,
+        0.3877413880983991
+      ],
+      "screened_status_all_nus": false,
+      "slow_time_start": 0.025,
+      "smallest_nu": 0.0025,
+      "smallest_nu_gain": 0.3877413880983991,
+      "smallest_nu_times_gain": 0.0009693534702459977,
+      "streamwise_mode": 1
+    },
+    {
+      "amplitude": 60.0,
+      "beta_h2_to_l2_gain": 1.1522589995347534,
+      "classification": "raw_full_orbit_scaling_signal",
+      "gain_monotone_as_nu_decreases": true,
+      "gain_r_squared": 0.9998154923152156,
+      "initial_roll_h2": 10881.180647101417,
+      "maximum_full_vs_pure_log_gain_drift": 0.8538497350376688,
+      "minimum_final_direction_overlap": 0.6021459236947921,
+      "minimum_transfer_efficiency": 0.3713031230467089,
+      "nu_times_gain_nondecreasing_as_nu_decreases": true,
+      "nu_times_gains": [
+        0.0006114953381973508,
+        0.0006669084457734683,
+        0.00075520038454694
+      ],
+      "nus": [
+        0.01,
+        0.005,
+        0.0025
+      ],
+      "peak_h2_to_l2_gains": [
+        0.06114953381973508,
+        0.13338168915469364,
+        0.302080153818776
+      ],
+      "screened_status_all_nus": false,
+      "slow_time_start": 0.015,
+      "smallest_nu": 0.0025,
+      "smallest_nu_gain": 0.302080153818776,
+      "smallest_nu_times_gain": 0.00075520038454694,
+      "streamwise_mode": 1
+    },
+    {
+      "amplitude": 60.0,
+      "beta_h2_to_l2_gain": 1.119527509371303,
+      "classification": "raw_full_orbit_scaling_signal",
+      "gain_monotone_as_nu_decreases": true,
+      "gain_r_squared": 0.9895019893093299,
+      "initial_roll_h2": 10881.180647101417,
+      "maximum_full_vs_pure_log_gain_drift": 0.26062901605157895,
+      "minimum_final_direction_overlap": 0.1568237008502188,
+      "minimum_transfer_efficiency": 0.33936813936545734,
+      "nu_times_gain_nondecreasing_as_nu_decreases": false,
+      "nu_times_gains": [
+        0.0002984761740135345,
+        0.0002823362827028228,
+        0.0003522673565100802
+      ],
+      "nus": [
+        0.01,
+        0.005,
+        0.0025
+      ],
+      "peak_h2_to_l2_gains": [
+        0.029847617401353447,
+        0.05646725654056456,
+        0.14090694260403208
+      ],
+      "screened_status_all_nus": false,
+      "slow_time_start": 0.04,
+      "smallest_nu": 0.0025,
+      "smallest_nu_gain": 0.14090694260403208,
+      "smallest_nu_times_gain": 0.0003522673565100802,
+      "streamwise_mode": 1
+    },
+    {
+      "amplitude": 40.0,
+      "beta_h2_to_l2_gain": 0.31527725107260907,
+      "classification": "raw_full_orbit_scaling_signal",
+      "gain_monotone_as_nu_decreases": true,
+      "gain_r_squared": 0.9250565495634817,
+      "initial_roll_h2": 7254.120431400948,
+      "maximum_full_vs_pure_log_gain_drift": 0.2841876429717489,
+      "minimum_final_direction_overlap": 0.4951952046546582,
+      "minimum_transfer_efficiency": 0.5459163566149645,
+      "nu_times_gain_nondecreasing_as_nu_decreases": false,
+      "nu_times_gains": [
+        0.0003177360774448551,
+        0.00017748237476629552,
+        0.00012297656481679344
+      ],
+      "nus": [
+        0.01,
+        0.005,
+        0.0025
+      ],
+      "peak_h2_to_l2_gains": [
+        0.03177360774448551,
+        0.035496474953259104,
+        0.04919062592671738
+      ],
+      "screened_status_all_nus": false,
+      "slow_time_start": 0.025,
+      "smallest_nu": 0.0025,
+      "smallest_nu_gain": 0.04919062592671738,
+      "smallest_nu_times_gain": 0.00012297656481679344,
+      "streamwise_mode": 1
+    },
+    {
+      "amplitude": 40.0,
+      "beta_h2_to_l2_gain": 0.257641800304634,
+      "classification": "raw_full_orbit_scaling_signal",
+      "gain_monotone_as_nu_decreases": true,
+      "gain_r_squared": 0.9924124680976593,
+      "initial_roll_h2": 7254.120431400948,
+      "maximum_full_vs_pure_log_gain_drift": 0.15527066111456866,
+      "minimum_final_direction_overlap": 0.3541420159014263,
+      "minimum_transfer_efficiency": 0.34690238825608627,
+      "nu_times_gain_nondecreasing_as_nu_decreases": false,
+      "nu_times_gains": [
+        0.0002554480504625234,
+        0.00014862247281720558,
+        9.12763828504586e-05
+      ],
+      "nus": [
+        0.01,
+        0.005,
+        0.0025
+      ],
+      "peak_h2_to_l2_gains": [
+        0.02554480504625234,
+        0.029724494563441114,
+        0.036510553140183435
+      ],
+      "screened_status_all_nus": false,
+      "slow_time_start": 0.04,
+      "smallest_nu": 0.0025,
+      "smallest_nu_gain": 0.036510553140183435,
+      "smallest_nu_times_gain": 9.12763828504586e-05,
+      "streamwise_mode": 1
+    },
+    {
+      "amplitude": 20.0,
+      "beta_h2_to_l2_gain": 0.24624947480980056,
+      "classification": "raw_full_orbit_scaling_signal",
+      "gain_monotone_as_nu_decreases": true,
+      "gain_r_squared": 0.9907318516978775,
+      "initial_roll_h2": 3627.060215700474,
+      "maximum_full_vs_pure_log_gain_drift": 0.2986321912531782,
+      "minimum_final_direction_overlap": 0.17890498683691855,
+      "minimum_transfer_efficiency": 0.7560110203794802,
+      "nu_times_gain_nondecreasing_as_nu_decreases": false,
+      "nu_times_gains": [
+        0.000253828415394978,
+        0.00014629192825624628,
+        8.927650988169621e-05
+      ],
+      "nus": [
+        0.01,
+        0.005,
+        0.0025
+      ],
+      "peak_h2_to_l2_gains": [
+        0.0253828415394978,
+        0.029258385651249257,
+        0.035710603952678485
+      ],
+      "screened_status_all_nus": false,
+      "slow_time_start": 0.015,
+      "smallest_nu": 0.0025,
+      "smallest_nu_gain": 0.035710603952678485,
+      "smallest_nu_times_gain": 8.927650988169621e-05,
+      "streamwise_mode": 1
+    },
+    {
+      "amplitude": 20.0,
+      "beta_h2_to_l2_gain": 0.22270594109609068,
+      "classification": "raw_full_orbit_scaling_signal",
+      "gain_monotone_as_nu_decreases": true,
+      "gain_r_squared": 0.9681115807330013,
+      "initial_roll_h2": 3627.060215700474,
+      "maximum_full_vs_pure_log_gain_drift": 0.09122327124622798,
+      "minimum_final_direction_overlap": 0.5298947042204066,
+      "minimum_transfer_efficiency": 0.8979238233803868,
+      "nu_times_gain_nondecreasing_as_nu_decreases": false,
+      "nu_times_gains": [
+        0.00024652770393080483,
+        0.0001370258378415631,
+        8.392436743302092e-05
+      ],
+      "nus": [
+        0.01,
+        0.005,
+        0.0025
+      ],
+      "peak_h2_to_l2_gains": [
+        0.024652770393080482,
+        0.02740516756831262,
+        0.033569746973208366
+      ],
+      "screened_status_all_nus": false,
+      "slow_time_start": 0.025,
+      "smallest_nu": 0.0025,
+      "smallest_nu_gain": 0.033569746973208366,
+      "smallest_nu_times_gain": 8.392436743302092e-05,
+      "streamwise_mode": 1
+    },
+    {
+      "amplitude": 20.0,
+      "beta_h2_to_l2_gain": 0.164779344266313,
+      "classification": "raw_full_orbit_scaling_signal",
+      "gain_monotone_as_nu_decreases": true,
+      "gain_r_squared": 0.7745671363891099,
+      "initial_roll_h2": 3627.060215700474,
+      "maximum_full_vs_pure_log_gain_drift": 0.03661957972461538,
+      "minimum_final_direction_overlap": 0.5711051590750715,
+      "minimum_transfer_efficiency": 0.9569439359775685,
+      "nu_times_gain_nondecreasing_as_nu_decreases": false,
+      "nu_times_gains": [
+        0.00024652770393080483,
+        0.00012419067638124926,
+        7.744846063008312e-05
+      ],
+      "nus": [
+        0.01,
+        0.005,
+        0.0025
+      ],
+      "peak_h2_to_l2_gains": [
+        0.024652770393080482,
+        0.02483813527624985,
+        0.030979384252033247
+      ],
+      "screened_status_all_nus": false,
+      "slow_time_start": 0.04,
+      "smallest_nu": 0.0025,
+      "smallest_nu_gain": 0.030979384252033247,
+      "smallest_nu_times_gain": 7.744846063008312e-05,
+      "streamwise_mode": 1
+    },
+    {
+      "amplitude": 40.0,
+      "beta_h2_to_l2_gain": 0.13191565996861945,
+      "classification": "raw_full_orbit_scaling_signal",
+      "gain_monotone_as_nu_decreases": true,
+      "gain_r_squared": 0.9085761037514946,
+      "initial_roll_h2": 7254.120431400948,
+      "maximum_full_vs_pure_log_gain_drift": 0.7221482004596602,
+      "minimum_final_direction_overlap": 0.11956424526008877,
+      "minimum_transfer_efficiency": 0.4242903968678663,
+      "nu_times_gain_nondecreasing_as_nu_decreases": false,
+      "nu_times_gains": [
+        0.00039504711145621935,
+        0.00020583129859897127,
+        0.00011857961621138646
+      ],
+      "nus": [
+        0.01,
+        0.005,
+        0.0025
+      ],
+      "peak_h2_to_l2_gains": [
+        0.039504711145621936,
+        0.041166259719794256,
+        0.047431846484554584
+      ],
+      "screened_status_all_nus": false,
+      "slow_time_start": 0.015,
+      "smallest_nu": 0.0025,
+      "smallest_nu_gain": 0.047431846484554584,
+      "smallest_nu_times_gain": 0.00011857961621138646,
+      "streamwise_mode": 1
+    }
+  ],
+  "warning": "Rankings remain finite-dimensional linear full-orbit screens; they do not validate nonlinear breakdown."
+}

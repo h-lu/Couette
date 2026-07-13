@@ -1,0 +1,17 @@
+{
+  "artifacts_sha256": {
+    "config.json": "243b1e04cd0a3557d017182b884d92d16a08e81b485f7be8a5430cc2b26e57de",
+    "discretization.json": "def93ea9430d7add0940adf6905f47e5c24f9445d1e57ad9723b30022d2e638b",
+    "matrix_diagnostics.csv": "e5fd6134b633d164875eccb6f36628b3aa26ad73e98b3a7b0ff4852236504c82",
+    "metadata.json": "e5619ef2408e3e4a38177c2233b52432728b99f52e8ab823308a983af6f5d8f8",
+    "optimal_vectors.npz": "f09aa42bba6c46464746dccb75e59816811f87ab0ebfae7e148c9475004b7574",
+    "profile.json": "1143a6ecc1828d5dac19aadd5614a1997019775612cf9165dc7fb3234915715b",
+    "profile.npz": "588a454ac8533d2336e01b156192567f69dd089f4b0b1556804aa95df07f6370",
+    "resolvent_scan.csv": "d57d13b40fa8f9da84b418400f7174b3c6c5af96d4ef23df42509e6c9d525bce",
+    "scale_validation.csv": "dea0716201b115fa88a9eab8e9fe289ff5c200be795a5f4de6f0cf4bbc2b2f00",
+    "summary.json": "e3f34435376d73f592a4bce6c8b25266769d30343b20b5cf21bbb5bf81ddf5a7",
+    "transient_gain.csv": "221deba4855b24878d801428264f413d19fb4dcac9f9e0baf568e1349af8e921",
+    "validation.json": "787ca0ec7bb51ce63e7c7eb18086b1127a37a26cea274f4b517bf74f00442123"
+  },
+  "completed_utc": "2026-07-13T03:13:19.171298+00:00"
+}

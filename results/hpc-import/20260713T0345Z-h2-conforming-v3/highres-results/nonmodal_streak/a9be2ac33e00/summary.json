@@ -1,0 +1,64 @@
+{
+  "entries": [
+    {
+      "control_h2_to_l2_gain_at_peak_time": 0.014047182747425542,
+      "control_resolvent_gain_at_peak_shift": 0.9881056561970798,
+      "control_spectral_abscissa": -0.050717441342778,
+      "control_transient_gain_at_peak_time": 0.5884204880707772,
+      "early_h2_to_l2_gain_proxy": 1.406405687351762,
+      "early_interval_nonoverlap": true,
+      "early_log_decay": -0.21787180808242937,
+      "early_optimistic_eta": 8.564985316945114,
+      "early_requested_time": 2.726319501402638,
+      "initial_roll_h2": 7254.120431400944,
+      "maximum_kreiss_sample": 10.702379660286686,
+      "net_amplitude_proxy": 208.23721594250236,
+      "nu": 0.00125,
+      "nu_times_peak_h2_to_l2_gain": 0.0021859546660884708,
+      "numerical_abscissa": 2.274239508939102,
+      "peak_h2_to_l2_gain": 1.7487637328707766,
+      "peak_h2_to_l2_squared_gain": 3.0581745934041327,
+      "peak_h2_to_l2_time": 10.905278005610551,
+      "peak_resolvent_gain": 58.35621275850906,
+      "peak_resolvent_shift": {
+        "imag": 8.75,
+        "real": 0.18339743369871353
+      },
+      "peak_transient_amplitude_gain": 258.92791414967263,
+      "peak_transient_time": 10.905278005610551,
+      "profile_divergence_defect": 1.2062959534234033e-15,
+      "profile_real_symmetry_defect": 3.286249740927056e-16,
+      "profile_tail_fraction": 0.00021806140256555402,
+      "refined_spectral_abscissa": 0.4380301013785948,
+      "snapshot_time": 12.0,
+      "spectral_abscissa": 0.4364402394899382,
+      "streak_to_control_h2_to_l2_gain_ratio": 124.49213228832495,
+      "streak_to_control_transient_gain_ratio": 440.03891672536037
+    }
+  ],
+  "evidence_level": "finite-dimensional frozen nonmodal candidate",
+  "h2_to_l2_statuses": [
+    "raw_h2_to_l2_candidate"
+  ],
+  "resolvent_statuses": [
+    "raw_resolvent_candidate"
+  ],
+  "strict_pde_resolvent_validated": false,
+  "transient_statuses": [
+    "raw_transient_candidate"
+  ],
+  "validated_dynamic_regrowth": false,
+  "validation_tolerances": {
+    "frequency_grid_log_drift": 0.05,
+    "gain_log_drift": 0.25,
+    "generator_lift_defect": 0.5,
+    "peak_time_factor_drift": 0.25,
+    "profile_refinement": 0.05,
+    "scale_log_drift": 0.25,
+    "scale_transfer_efficiency": 0.5,
+    "singular_separation": 1.1,
+    "time_grid_log_drift": 0.05,
+    "vector_overlap": 0.5
+  },
+  "warning": "Frozen resolvent/propagator gains do not validate the slow, nonautonomous PDE evolution or nonlinear breakdown."
+}

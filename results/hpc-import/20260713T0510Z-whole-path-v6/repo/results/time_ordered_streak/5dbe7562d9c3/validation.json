@@ -1,0 +1,36 @@
+{
+  "entries": [
+    {
+      "final_direction_overlap": 1.0000000000000002,
+      "midpoint_log_gain_drift": 0.0,
+      "nu": 0.01,
+      "peak_adjoint_residual": 3.563314251659544e-16,
+      "peak_input_norm_defect": 4.440892098500626e-16,
+      "peak_on_time_boundary": true,
+      "peak_primal_residual": 2.0024942130670562e-16,
+      "peak_singular_separation": 1.0000231157598227,
+      "profile_refinement_difference": 0.027726481808732273,
+      "propagator_step_relative_difference": 0.0,
+      "refinement_log_gain_drift": 0.0004943471287317536,
+      "status": "raw_time_ordered_candidate",
+      "step_log_gain_drift": 0.0,
+      "transfer_efficiency": 0.9995057750406781
+    },
+    {
+      "final_direction_overlap": 0.8636151570773514,
+      "midpoint_log_gain_drift": 0.0003040807388661193,
+      "nu": 0.005,
+      "peak_adjoint_residual": 1.8960458956484812e-15,
+      "peak_input_norm_defect": 4.440892098500626e-16,
+      "peak_on_time_boundary": false,
+      "peak_primal_residual": 7.53404771180504e-16,
+      "peak_singular_separation": 1.0372817018982121,
+      "profile_refinement_difference": 0.03556405718590197,
+      "propagator_step_relative_difference": 0.01811682151551706,
+      "refinement_log_gain_drift": 0.003151026472292706,
+      "status": "screened_discrete_pure_streak_candidate",
+      "step_log_gain_drift": 0.00023102861812818176,
+      "transfer_efficiency": 0.9799264163587081
+    }
+  ]
+}

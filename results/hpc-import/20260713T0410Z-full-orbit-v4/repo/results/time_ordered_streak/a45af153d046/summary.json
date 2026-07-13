@@ -1,0 +1,51 @@
+{
+  "entries": [
+    {
+      "frozen_start_gain_at_dynamic_peak_time": 0.04321352452399542,
+      "full_vs_pure_log_gain_drift": 0.48919595319472586,
+      "nu": 0.01,
+      "nu_times_peak_h2_to_l2_gain": 0.00039399290384748966,
+      "peak_elapsed_physical_time": 0.6815798753506596,
+      "peak_elapsed_tau": 0.006815798753506596,
+      "peak_elapsed_tau_ed_factor": 0.5,
+      "peak_h2_to_l2_gain": 0.039399290384748965,
+      "pure_streak_gain_at_dynamic_peak_time": 0.024156460320202758,
+      "streak_control_gain_ratio": 2.126014335353094
+    },
+    {
+      "frozen_start_gain_at_dynamic_peak_time": 0.04253541677270139,
+      "full_vs_pure_log_gain_drift": 0.35002483021251063,
+      "nu": 0.005,
+      "nu_times_peak_h2_to_l2_gain": 0.00019646081171170526,
+      "peak_elapsed_physical_time": 1.28810524820853,
+      "peak_elapsed_tau": 0.00644052624104265,
+      "peak_elapsed_tau_ed_factor": 0.75,
+      "peak_h2_to_l2_gain": 0.03929216234234105,
+      "pure_streak_gain_at_dynamic_peak_time": 0.02768803131370491,
+      "streak_control_gain_ratio": 2.082724916213146
+    },
+    {
+      "frozen_start_gain_at_dynamic_peak_time": 0.045341390217275304,
+      "full_vs_pure_log_gain_drift": 0.10506844736148002,
+      "nu": 0.0025,
+      "nu_times_peak_h2_to_l2_gain": 0.00011349045018150411,
+      "peak_elapsed_physical_time": 3.245821833395974,
+      "peak_elapsed_tau": 0.008114554583489935,
+      "peak_elapsed_tau_ed_factor": 1.5,
+      "peak_h2_to_l2_gain": 0.04539618007260164,
+      "pure_streak_gain_at_dynamic_peak_time": 0.040868496714599974,
+      "streak_control_gain_ratio": 2.5806046356226564
+    }
+  ],
+  "evidence_level": "finite-dimensional time-ordered full-orbit candidate",
+  "included_reachable_roll": true,
+  "statuses": [
+    "screened_discrete_full_orbit_candidate",
+    "screened_discrete_full_orbit_candidate",
+    "raw_time_ordered_candidate"
+  ],
+  "validated_full_orbit_linear_regrowth": false,
+  "validated_linear_dynamic_pde_regrowth": false,
+  "validated_nonlinear_breakdown": false,
+  "warning": "Time ordering remains finite-dimensional and omits infinite-dimensional tails and nonlinear feedback."
+}

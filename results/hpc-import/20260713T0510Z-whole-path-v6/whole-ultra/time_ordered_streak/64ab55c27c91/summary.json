@@ -1,0 +1,26 @@
+{
+  "entries": [
+    {
+      "frozen_start_gain_at_dynamic_peak_time": 0.017214421050389193,
+      "full_vs_pure_log_gain_drift": 1.2461634638750185,
+      "initial_roll_h2": 7254.120431400941,
+      "nu": 0.0025,
+      "nu_times_peak_h2_to_l2_gain": 0.00022514261551480442,
+      "peak_elapsed_physical_time": 4.0,
+      "peak_elapsed_tau": 0.01,
+      "peak_elapsed_tau_ed_factor": 1.848530297709668,
+      "peak_h2_to_l2_gain": 0.09005704620592177,
+      "pure_streak_gain_at_dynamic_peak_time": 0.02590095530509066,
+      "streak_control_gain_ratio": 5.541146316083981
+    }
+  ],
+  "evidence_level": "finite-dimensional time-ordered full-orbit candidate",
+  "included_reachable_roll": true,
+  "statuses": [
+    "raw_time_ordered_candidate"
+  ],
+  "validated_full_orbit_linear_regrowth": false,
+  "validated_linear_dynamic_pde_regrowth": false,
+  "validated_nonlinear_breakdown": false,
+  "warning": "Time ordering remains finite-dimensional and omits infinite-dimensional tails and nonlinear feedback."
+}

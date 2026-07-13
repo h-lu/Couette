@@ -1,0 +1,292 @@
+{
+  "base_config": {
+    "amplitude": 40.0,
+    "base_discretization": {
+      "fourier_modes": 3,
+      "hermite_modes": 8,
+      "quadrature_order": 28,
+      "scale": 1.5,
+      "z_points": 25
+    },
+    "elapsed_tau_ed_factors": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.5
+    ],
+    "final_overlap_tolerance": 0.8,
+    "include_full_orbit": true,
+    "initial_width": 1.5,
+    "magnus_steps_per_tau_ed": 4,
+    "midpoint_log_gain_tolerance": 0.05,
+    "nus": [
+      0.01,
+      0.005,
+      0.0025
+    ],
+    "ode_absolute_tolerance": 1e-11,
+    "ode_relative_tolerance": 1e-09,
+    "output_root": "results",
+    "profile_refinement_tolerance": 0.05,
+    "refined_discretization": {
+      "fourier_modes": 4,
+      "hermite_modes": 10,
+      "quadrature_order": 36,
+      "scale": 1.5,
+      "z_points": 33
+    },
+    "refinement_log_gain_tolerance": 0.1,
+    "roll_mode": 1,
+    "slow_time_start": 0.015,
+    "step_log_gain_tolerance": 0.02,
+    "streamwise_mode": 1,
+    "transfer_efficiency_tolerance": 0.8
+  },
+  "created_utc": "2026-07-13T03:35:52.060123+00:00",
+  "failed": 0,
+  "host": "wangxq",
+  "parameter_grid": {
+    "amplitudes": [
+      60.0
+    ],
+    "nus": [
+      0.0025,
+      0.005,
+      0.01
+    ],
+    "slow_time_starts": [
+      0.025
+    ],
+    "streamwise_modes": [
+      1
+    ]
+  },
+  "python": "3.12.12 (main, Jan 14 2026, 19:35:58) [Clang 21.1.4 ]",
+  "records": [
+    {
+      "artifacts_sha256": {
+        "config.json": "005de93ab9de2f3165ea7175e2ef4eb69f4a89aeb5d7fc11bd07be8ee76bfe1d",
+        "discretization.json": "7649abfa890ecb3b53e3e4750c142ab32f477f9be015f84c10593ac15181db5d",
+        "gain.csv": "a29abb1ccdf0e8ccbfc470c0acb08ac724fa8b2c81b231be3d6a1aaba1fa2a08",
+        "metadata.json": "d69a0332f15618c6880da7a693a32e9d54d26f1d5b5d0276363b66c267a594d6",
+        "optimal_vectors.npz": "afd2a7e33eed535ff890257d769465bc7b6be3cb0f7789ad46d0449a5cd032bf",
+        "summary.json": "28f06ff4de74dab112b3953a5584884f774590e89f96a6d43448c613855f5cc1",
+        "trajectory_endpoints.npz": "822ed6cb4c92109ac9e33d5995f48b55199792b7357d2e7e32456801376544a1",
+        "validation.json": "ed80d1b243bce26c46f427dd447bce844cf5947f70d79f86063c6f5e79d6aa6f"
+      },
+      "config": {
+        "amplitude": 60.0,
+        "nu": 0.0025,
+        "slow_time_start": 0.025,
+        "streamwise_mode": 1
+      },
+      "result_digest": "0b3a183be0f6",
+      "status": "ok",
+      "summary": {
+        "entries": [
+          {
+            "frozen_start_gain_at_dynamic_peak_time": 0.11863392072532102,
+            "full_vs_pure_log_gain_drift": 0.0027660550408672435,
+            "initial_roll_h2": 10881.180647101415,
+            "nu": 0.0025,
+            "nu_times_peak_h2_to_l2_gain": 0.00026720422331887354,
+            "peak_elapsed_physical_time": 3.245821833395974,
+            "peak_elapsed_tau": 0.008114554583489935,
+            "peak_elapsed_tau_ed_factor": 1.5,
+            "peak_h2_to_l2_gain": 0.1068816893275494,
+            "pure_streak_gain_at_dynamic_peak_time": 0.10658645719441014,
+            "streak_control_gain_ratio": 6.062636482548615
+          }
+        ],
+        "evidence_level": "finite-dimensional time-ordered full-orbit candidate",
+        "included_reachable_roll": true,
+        "statuses": [
+          "raw_time_ordered_candidate"
+        ],
+        "validated_full_orbit_linear_regrowth": false,
+        "validated_linear_dynamic_pde_regrowth": false,
+        "validated_nonlinear_breakdown": false,
+        "warning": "Time ordering remains finite-dimensional and omits infinite-dimensional tails and nonlinear feedback."
+      },
+      "validation": {
+        "entries": [
+          {
+            "final_direction_overlap": 0.6511023643980526,
+            "full_vs_pure_log_gain_drift": 0.0027660550408672435,
+            "initial_roll_h2": 10881.180647101415,
+            "midpoint_log_gain_drift": 7.417459392922154e-06,
+            "nu": 0.0025,
+            "peak_adjoint_residual": 1.7682428150009476e-15,
+            "peak_input_norm_defect": 1.1102230246251565e-16,
+            "peak_on_time_boundary": true,
+            "peak_primal_residual": 5.707073937282019e-16,
+            "peak_singular_separation": 1.0036167904193154,
+            "profile_refinement_difference": 0.07133469774122561,
+            "propagator_step_relative_difference": 0.006909687295382547,
+            "refinement_log_gain_drift": 0.254608506470855,
+            "status": "raw_time_ordered_candidate",
+            "step_log_gain_drift": 0.0013804340385044078,
+            "transfer_efficiency": 0.6596192800784882
+          }
+        ]
+      }
+    },
+    {
+      "artifacts_sha256": {
+        "config.json": "f9c2f94311f00f63bdfc276988d856b499777e14d73e2fea58353ad4aad9e18d",
+        "discretization.json": "7649abfa890ecb3b53e3e4750c142ab32f477f9be015f84c10593ac15181db5d",
+        "gain.csv": "7dd45cf2773e2d3bb49f054ea41162dc8a00e9bfe69cac9bd7246e96c81fe76f",
+        "metadata.json": "1c8804fa5aa212a14fb743610affec42b2ff83c269c5634d145a932200ba1736",
+        "optimal_vectors.npz": "2f8055cae92b3f5e8ff5e953ccdb8336447688bc99d5425c888dfe3a7011717b",
+        "summary.json": "e2ce34156b9670f56ee68420c9b28a2ed294e85fbfb47d89cee0d20adf76b9e7",
+        "trajectory_endpoints.npz": "48fcbf30779862fe13cf1ef8533dacdaf58d9bb0ab6f92b2c094b79b0a756589",
+        "validation.json": "ef3e336a296d2fe7e23e800fe22b094143e26300d6431047d54fb7477f12d207"
+      },
+      "config": {
+        "amplitude": 60.0,
+        "nu": 0.005,
+        "slow_time_start": 0.025,
+        "streamwise_mode": 1
+      },
+      "result_digest": "dcdaf89f1600",
+      "status": "ok",
+      "summary": {
+        "entries": [
+          {
+            "frozen_start_gain_at_dynamic_peak_time": 0.047258723312885956,
+            "full_vs_pure_log_gain_drift": 0.28161848683859025,
+            "initial_roll_h2": 10881.180647101415,
+            "nu": 0.005,
+            "nu_times_peak_h2_to_l2_gain": 0.00022925612213348757,
+            "peak_elapsed_physical_time": 1.7174736642780397,
+            "peak_elapsed_tau": 0.008587368321390199,
+            "peak_elapsed_tau_ed_factor": 1.0,
+            "peak_h2_to_l2_gain": 0.045851224426697514,
+            "pure_streak_gain_at_dynamic_peak_time": 0.03459756889900889,
+            "streak_control_gain_ratio": 2.650317996371203
+          }
+        ],
+        "evidence_level": "finite-dimensional time-ordered full-orbit candidate",
+        "included_reachable_roll": true,
+        "statuses": [
+          "raw_time_ordered_candidate"
+        ],
+        "validated_full_orbit_linear_regrowth": false,
+        "validated_linear_dynamic_pde_regrowth": false,
+        "validated_nonlinear_breakdown": false,
+        "warning": "Time ordering remains finite-dimensional and omits infinite-dimensional tails and nonlinear feedback."
+      },
+      "validation": {
+        "entries": [
+          {
+            "final_direction_overlap": 0.720306423873921,
+            "full_vs_pure_log_gain_drift": 0.28161848683859025,
+            "initial_roll_h2": 10881.180647101415,
+            "midpoint_log_gain_drift": 0.00019923978538294307,
+            "nu": 0.005,
+            "peak_adjoint_residual": 1.834998227280814e-15,
+            "peak_input_norm_defect": 1.1102230246251565e-16,
+            "peak_on_time_boundary": false,
+            "peak_primal_residual": 6.491544800765012e-16,
+            "peak_singular_separation": 1.1446184250813667,
+            "profile_refinement_difference": 0.07208084533668904,
+            "propagator_step_relative_difference": 0.0052786784758393915,
+            "refinement_log_gain_drift": 0.08744645746620172,
+            "status": "raw_time_ordered_candidate",
+            "step_log_gain_drift": 1.1695799657207573e-05,
+            "transfer_efficiency": 0.8856380180923774
+          }
+        ]
+      }
+    },
+    {
+      "artifacts_sha256": {
+        "config.json": "a349abb2544de237a31e4637a89f6b1ebe904f04444bbbd6aa2cd6b10def5cfa",
+        "discretization.json": "7649abfa890ecb3b53e3e4750c142ab32f477f9be015f84c10593ac15181db5d",
+        "gain.csv": "6a6c19b26fd8518859f9abaf173d3d21f946baf8939451d7002a93d4277a04f5",
+        "metadata.json": "1c4dc9cd0bc33e06ec1199f7d6c95a7c5928f0c8f7a8c999e2d777573d4d9467",
+        "optimal_vectors.npz": "e23b411dd91c72bf948d1a6d404bb0647916d584d174927c49d68f2837046190",
+        "summary.json": "2fc75249ec57337bf2772818901f7cb4b66ff2562249d0399d36ef00f4ffa9fa",
+        "trajectory_endpoints.npz": "9177df3a83d3e74d03cd3c004f411e25d237be1f333462aecba7cb7be7531576",
+        "validation.json": "e5929de10b77c4ac203977b4a0b947b003d1c9f5d1821232f69c2a19fe197b4f"
+      },
+      "config": {
+        "amplitude": 60.0,
+        "nu": 0.01,
+        "slow_time_start": 0.025,
+        "streamwise_mode": 1
+      },
+      "result_digest": "39ea4cee0fa8",
+      "status": "ok",
+      "summary": {
+        "entries": [
+          {
+            "frozen_start_gain_at_dynamic_peak_time": 0.0440289753927395,
+            "full_vs_pure_log_gain_drift": 0.4200323042130223,
+            "initial_roll_h2": 10881.180647101415,
+            "nu": 0.01,
+            "nu_times_peak_h2_to_l2_gain": 0.0004046956360376941,
+            "peak_elapsed_physical_time": 0.6815798753506596,
+            "peak_elapsed_tau": 0.006815798753506596,
+            "peak_elapsed_tau_ed_factor": 0.5,
+            "peak_h2_to_l2_gain": 0.04046956360376941,
+            "pure_streak_gain_at_dynamic_peak_time": 0.026589539097150637,
+            "streak_control_gain_ratio": 2.176924506327845
+          }
+        ],
+        "evidence_level": "finite-dimensional time-ordered full-orbit candidate",
+        "included_reachable_roll": true,
+        "statuses": [
+          "raw_time_ordered_candidate"
+        ],
+        "validated_full_orbit_linear_regrowth": false,
+        "validated_linear_dynamic_pde_regrowth": false,
+        "validated_nonlinear_breakdown": false,
+        "warning": "Time ordering remains finite-dimensional and omits infinite-dimensional tails and nonlinear feedback."
+      },
+      "validation": {
+        "entries": [
+          {
+            "final_direction_overlap": 0.9778620433542281,
+            "full_vs_pure_log_gain_drift": 0.4200323042130223,
+            "initial_roll_h2": 10881.180647101415,
+            "midpoint_log_gain_drift": 0.0005448942655079669,
+            "nu": 0.01,
+            "peak_adjoint_residual": 1.6469351955924359e-15,
+            "peak_input_norm_defect": 4.440892098500626e-16,
+            "peak_on_time_boundary": false,
+            "peak_primal_residual": 1.0557301569110977e-15,
+            "peak_singular_separation": 1.1854978290621847,
+            "profile_refinement_difference": 0.06917059608178695,
+            "propagator_step_relative_difference": 0.005938423398176762,
+            "refinement_log_gain_drift": 0.004786407817003457,
+            "status": "raw_time_ordered_candidate",
+            "step_log_gain_drift": 1.2449017632309989e-05,
+            "transfer_efficiency": 0.9740618764096742
+          }
+        ]
+      }
+    }
+  ],
+  "snapshot_sha256": "3d0fd59404ba0370567a1436d28ea2893fb13e08b5348a8f88ab7f57cc82602b",
+  "source_config": "configs/time_ordered_streak_refined.yaml",
+  "source_config_sha256": "afc4f0508a349dacff02b41c198b325ce50c01136eac0d522c28b4e940c58528",
+  "succeeded": 3,
+  "worker_blas_threads": 1,
+  "worker_provenance": {
+    "git_commit": "116b10eda8a29c75165edcc4b6d0645f02c3f13c",
+    "git_worktree_dirty": true,
+    "packages": {
+      "matplotlib": "3.11.0",
+      "numpy": "2.5.1",
+      "pyyaml": "6.0.3",
+      "scipy": "1.18.0"
+    },
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.12.12",
+    "source_tree_sha256": "7f1f40fe60ad34f4398f2f0f9fc698dd59206d821cfef6b33b06f3528130863f"
+  },
+  "workers": 3
+}

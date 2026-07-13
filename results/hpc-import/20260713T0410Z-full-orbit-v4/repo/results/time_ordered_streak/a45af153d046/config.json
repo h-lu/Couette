@@ -1,0 +1,44 @@
+{
+  "amplitude": 40.0,
+  "base_discretization": {
+    "fourier_modes": 4,
+    "hermite_modes": 10,
+    "quadrature_order": 36,
+    "scale": 1.5,
+    "z_points": 33
+  },
+  "elapsed_tau_ed_factors": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.5
+  ],
+  "final_overlap_tolerance": 0.8,
+  "include_full_orbit": true,
+  "initial_width": 1.5,
+  "magnus_steps_per_tau_ed": 4,
+  "midpoint_log_gain_tolerance": 0.05,
+  "nus": [
+    0.01,
+    0.005,
+    0.0025
+  ],
+  "ode_absolute_tolerance": 1e-11,
+  "ode_relative_tolerance": 1e-09,
+  "profile_refinement_tolerance": 0.05,
+  "refined_discretization": {
+    "fourier_modes": 5,
+    "hermite_modes": 12,
+    "quadrature_order": 44,
+    "scale": 1.5,
+    "z_points": 41
+  },
+  "refinement_log_gain_tolerance": 0.1,
+  "roll_mode": 1,
+  "slow_time_start": 0.015,
+  "step_log_gain_tolerance": 0.02,
+  "streamwise_mode": 1,
+  "transfer_efficiency_tolerance": 0.8
+}

@@ -1,0 +1,16 @@
+{
+  "base": {
+    "fourier_modes": 2,
+    "hermite_modes": 6,
+    "scale": 1.5
+  },
+  "divergence_constraint": "conforming Hermite N to N+1",
+  "input_norm": "H2=||(I-Delta)q||_2 with N+2 Hermite overflow",
+  "output_norm": "L2",
+  "refined": {
+    "fourier_modes": 3,
+    "hermite_modes": 8,
+    "scale": 1.5
+  },
+  "slow_time_equation": "dU/dtau=(A_nu,S(tau)/nu-C_roll(tau))U"
+}

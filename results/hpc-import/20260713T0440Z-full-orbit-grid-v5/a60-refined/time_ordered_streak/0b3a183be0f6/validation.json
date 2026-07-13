@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "final_direction_overlap": 0.6511023643980526,
+      "full_vs_pure_log_gain_drift": 0.0027660550408672435,
+      "initial_roll_h2": 10881.180647101415,
+      "midpoint_log_gain_drift": 7.417459392922154e-06,
+      "nu": 0.0025,
+      "peak_adjoint_residual": 1.7682428150009476e-15,
+      "peak_input_norm_defect": 1.1102230246251565e-16,
+      "peak_on_time_boundary": true,
+      "peak_primal_residual": 5.707073937282019e-16,
+      "peak_singular_separation": 1.0036167904193154,
+      "profile_refinement_difference": 0.07133469774122561,
+      "propagator_step_relative_difference": 0.006909687295382547,
+      "refinement_log_gain_drift": 0.254608506470855,
+      "status": "raw_time_ordered_candidate",
+      "step_log_gain_drift": 0.0013804340385044078,
+      "transfer_efficiency": 0.6596192800784882
+    }
+  ]
+}

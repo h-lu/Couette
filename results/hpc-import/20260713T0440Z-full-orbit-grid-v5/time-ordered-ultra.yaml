@@ -1,0 +1,39 @@
+slow_time_start: 0.025
+roll_mode: 1
+amplitude: 60.0
+initial_width: 1.5
+streamwise_mode: 1
+include_full_orbit: true
+nus:
+  - 0.01
+  - 0.005
+  - 0.0025
+elapsed_tau_ed_factors:
+  - 0.0
+  - 0.25
+  - 0.5
+  - 0.75
+  - 1.0
+  - 1.5
+base_discretization:
+  hermite_modes: 12
+  fourier_modes: 5
+  scale: 1.5
+  quadrature_order: 44
+  z_points: 41
+refined_discretization:
+  hermite_modes: 14
+  fourier_modes: 6
+  scale: 1.5
+  quadrature_order: 52
+  z_points: 49
+magnus_steps_per_tau_ed: 4
+ode_relative_tolerance: 1.0e-9
+ode_absolute_tolerance: 1.0e-11
+step_log_gain_tolerance: 0.02
+midpoint_log_gain_tolerance: 0.05
+refinement_log_gain_tolerance: 0.1
+transfer_efficiency_tolerance: 0.8
+final_overlap_tolerance: 0.8
+profile_refinement_tolerance: 0.05
+output_root: results

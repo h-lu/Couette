@@ -1,0 +1,21 @@
+{
+  "config_digest": "a45af153d046",
+  "git_commit": "116b10eda8a29c75165edcc4b6d0645f02c3f13c",
+  "git_worktree_dirty": true,
+  "invocation": [
+    "/home/hblu/couette-runs/20260713T0410Z-full-orbit-v4/repo/src/couette/cli.py",
+    "time-ordered-streak",
+    "--config",
+    "/home/hblu/couette-runs/20260713T0410Z-full-orbit-v4/time-ordered-highres.yaml"
+  ],
+  "packages": {
+    "matplotlib": "3.11.0",
+    "numpy": "2.5.1",
+    "pyyaml": "6.0.3",
+    "scipy": "1.18.0"
+  },
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.12.12",
+  "source_tree_sha256": "c8463560ad9d500ec5d19fd9005e2aa976fbf9b0e0005bc04546aefa33920c6f",
+  "timestamp_utc": "2026-07-13T03:29:45.829210+00:00"
+}

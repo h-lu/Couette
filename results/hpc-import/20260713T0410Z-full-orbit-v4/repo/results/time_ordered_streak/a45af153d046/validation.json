@@ -1,0 +1,55 @@
+{
+  "entries": [
+    {
+      "final_direction_overlap": 0.9749248332408536,
+      "full_vs_pure_log_gain_drift": 0.48919595319472586,
+      "midpoint_log_gain_drift": 0.0007631170601540838,
+      "nu": 0.01,
+      "peak_adjoint_residual": 9.586398474181143e-15,
+      "peak_input_norm_defect": 2.220446049250313e-15,
+      "peak_on_time_boundary": false,
+      "peak_primal_residual": 9.140386189338385e-16,
+      "peak_singular_separation": 1.235690522698477,
+      "profile_refinement_difference": 0.014599674395053858,
+      "propagator_step_relative_difference": 0.0053861469415715365,
+      "refinement_log_gain_drift": 0.0065436572424273365,
+      "status": "screened_discrete_full_orbit_candidate",
+      "step_log_gain_drift": 7.621751441089231e-06,
+      "transfer_efficiency": 0.9431509232597244
+    },
+    {
+      "final_direction_overlap": 0.9182743403767386,
+      "full_vs_pure_log_gain_drift": 0.35002483021251063,
+      "midpoint_log_gain_drift": 0.0001076361007341653,
+      "nu": 0.005,
+      "peak_adjoint_residual": 1.5143327364340371e-15,
+      "peak_input_norm_defect": 6.661338147750939e-16,
+      "peak_on_time_boundary": false,
+      "peak_primal_residual": 1.7672963464320685e-15,
+      "peak_singular_separation": 1.1223563814122,
+      "profile_refinement_difference": 0.01428140655770513,
+      "propagator_step_relative_difference": 0.005407857922513678,
+      "refinement_log_gain_drift": 0.023416426808390067,
+      "status": "screened_discrete_full_orbit_candidate",
+      "step_log_gain_drift": 0.0002929082051972287,
+      "transfer_efficiency": 0.9835689979413628
+    },
+    {
+      "final_direction_overlap": 0.6131340644322747,
+      "full_vs_pure_log_gain_drift": 0.10506844736148002,
+      "midpoint_log_gain_drift": 3.8105133539634295e-05,
+      "nu": 0.0025,
+      "peak_adjoint_residual": 2.120826882720917e-15,
+      "peak_input_norm_defect": 0.0,
+      "peak_on_time_boundary": true,
+      "peak_primal_residual": 1.3112574068793688e-15,
+      "peak_singular_separation": 1.0135935895447417,
+      "profile_refinement_difference": 0.015698878485316932,
+      "propagator_step_relative_difference": 0.004896307471073425,
+      "refinement_log_gain_drift": 0.2739077123819418,
+      "status": "raw_time_ordered_candidate",
+      "step_log_gain_drift": 0.0014868956584406234,
+      "transfer_efficiency": 0.7312115335180356
+    }
+  ]
+}

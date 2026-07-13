@@ -1,0 +1,34 @@
+{
+  "config_digest": "4141ba3c0a47",
+  "git_commit": "116b10eda8a29c75165edcc4b6d0645f02c3f13c",
+  "git_worktree_dirty": true,
+  "invocation": [
+    "scripts/run_time_ordered_scan.py",
+    "--base-config",
+    "configs/time_ordered_streak.yaml",
+    "--output-root",
+    "/home/hblu/couette-runs/20260713T0440Z-full-orbit-grid-v5/scan-results",
+    "--workers",
+    "12",
+    "--amplitudes",
+    "20,40,60",
+    "--slow-time-starts",
+    "0.015,0.025,0.04",
+    "--nus",
+    "0.01,0.005,0.0025",
+    "--streamwise-modes",
+    "1",
+    "--snapshot-sha256",
+    "3d0fd59404ba0370567a1436d28ea2893fb13e08b5348a8f88ab7f57cc82602b"
+  ],
+  "packages": {
+    "matplotlib": "3.11.0",
+    "numpy": "2.5.1",
+    "pyyaml": "6.0.3",
+    "scipy": "1.18.0"
+  },
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.12.12",
+  "source_tree_sha256": "7f1f40fe60ad34f4398f2f0f9fc698dd59206d821cfef6b33b06f3528130863f",
+  "timestamp_utc": "2026-07-13T03:34:40.889363+00:00"
+}
