@@ -1,11 +1,20 @@
 """Reproducible wave-only mechanism scout for the single-mode RNL model."""
 
 import hashlib
+from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 
+from couette.experiments.rnl_selection import (
+    RNL_SNAPSHOT_CRITERION_ROLES,
+    SelectedSnapshotRecord,
+    diagnose_dangerous_snapshots,
+    resolve_snapshot_diagnostic_grid,
+    trajectory_sha256,
+    write_selected_snapshots,
+)
 from couette.io import build_metadata, prepare_run_directory, write_csv, write_json
 from couette.models.rnl import (
     RNLParameters,
@@ -27,6 +36,8 @@ def _positive_values(config: dict[str, Any], key: str) -> np.ndarray:
     values = np.asarray(raw, dtype=float)
     if not np.all(np.isfinite(values)) or np.any(values <= 0.0):
         raise ValueError(f"all {key} values must be finite and positive")
+    if np.unique(values).size != values.size:
+        raise ValueError(f"all {key} values must be unique")
     return values
 
 
@@ -157,6 +168,9 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
             "seed_spanwise_mode must be nonzero and its doubled Reynolds-stress "
             "mode must lie strictly inside the Fourier truncation"
         )
+    diagnostic_quadrature_order, diagnostic_z_points = (
+        resolve_snapshot_diagnostic_grid(config, discretization)
+    )
 
     seed_file: Path | None = None
     seed_file_sha256: str | None = None
@@ -179,6 +193,8 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
     # when the caller relies on the runtime default.  Older artifacts omitted
     # this field and therefore require an explicit legacy compatibility rule.
     run_config["coordinate_system"] = coordinate_system
+    run_config["snapshot_diagnostic_quadrature_order"] = diagnostic_quadrature_order
+    run_config["snapshot_diagnostic_z_points"] = diagnostic_z_points
     if seed_file_sha256 is not None:
         run_config["seed_file_sha256"] = seed_file_sha256
     metadata = build_metadata(repository_root, run_config)
@@ -191,6 +207,9 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
         run_config,
         source_tree_sha256=str(metadata["source_tree_sha256"]),
     )
+    source_config_sha256 = hashlib.sha256(
+        (directory / "config.json").read_bytes()
+    ).hexdigest()
 
     model_type = (
         ShearedSingleStreamwiseModeRNL
@@ -338,12 +357,13 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
         (directory / "seed.npz").read_bytes()
     ).hexdigest()
 
-    series_rows: list[dict[str, float]] = []
-    summaries: list[dict[str, float | bool]] = []
+    series_rows: list[dict[str, Any]] = []
+    summaries: list[dict[str, Any]] = []
     peak_snapshot_means: list[np.ndarray] = []
     peak_snapshot_nus: list[float] = []
     peak_snapshot_amplitudes: list[float] = []
     peak_snapshot_times: list[float] = []
+    selected_snapshot_records: list[SelectedSnapshotRecord] = []
     for nu in nus:
         enhanced_dissipation_time = (
             float(nu) * reference_model.alpha**2
@@ -369,9 +389,27 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
                 trajectory = integrate_sheared_rnl(model, initial_state)
             else:
                 trajectory = integrate_rnl(model, initial_state)
-            run_rows: list[dict[str, float]] = []
-            for time in times:
-                state = trajectory.evaluate(float(time))
+            sampled_states = tuple(trajectory.evaluate(float(time)) for time in times)
+            sampled_means = np.asarray(
+                [state.mean for state in sampled_states], dtype=complex
+            )
+            sampled_waves = np.asarray(
+                [state.wave for state in sampled_states], dtype=complex
+            )
+            danger = diagnose_dangerous_snapshots(
+                sampled_means,
+                sampled_waves,
+                discretization,
+                quadrature_order=diagnostic_quadrature_order,
+                z_points=diagnostic_z_points,
+            )
+            run_trajectory_sha256 = trajectory_sha256(
+                times, sampled_means, sampled_waves
+            )
+            run_rows: list[dict[str, Any]] = []
+            for time, state, geometry in zip(
+                times, sampled_states, danger.geometries, strict=True
+            ):
                 l2 = model.l2_breakdown(state)
                 if isinstance(model, ShearedSingleStreamwiseModeRNL):
                     h2 = model.physical_h2_breakdown(state, float(time))
@@ -415,6 +453,7 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
                     "wave_tail_fraction": _tensor_tail_fraction(state.wave),
                     "wave_h2_overflow_fraction": h2_overflow,
                 }
+                row.update(asdict(geometry))
                 series_rows.append(row)
                 run_rows.append(row)
 
@@ -427,11 +466,36 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
             roll_index = int(np.argmax(roll_values))
             joint_values = streak_values * wave_values
             joint_index = int(np.argmax(joint_values))
-            peak_snapshot = trajectory.evaluate(float(times[streak_index]))
+            peak_snapshot = sampled_states[streak_index]
             peak_snapshot_means.append(peak_snapshot.mean)
             peak_snapshot_nus.append(float(nu))
             peak_snapshot_amplitudes.append(float(amplitude_factor))
             peak_snapshot_times.append(float(times[streak_index]))
+            selected_summary: dict[str, dict[str, float | int | str]] = {}
+            for selection in danger.selections:
+                selected_state = sampled_states[selection.sample_index]
+                selected_snapshot_records.append(
+                    SelectedSnapshotRecord(
+                        nu=float(nu),
+                        amplitude_factor=float(amplitude_factor),
+                        time=float(times[selection.sample_index]),
+                        sample_index=selection.sample_index,
+                        criterion=selection.criterion,
+                        selector_value=selection.selector_value,
+                        mean=selected_state.mean,
+                        wave=selected_state.wave,
+                        trajectory_sha256=run_trajectory_sha256,
+                        trajectory_sample_count=time_points,
+                    )
+                )
+                selected_summary[selection.criterion] = {
+                    "criterion_role": RNL_SNAPSHOT_CRITERION_ROLES[
+                        selection.criterion
+                    ],
+                    "sample_index": selection.sample_index,
+                    "time": float(times[selection.sample_index]),
+                    "selector_value": selection.selector_value,
+                }
             late_from_minimum = float(
                 wave_values[late_index]
                 / max(wave_values[minimum_index], 1e-300)
@@ -513,6 +577,7 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
                     "streak_at_late_peak_wave": float(streak_values[late_index]),
                     "peak_streak_wave_product": float(joint_values[joint_index]),
                     "peak_streak_wave_product_time": float(times[joint_index]),
+                    "selected_snapshots": selected_summary,
                     "maximum_interaction_exchange_defect": max(
                         row["interaction_exchange_defect"] for row in run_rows
                     ),
@@ -539,6 +604,20 @@ def run_rnl_scout(config: dict[str, Any], repository_root: Path) -> Path:
                 }
             )
 
+    write_selected_snapshots(
+        directory / "selected_snapshots.npz",
+        selected_snapshot_records,
+        discretization=discretization,
+        diagnostic_quadrature_order=diagnostic_quadrature_order,
+        diagnostic_z_points=diagnostic_z_points,
+        streamwise_mode=int(streamwise_mode),
+        coordinate_system=coordinate_system,
+        source_config_sha256=source_config_sha256,
+        config_digest=directory.name,
+        seed_artifact_sha256=seed_artifact_sha256,
+        source_tree_sha256=str(metadata["source_tree_sha256"]),
+        source_git_commit=str(metadata["git_commit"]),
+    )
     np.savez_compressed(
         directory / "peak_streak_snapshots.npz",
         means=np.asarray(peak_snapshot_means),

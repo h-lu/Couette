@@ -8,6 +8,10 @@ from typing import Any, Literal
 
 import numpy as np
 
+from couette.experiments.rnl_selection import (
+    RNLSelectedSnapshot,
+    load_rnl_selected_snapshots,
+)
 from couette.io import config_digest as compute_config_digest
 from couette.models.frozen_streak import (
     FrozenStreakOperator,
@@ -570,3 +574,11 @@ def load_rnl_peak_streak_snapshot(
         source_git_commit=source_git_commit,
         config_digest=computed_config_digest,
     )
+
+
+__all__ = [
+    "RNLPeakStreakSnapshot",
+    "RNLSelectedSnapshot",
+    "load_rnl_peak_streak_snapshot",
+    "load_rnl_selected_snapshots",
+]
