@@ -175,15 +175,35 @@ c_{\rm exc}(\delta)
 又因 \(P_0\) 是 \(L^2\) 正交投影，
 \(\|P_0u^1\|_{L^2}\le\|u\|_{L^2}\)，故同一下界同时适用于 total 和 streak 输出。
 
-**可直接推论。** breakdown 判据在 \(t_2\) 要求
-\(\|P_0u^1(t_2)\|_{L^2}\ge a_0\)，所以其可行初值集合包含在 streak excursion
-事件的可行集合中。因此稳定端已经闭合：
+**通用晚期输出推论。** 上述证明只使用轨道是否到达一个固定的晚期输出，不依赖阈值定义中的
+任何早期条件。因此，每个要求某时刻满足
+\(\|P_0u^1\|_{L^2}\ge a_0\) 的事件，其阈值都至少为
+\(c_{\rm exc}(a_0)\nu\)：该事件的可行初值集合包含在 streak excursion 的可行集合中，
+而对较小集合取下确界只能增大阈值。
+
+特别地，对[修复后的版本 2 相对衰减事件](../problem/conjecture.md)，晚期 streak 与 wave
+属于正交的流向 Fourier 子空间，故每个可行轨道还满足
 
 \[
-r_{\rm br}^{H^2}(\nu)\ge c_{\rm exc}(a_0)\nu.
+\begin{aligned}
+\|u(t_2)\|_{L^2}^2
+&=\|P_0u(t_2)\|_{L^2}^2+\|P_{\ne0}u(t_2)\|_{L^2}^2\\
+&\ge\|P_0u^1(t_2)\|_{L^2}^2+\|P_{\ne0}u(t_2)\|_{L^2}^2\\
+&\ge a_0^2+\delta_0^2.
+\end{aligned}
 \]
 
-缺失的匹配端仍是 \(r_{\rm br}^{H^2}(\nu)\lesssim\nu\)。
+把阶段 1 的 total-output 下界用于固定阈值
+\(\sqrt{a_0^2+\delta_0^2}\)，得到
+
+\[
+r_{\mathrm{br},\theta}^{H^2}(\nu;a_0,\delta_0)
+\ge c_{\mathrm{exc}}\!\left(\sqrt{a_0^2+\delta_0^2}\right)\nu.
+\]
+
+历史版本 1 的下界方向同样不受其零序列反例影响；被反例否定的是有限上界。当前只缺修复后的
+版本 2 匹配上界
+\(r_{\mathrm{br},\theta}^{H^2}(\nu;a_0,\delta_0)\lesssim\nu\)。
 
 ## 兼容性结论
 
@@ -207,12 +227,15 @@ arXiv v1 是唯一公开预印本；出版信息为 *Communications on Pure and 
 
 ## 结论边界与阶段 2 接口
 
-- 该定理只证明 \(r_{\rm exc}\asymp\nu\)，不证明
-  \(r_{\rm br}^{H^2}\lesssim\nu\)，因为整条上界轨道满足 \(P_{\ne0}u^\nu=0\)。
+- 该定理只证明 \(r_{\rm exc}\asymp\nu\)，不证明修复后的版本 2 上界
+  \(r_{\mathrm{br},\theta}^{H^2}\lesssim\nu\)，因为整条上界轨道满足
+  \(P_{\ne0}u^\nu=0\)，不属于相对衰减 breakdown 事件。
 - 结论只覆盖固定的小阈值 \(0<\delta\le\delta_*\)，没有外推到任意大输出。
 - 周期不能随 \(\nu\) 改变，否则 \(c_{\rm exc},C_{\rm exc},\delta_*\) 会隐藏新的尺度。
-- 阶段 2 必须生成精确轨道在独立筛选时间 \(\tau_{\rm snap}\) 的 Galerkin 数值近似，
+- 若用于修复后的版本 2 机制筛选，阶段 2 必须生成精确轨道在独立筛选时间
+  \(\tau_{\rm snap}\) 的 Galerkin 数值近似，
   不能自由指定任意 \(A\phi(y)\cos(2\pi z)\)。短时间展开
   \(S(\tau)=-2\pi\tau\phi(y)\cos(2\pi z)+O(\tau^2)\) 只用于诊断。
-- 冻结纯 streak 时省略了精确轨道中的 \(\nu R(\tau_{\rm snap})\)。这是作用在
+- 修复后的版本 2 有限维筛选若冻结纯 streak，就会省略精确轨道中的
+  \(\nu R(\tau_{\rm snap})\)。这是作用在
   \(H^1\to L^2\) 上的 \(O(\nu)\) 微分算子误差，必须单独记录，不能伪装成严格谱结论。

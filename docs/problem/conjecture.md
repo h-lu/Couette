@@ -10,14 +10,19 @@ $$
 \qquad \nabla\cdot u=0.
 $$
 
-令 $P_0$ 为 $x$ 平均、$P_{\ne0}=I-P_0$。$P_0(u^2,u^3)$ 是 rolls，$P_0u^1$
-是 streak，$P_{\ne0}u$ 是 waves。流向无关流形记为
+令 $P_0$ 为 $x$ 平均、$P_{\ne0}=I-P_0$，并记
+
+$$
+q(t)=P_{\ne0}u(t).
+$$
+
+$P_0(u^2,u^3)$ 是 rolls，$P_0u^1$ 是 streak，$q$ 是 waves。流向无关流形记为
 
 $$
 \mathcal M_{\mathrm{streak}}=\{u:P_{\ne0}u=0\}.
 $$
 
-## 三种阈值不可混用
+## 阈值与版本不可混用
 
 给定输出空间 $Y$ 和固定 $\delta>0$，偏离阈值为
 
@@ -26,77 +31,154 @@ r_{\mathrm{exc}}(\nu,\delta)
 =\inf\left\{\|u_0\|_{H^2}:\sup_{t\ge0}\|u(t)\|_Y\ge\delta\right\}.
 $$
 
-它允许解始终位于 $\mathcal M_{\mathrm{streak}}$，因此不能代表三维 breakdown。
+它允许解始终位于 $\mathcal M_{\mathrm{streak}}$，因此不能代表三维 breakdown。持续湍流阈值
+还要求长时间非层流动力学；它依赖计算区域、观察时长和湍流判据，也不属于这里的定义。
 
-记 $T_*(u_0,\nu)$ 为 $H^2$ 强解的最大存在时间。对固定 $a_0,\delta_0>0$ 和满足
-$\eta_\nu\to0$ 的序列，定义 $r_{\mathrm{br}}^{H^2}(\nu)$ 为所有以下初值范数的下确界：
-存在 $0<t_1<t_2<T_*(u_0,\nu)$ 使
+## 历史版本 1：原条件与证否状态
 
-$$
-\|P_{\ne0}u(t_1)\|_{L^2}\le\eta_\nu,
-$$
-
-而
+记 $T_*(u_0,\nu)$ 为 $H^2$ 强解的最大存在时间。固定 $a_0,\delta_0>0$，并固定一条只满足
+$\eta_\nu\to0$ 的序列。历史版本 1 的可行集由所有散度为零的 $u_0\in H^2$ 组成，并要求存在
+$0<t_1<t_2<T_*(u_0,\nu)$ 使
 
 $$
+\|q(t_1)\|_{L^2}\le\eta_\nu,
+\qquad
 \|P_0u^1(t_2)\|_{L^2}\ge a_0,
 \qquad
-\|P_{\ne0}u(t_2)\|_{L^2}\ge\delta_0.
+\|q(t_2)\|_{L^2}\ge\delta_0.
 $$
 
-这里把整条 $\eta_\nu$ 序列视为定义的一部分并在 $\nu\to0$ 前固定；本页的 $c,C$ 可以依赖
-$a_0,\delta_0$ 和这条固定序列，但不依赖 $\nu$。若要对一类 $\eta_\nu$ 一致断言，必须另行
-写明量词和常数依赖。
-
-持续湍流阈值还要求长时间非层流动力学；它依赖计算区域、观察时长和湍流判据，不属于首个目标。
-
-## 猜想
-
-**工作猜想。** 对固定区域、固定 $H^2$ 范数和上述破裂判据，存在与 $\nu$ 无关的
-$c,C>0$，使
+把原来被压掉的速率依赖恢复出来，历史阈值记为
 
 $$
-c\nu\le r_{\mathrm{br}}^{H^2}(\nu)\le C\nu.
+r_{\mathrm{br},1}^{H^2}(\nu;a_0,\delta_0,\eta)
+=\inf\left\{\|u_0\|_{H^2}:u_0\text{ 满足上述版本 1 条件}\right\},
+\qquad \inf\varnothing:=+\infty.
 $$
 
-预期时间尺度是 $t_1\sim\nu^{-1/3}$ 和 $t_2\sim\nu^{-1}$。
+原先的双边断言不能再列为未解决工作猜想。其闭合性只有以下两个自然读法：
+
+- 若断言对每条固定的 $\eta_\nu\to0$ 都成立，则它是假的。允许取
+  $\eta_\nu\equiv0$；早期条件迫使 $q(t_1)=0$，流向无关流形的前向不变性又迫使
+  $q(t_2)=0$，所以可行集为空且
+  $r_{\mathrm{br},1}^{H^2}(\nu;a_0,\delta_0,\eta=0)=+\infty$，不可能满足任何有限的
+  $C\nu$ 上界。
+- 若 $\eta_\nu$ 代表一条预先选定却未写出的正速率，则原展示式压掉了一个既未命名也未量化的
+  自由参数，因此不是闭合命题。另加正性条件会定义新问题，不能改变零序列对原文字面的证否。
+
+完整的平移差能量估计、Grönwall 链和边界压力测试见
+[版本 1 零序列 C4 审计](../research-log/2026-07-13-conjecture-quantifier-audit.md)。该逻辑反例不使用
+任何数值计算。
+
+## 修复版本 2：相对衰减事件
+
+在令 $\nu\to0$ 之前，彼此独立地固定
+
+$$
+a_0>0,\qquad \delta_0>0,\qquad 0<\theta<1.
+$$
+
+定义闭合事件
+
+$$
+\begin{aligned}
+\mathcal B_\theta(\nu;a_0,\delta_0)=\{u_0\in H^2:\;&\nabla\cdot u_0=0,\quad q(0)\ne0,\\
+&\exists\ 0<t_1<t_2<T_*(u_0,\nu)\ \text{使}\\
+&\|q(t_1)\|_{L^2}
+  \le\theta\min\{\|q(0)\|_{L^2},\delta_0\},\\
+&\|P_0u^1(t_2)\|_{L^2}\ge a_0,\quad
+  \|q(t_2)\|_{L^2}\ge\delta_0\}.
+\end{aligned}
+$$
+
+修复后的阈值为
+
+$$
+r_{\mathrm{br},\theta}^{H^2}(\nu;a_0,\delta_0)
+=\inf_{u_0\in\mathcal B_\theta(\nu;a_0,\delta_0)}\|u_0\|_{H^2},
+\qquad \inf\varnothing:=+\infty.
+$$
+
+每条可行轨道都严格早期衰减且严格后期再增长。事实上，$q(0)\ne0$ 与 $\theta<1$ 给出
+
+$$
+\|q(t_1)\|_2\le\theta\|q(0)\|_2<\|q(0)\|_2,
+\qquad
+\|q(t_1)\|_2\le\theta\delta_0<\delta_0\le\|q(t_2)\|_2.
+$$
+
+此外 $q(t_1)$ 不可能精确为零：否则版本 1 审计中的同一前向不变性论证给出
+$q(t_2)=0$，与后期条件矛盾。因此每个见证实际满足
+$0<\|q(t_1)\|_2<\min\{\|q(0)\|_2,\|q(t_2)\|_2\}$。
+
+## 版本 2 工作猜想与精确量词
+
+**修复后的版本 2 工作猜想（未解决）。** 对上述固定区域、固定非齐次 $H^2$ 范数及预先固定的
+$a_0,\delta_0,\theta$，有
+
+$$
+\exists\ \nu_0\in(0,1],\quad
+\exists\ 0<c\le C<\infty,\quad
+\forall\ \nu\in(0,\nu_0):\qquad
+c\nu\le r_{\mathrm{br},\theta}^{H^2}(\nu;a_0,\delta_0)\le C\nu.
+$$
+
+$c,C,\nu_0$ 只能依赖固定区域、固定范数和 $a_0,\delta_0,\theta$，不能依赖 $\nu$。初值见证
+$u_0$ 及其 $t_1,t_2$ 可以依赖 $\nu$；这里也不声称 $\theta\to0$ 时的一致性。预期尺度
+$t_1\sim\nu^{-1/3}$、$t_2\sim\nu^{-1}$ 仅是机制启发，不是事件定义、量词或已经证明的时间界。
 
 ## 已知端与缺失端
 
-**可直接推论（本仓库复用链 C4；原论文全证明仅 C2）。** Wei--Zhang 的 Theorem 1.1、
-Remark 1 与局部适定性命题
-已经在同一单位周期无壁区域、同一非齐次 $H^2$ 范数和 streak-$L^2$ 输出下完成兼容性核查，
-因此 $r_{\mathrm{br}}^{H^2}(\nu)\ge c\nu$。完整常数链见
-[弱偏离阈值定理](../theory/weak-excursion-threshold.md)。Chen--Wei--Zhang 的有限 no-slip
-通道结果属于另一区域，不参与这里的常数链。
+**已知下界（本仓库复用链 C4；原论文全证明仅 C2）。** Wei--Zhang 的 Theorem 1.1、
+Remark 1 与局部适定性命题已经在同一单位周期无壁区域、同一非齐次 $H^2$ 范数下完成兼容性
+核查。版本 2 在 $t_2$ 的两个输出还给出正交分解
 
-**数值证据。** Lower-branch 相干结构、edge tracking 和 minimal-seed 计算支持 roll–streak–wave
-机制，但常用能量范数和有限计算盒不能直接确定本定义中的 $H^2$ 指数。
+$$
+\begin{aligned}
+\|u(t_2)\|_2^2
+&=\|P_0u(t_2)\|_2^2+\|P_{\ne0}u(t_2)\|_2^2\\
+&\ge\|P_0u^1(t_2)\|_2^2+\|q(t_2)\|_2^2
+\ge a_0^2+\delta_0^2.
+\end{aligned}
+$$
 
-**文献核查结论（截至 2026-07-13）。** 没有找到在同一区域、同一非齐次 $H^2$ 输入和上述
-breakdown 事件下证明 $r_{\mathrm{br}}^{H^2}(\nu)\lesssim\nu$ 的论文。BGM above-threshold
-严格到达与 $\nu$ 无关的固定小幅 $O(c_0)$ streak，但把二次失稳留作预期步骤；二维动态失稳、
-neutral embedded mode、无界 Orr--push-over 和多 wave QL--VWI 结果提供方法与候选机制，
-均不满足本命题的完整接口。
-逐篇假设、数值范数与可迁移边界见
+所以 [弱偏离阈值定理](../theory/weak-excursion-threshold.md) 直接推出
+
+$$
+r_{\mathrm{br},\theta}^{H^2}(\nu;a_0,\delta_0)
+\ge c_{\mathrm{exc}}\!\left(\sqrt{a_0^2+\delta_0^2}\right)\nu.
+$$
+
+Chen--Wei--Zhang 的有限 no-slip 通道结果属于另一区域，不参与这里的常数链。修复后的版本 2
+只缺同一 $H^2$ 框架中的匹配上界构造。
+
+**数值机制线索。** Lower-branch 相干结构、edge tracking 和 minimal-seed 计算支持
+roll--streak--wave 图景，但常用能量范数和有限计算盒不能直接确定修复后的版本 2 工作猜想中的
+$H^2$ 指数。这些结果不参与版本 1 的逻辑证否。
+
+**文献核查结论（截至 2026-07-13）。** 没有找到在同一区域、同一非齐次 $H^2$ 输入和版本 2
+事件下证明 $r_{\mathrm{br},\theta}^{H^2}(\nu;a_0,\delta_0)\lesssim\nu$ 的论文。BGM
+above-threshold 严格到达与 $\nu$ 无关的固定小幅 $O(c_0)$ streak，但把二次失稳留作预期步骤；
+二维动态失稳、neutral embedded mode、无界 Orr--push-over 和多 wave QL--VWI 结果提供方法与
+候选机制，均不满足版本 2 的完整接口。逐篇假设、数值范数与可迁移边界见
 [理论与数值文献更新](../literature/2026-07-13-theory-numerics-update.md)。
 
-**有限维候选族筛选。** 对 total-target RNL 的 \(C=30\) peak-streak snapshot、
-\(\nu\in\{0.02,0.01,0.005\}\)、首个非零流向 wave 和当前对称截断，冻结计算的
-exact \(H^2\to L^2\) 曲线从 \(t=0\) 起严格下降，full--zero 最大相对瞬态效应不超过
-\(3.81\times10^{-8}\)，低于预设 \(10^{-5}\) materiality 门；谱结果则因 eigenvector
-tail 未过门而仍是 raw。完整有限维产物见
+**有限维候选族筛选。** 对 total-target RNL 的 $C=30$ peak-streak snapshot、
+$\nu\in\{0.02,0.01,0.005\}$、首个非零流向 wave 和当前对称截断，冻结计算的 exact
+$H^2\to L^2$ 曲线从 $t=0$ 起严格下降，full--zero 最大相对瞬态效应不超过
+$3.81\times10^{-8}$，低于预设 $10^{-5}$ materiality 门；谱结果则因 eigenvector tail
+未过门而仍是 raw。完整有限维产物见
 [`45d0d0da69a4`](../../results/rnl_frozen_analysis/45d0d0da69a4/)。因此只退出当前
-peak-streak wave-only 候选分支；这不排除其他可达 snapshot、模态或 roll+wave 联合
-full-orbit 机制，也不改变上述下界或工作猜想。
+peak-streak wave-only 候选分支；该计算只是修复后的版本 2 工作猜想的机制筛选，既不排除其他
+可达 snapshot、模态或 roll+wave 联合 full-orbit 机制，也不构成版本 1 逻辑反例的证据。
 
-**工作猜想。** 缺失的是同一 $H^2$ 框架中的上界构造：waves 必须先受到增强耗散，随后由动态
-streak 重新增长到固定尺度。决定性数值量不是后期最优增益本身，而是“早期残余 wave 到后期
-增长子空间的交接系数”与 time-ordered 增益的净乘积；冻结正特征值、resolvent 或有限时 SVD
-都只能提供其中一部分。
+**未解决的匹配端。** 修复后的版本 2 工作猜想需要构造 $O(\nu)$ 初值，使 waves 先受到增强
+耗散，随后由动态 streak 重新增长到固定尺度。决定性数值量不是后期最优增益本身，而是“早期
+残余 wave 到后期增长子空间的交接系数”与 time-ordered 增益的净乘积；冻结正特征值、
+resolvent 或有限时 SVD 都只能提供其中一部分。
 
-## 可能的反例形态
+## 版本 2 可能的证否形态
 
-核心尺度也可能带对数损失 $\nu|\log\nu|^p$，或变为 $\nu^\beta$、$\beta<1$。固定周期流向的
-最小波数与无限流向区域的长波自由度还可能产生不同指数。任何证明必须明确区域尺度是否随 $\nu$
-变化。
+修复后的尺度也可能带对数损失 $\nu|\log\nu|^p$，或变为 $\nu^\beta$、$\beta<1$。固定周期
+流向的最小波数与无限流向区域的长波自由度还可能产生不同指数。任何证明或反例都必须明确区域
+尺度是否随 $\nu$ 变化。
