@@ -27,5 +27,5 @@ discretization:
   quadrature_order: 52
   z_points: 33
 ode_relative_tolerance: 1.0e-9
-ode_absolute_tolerance: 1.0e-11
+ode_absolute_tolerance: 1.0e-14
 output_root: results
