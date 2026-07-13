@@ -1,0 +1,3880 @@
+{
+  "entries": [
+    {
+      "amplitude_factor": 30.0,
+      "enhanced_dissipation_time": 1.0819406111319911,
+      "mechanism_contrast": {
+        "comparisons": {
+          "full_relative_to_zero": {
+            "base_max_relative_transient_gain_effect": 0.0,
+            "base_max_transient_effect_time_factor": 0.0,
+            "base_spectral_effect": 5.546483272667047e-10,
+            "base_spectral_relative_effect": 4.710810006677611e-10,
+            "below_declared_materiality": true,
+            "classification": "unresolved_participant_screen",
+            "contrast_converged": false,
+            "participants_converged": false,
+            "refined_max_relative_transient_gain_effect": 0.0,
+            "refined_max_transient_effect_time_factor": 0.0,
+            "refined_spectral_effect": 3.0937430395283627e-10,
+            "refined_spectral_relative_effect": 2.5392990858667614e-10,
+            "spectral_below_declared_materiality": true,
+            "spectral_classification": "unresolved_participant_screen",
+            "spectral_contrast_converged": false,
+            "spectral_participants_converged": false,
+            "spectral_relative_resolution_drift": 0.4609633837350085,
+            "transient_below_declared_materiality": true,
+            "transient_classification": "unresolved_participant_screen",
+            "transient_contrast_converged": true,
+            "transient_participants_converged": false,
+            "transient_peak_time_factor_drift": 0.0,
+            "transient_signed_curve_relative_drift": 0.0
+          },
+          "full_roll_increment_relative_to_pure": {
+            "base_max_relative_transient_gain_effect": 0.0,
+            "base_max_transient_effect_time_factor": 0.0,
+            "base_spectral_effect": -2.1449508835758024e-13,
+            "base_spectral_relative_effect": -1.821777078232126e-13,
+            "below_declared_materiality": true,
+            "classification": "unresolved_participant_screen",
+            "contrast_converged": true,
+            "participants_converged": false,
+            "refined_max_relative_transient_gain_effect": 0.0,
+            "refined_max_transient_effect_time_factor": 0.0,
+            "refined_spectral_effect": -2.0450308113595383e-13,
+            "refined_spectral_relative_effect": -1.6785314115699185e-13,
+            "spectral_below_declared_materiality": true,
+            "spectral_classification": "unresolved_participant_screen",
+            "spectral_contrast_converged": true,
+            "spectral_participants_converged": false,
+            "spectral_relative_resolution_drift": 0.07862963497225185,
+            "transient_below_declared_materiality": true,
+            "transient_classification": "unresolved_participant_screen",
+            "transient_contrast_converged": true,
+            "transient_participants_converged": false,
+            "transient_peak_time_factor_drift": 0.0,
+            "transient_signed_curve_relative_drift": 0.0
+          },
+          "pure_relative_to_zero": {
+            "base_max_relative_transient_gain_effect": 0.0,
+            "base_max_transient_effect_time_factor": 0.0,
+            "base_spectral_effect": 5.548628223550622e-10,
+            "base_spectral_relative_effect": 4.712631783754984e-10,
+            "below_declared_materiality": true,
+            "classification": "unresolved_participant_screen",
+            "contrast_converged": false,
+            "participants_converged": false,
+            "refined_max_relative_transient_gain_effect": 0.0,
+            "refined_max_transient_effect_time_factor": 0.0,
+            "refined_spectral_effect": 3.095788070339722e-10,
+            "refined_spectral_relative_effect": 2.540977617277905e-10,
+            "spectral_below_declared_materiality": true,
+            "spectral_classification": "unresolved_participant_screen",
+            "spectral_contrast_converged": false,
+            "spectral_participants_converged": false,
+            "spectral_relative_resolution_drift": 0.4608155837600204,
+            "transient_below_declared_materiality": true,
+            "transient_classification": "unresolved_participant_screen",
+            "transient_contrast_converged": true,
+            "transient_participants_converged": false,
+            "transient_peak_time_factor_drift": 0.0,
+            "transient_signed_curve_relative_drift": 0.0
+          }
+        },
+        "policy": "Each spectral or transient channel first requires both participant operator screens to converge. A gated contrast below its declared relative materiality threshold is screen-negative even when its tiny nonzero difference is not relatively converged. Material contrasts require signed base/refined curve and peak-location agreement within the declared relative-drift bound.",
+        "thresholds": {
+          "relative_resolution_drift": 0.2,
+          "spectral_relative_materiality": 1e-05,
+          "transient_relative_materiality": 1e-05
+        }
+      },
+      "nu": 0.02,
+      "operators": {
+        "full": {
+          "base_h2_to_l2_peak_gain": 0.024640746665516383,
+          "base_numerical_abscissa": -0.575157771223604,
+          "base_peak_time": 0.0,
+          "base_peak_time_in_enhanced_dissipation_units": 0.0,
+          "base_spectral_abscissa": -1.1773948136715382,
+          "discrete_screen": {
+            "checks": {
+              "profile": {
+                "profile_source_relative_drift": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 4.18916110188918e-06
+                },
+                "projection_relative_drift": {
+                  "passed": true,
+                  "upper_bound": 1e-06,
+                  "value": 1.1613872923504452e-15
+                }
+              },
+              "spectrum": {
+                "discrete_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 6.403209143637441e-13
+                },
+                "divergence_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 4.399843486235766e-22
+                },
+                "eigenpair_lift_relative_residual": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.07877338519090357
+                },
+                "eigenvector_tail_fraction": {
+                  "passed": false,
+                  "upper_bound": 0.05,
+                  "value": 0.08457525318909755
+                },
+                "energy_rate_identity_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 1.1723955140041653e-13
+                },
+                "spectral_abscissa_relative_drift": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 0.0336115389611102
+                }
+              },
+              "transient": {
+                "adjoint_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 2.4946516220052293e-15
+                },
+                "direction_overlap_defect": {
+                  "passed": true,
+                  "upper_bound": 0.2,
+                  "value": 0.010438180289219612
+                },
+                "generator_lift_defect": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.0006944501696696478
+                },
+                "h2_input_norm_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 0.0
+                },
+                "h2_overflow_fraction": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 8.938377748238135e-05
+                },
+                "peak_on_final_boundary": {
+                  "passed": false,
+                  "required": false,
+                  "value": true
+                },
+                "primal_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 1.5433003734530392e-15
+                },
+                "tail_fraction": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 1.631367817287377e-05
+                },
+                "transfer_efficiency_defect": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.0006451515761020099
+                },
+                "transient_log_peak_gain_drift": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 0.0006453597759312757
+                },
+                "transient_peak_time_ed_drift": {
+                  "passed": true,
+                  "upper_bound": 0.25,
+                  "value": 0.0
+                }
+              }
+            },
+            "classification": "raw_candidate",
+            "spectrum_converged": false,
+            "transient_converged": false
+          },
+          "eigenpair_transfer": {
+            "leading_eigenvector_overlap": 0.021979890407873768,
+            "lifted_divergence_defect": 4.399843486235766e-22,
+            "lifted_eigen_relative_residual": 0.07877338519090357,
+            "lifted_eigen_residual": 2.226036750091455,
+            "nearest_refined_eigenvalue_drift": 0.8724276872440547
+          },
+          "h2_peak_on_final_boundary": true,
+          "h2_peak_on_initial_boundary": true,
+          "log_h2_gain_relative_to_zero": 0.0,
+          "log_peak_gain_drift": 0.0006453597759312757,
+          "mechanism_contrast": {
+            "base_max_relative_transient_gain_effect": 0.0,
+            "base_max_transient_effect_time_factor": 0.0,
+            "base_spectral_effect": 5.546483272667047e-10,
+            "base_spectral_relative_effect": 4.710810006677611e-10,
+            "below_declared_materiality": true,
+            "classification": "unresolved_participant_screen",
+            "contrast_converged": false,
+            "participants_converged": false,
+            "refined_max_relative_transient_gain_effect": 0.0,
+            "refined_max_transient_effect_time_factor": 0.0,
+            "refined_spectral_effect": 3.0937430395283627e-10,
+            "refined_spectral_relative_effect": 2.5392990858667614e-10,
+            "spectral_below_declared_materiality": true,
+            "spectral_classification": "unresolved_participant_screen",
+            "spectral_contrast_converged": false,
+            "spectral_participants_converged": false,
+            "spectral_relative_resolution_drift": 0.4609633837350085,
+            "transient_below_declared_materiality": true,
+            "transient_classification": "unresolved_participant_screen",
+            "transient_contrast_converged": true,
+            "transient_participants_converged": false,
+            "transient_peak_time_factor_drift": 0.0,
+            "transient_signed_curve_relative_drift": 0.0
+          },
+          "peak_time_drift_in_enhanced_dissipation_units": 0.0,
+          "refined_h2_peak_on_final_boundary": true,
+          "refined_h2_peak_on_initial_boundary": true,
+          "refined_h2_to_l2_gain_at_base_peak": 0.024656653944670176,
+          "refined_h2_to_l2_peak_gain": 0.024656653944670176,
+          "refined_numerical_abscissa": -0.5741312795951853,
+          "refined_peak_time": 0.0,
+          "refined_peak_time_in_enhanced_dissipation_units": 0.0,
+          "refined_spectral_abscissa": -1.2183452732929072,
+          "refined_spectral_shift_relative_to_zero": 3.0937430395283627e-10,
+          "roll_increment_contrast": {
+            "base_max_relative_transient_gain_effect": 0.0,
+            "base_max_transient_effect_time_factor": 0.0,
+            "base_spectral_effect": -2.1449508835758024e-13,
+            "base_spectral_relative_effect": -1.821777078232126e-13,
+            "below_declared_materiality": true,
+            "classification": "unresolved_participant_screen",
+            "contrast_converged": true,
+            "participants_converged": false,
+            "refined_max_relative_transient_gain_effect": 0.0,
+            "refined_max_transient_effect_time_factor": 0.0,
+            "refined_spectral_effect": -2.0450308113595383e-13,
+            "refined_spectral_relative_effect": -1.6785314115699185e-13,
+            "spectral_below_declared_materiality": true,
+            "spectral_classification": "unresolved_participant_screen",
+            "spectral_contrast_converged": true,
+            "spectral_participants_converged": false,
+            "spectral_relative_resolution_drift": 0.07862963497225185,
+            "transient_below_declared_materiality": true,
+            "transient_classification": "unresolved_participant_screen",
+            "transient_contrast_converged": true,
+            "transient_participants_converged": false,
+            "transient_peak_time_factor_drift": 0.0,
+            "transient_signed_curve_relative_drift": 0.0
+          },
+          "spectral_abscissa_drift": 0.040950459621369006,
+          "spectral_shift_relative_to_zero": 5.546483272667047e-10,
+          "validation": {
+            "base_adjoint_residual": 2.4946516220052293e-15,
+            "base_h2_input_norm_defect": 0.0,
+            "base_h2_overflow_fraction": 8.938377748238135e-05,
+            "base_leading_eigenvector_energy_budget": {
+              "base_shear_production": -6.058214800838097e-16,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -1.1773948136715306,
+              "closure_defect": -6.661338147750939e-16,
+              "evaluated_minus_budget_operator_rate": 7.860379014346108e-14,
+              "evaluated_operator_kind": "full",
+              "evaluated_operator_rate": -1.177394813671452,
+              "full_mean_roll_remainder": 7.860379014346108e-14,
+              "spanwise_push_over_production": -2.7942341419892276e-15,
+              "viscous_dissipation": 1.1773948136715267,
+              "wall_normal_streak_shear_production": 1.7940751428551096e-21
+            },
+            "base_leading_energy_rate_identity_defect": 8.615330671091215e-14,
+            "base_numerical_abscissa_energy_budget": {
+              "base_shear_production": 0.34180128310063934,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -0.5751577714079361,
+              "closure_defect": 6.661338147750939e-16,
+              "evaluated_minus_budget_operator_rate": 1.8431345338854044e-10,
+              "evaluated_operator_kind": "full",
+              "evaluated_operator_rate": -0.5751577712236227,
+              "full_mean_roll_remainder": 1.8431345338854044e-10,
+              "spanwise_push_over_production": 2.5911219288114604e-11,
+              "viscous_dissipation": 0.9169590387294974,
+              "wall_normal_streak_shear_production": -1.58049899550069e-08
+            },
+            "base_numerical_energy_rate_identity_defect": 1.865174681370263e-14,
+            "base_numerical_vector_tail_fraction": 5.891695328727826e-05,
+            "base_peak_on_final_boundary": true,
+            "base_peak_on_initial_boundary": true,
+            "base_primal_residual": 1.1213099138166646e-15,
+            "base_tail_fraction": 1.631367817287377e-05,
+            "discrete_screen": {
+              "checks": {
+                "profile": {
+                  "profile_source_relative_drift": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 4.18916110188918e-06
+                  },
+                  "projection_relative_drift": {
+                    "passed": true,
+                    "upper_bound": 1e-06,
+                    "value": 1.1613872923504452e-15
+                  }
+                },
+                "spectrum": {
+                  "discrete_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 6.403209143637441e-13
+                  },
+                  "divergence_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 4.399843486235766e-22
+                  },
+                  "eigenpair_lift_relative_residual": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.07877338519090357
+                  },
+                  "eigenvector_tail_fraction": {
+                    "passed": false,
+                    "upper_bound": 0.05,
+                    "value": 0.08457525318909755
+                  },
+                  "energy_rate_identity_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 1.1723955140041653e-13
+                  },
+                  "spectral_abscissa_relative_drift": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 0.0336115389611102
+                  }
+                },
+                "transient": {
+                  "adjoint_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 2.4946516220052293e-15
+                  },
+                  "direction_overlap_defect": {
+                    "passed": true,
+                    "upper_bound": 0.2,
+                    "value": 0.010438180289219612
+                  },
+                  "generator_lift_defect": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.0006944501696696478
+                  },
+                  "h2_input_norm_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 0.0
+                  },
+                  "h2_overflow_fraction": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 8.938377748238135e-05
+                  },
+                  "peak_on_final_boundary": {
+                    "passed": false,
+                    "required": false,
+                    "value": true
+                  },
+                  "primal_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 1.5433003734530392e-15
+                  },
+                  "tail_fraction": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 1.631367817287377e-05
+                  },
+                  "transfer_efficiency_defect": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.0006451515761020099
+                  },
+                  "transient_log_peak_gain_drift": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 0.0006453597759312757
+                  },
+                  "transient_peak_time_ed_drift": {
+                    "passed": true,
+                    "upper_bound": 0.25,
+                    "value": 0.0
+                  }
+                }
+              },
+              "classification": "raw_candidate",
+              "spectrum_converged": false,
+              "transient_converged": false
+            },
+            "eigenpair_transfer": {
+              "leading_eigenvector_overlap": 0.021979890407873768,
+              "lifted_divergence_defect": 4.399843486235766e-22,
+              "lifted_eigen_relative_residual": 0.07877338519090357,
+              "lifted_eigen_residual": 2.226036750091455,
+              "nearest_refined_eigenvalue_drift": 0.8724276872440547
+            },
+            "energy_budget_at_h2_peak_input": {
+              "base_shear_production": -0.0,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -0.0004806450976765704,
+              "closure_defect": 0.0,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "full",
+              "evaluated_operator_rate": -0.0004806450976765704,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": -0.0,
+              "viscous_dissipation": 0.0004806450976765704,
+              "wall_normal_streak_shear_production": -0.0
+            },
+            "final_direction_overlap": 1.0000000000000002,
+            "generator_lift_defect": 0.0006944501696696478,
+            "input_direction_h2_overlap": 0.9895618197107804,
+            "log_gain_drift_at_base_peak_time": 0.0006453597759312757,
+            "log_peak_gain_drift": 0.0006453597759312757,
+            "nu": 0.02,
+            "operator_kind": "full",
+            "refined_adjoint_residual": 2.3365096909449724e-15,
+            "refined_gain_at_base_peak_time": 0.024656653944670176,
+            "refined_h2_input_norm_defect": 0.0,
+            "refined_h2_overflow_fraction": 5.630820998531644e-05,
+            "refined_leading_eigenvector_energy_budget": {
+              "base_shear_production": -4.76545677954705e-16,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -1.2183452732930886,
+              "closure_defect": 0.0,
+              "evaluated_minus_budget_operator_rate": 6.417089082333405e-14,
+              "evaluated_operator_kind": "full",
+              "evaluated_operator_rate": -1.2183452732930244,
+              "full_mean_roll_remainder": 6.417089082333405e-14,
+              "spanwise_push_over_production": -3.247207516985577e-16,
+              "viscous_dissipation": 1.2183452732930877,
+              "wall_normal_streak_shear_production": 1.8673550357935163e-21
+            },
+            "refined_leading_energy_rate_identity_defect": 1.1723955140041653e-13,
+            "refined_numerical_abscissa_energy_budget": {
+              "base_shear_production": 0.3414782095868679,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -0.574131279755137,
+              "closure_defect": -5.551115123125783e-16,
+              "evaluated_minus_budget_operator_rate": 1.5994872093472168e-10,
+              "evaluated_operator_kind": "full",
+              "evaluated_operator_rate": -0.5741312795951883,
+              "full_mean_roll_remainder": 1.5994872093472168e-10,
+              "spanwise_push_over_production": 2.242278670585741e-11,
+              "viscous_dissipation": 0.9156094790649717,
+              "wall_normal_streak_shear_production": -1.0299455477445964e-08
+            },
+            "refined_numerical_energy_rate_identity_defect": 2.9976021664879227e-15,
+            "refined_numerical_vector_tail_fraction": 1.7938171681376133e-05,
+            "refined_peak_on_final_boundary": true,
+            "refined_peak_on_initial_boundary": true,
+            "refined_peak_time_drift_in_enhanced_dissipation_units": 0.0,
+            "refined_primal_residual": 1.5433003734530392e-15,
+            "refined_tail_fraction": 5.742789887375133e-06,
+            "transfer_efficiency": 0.999354848423898
+          }
+        },
+        "pure": {
+          "base_h2_to_l2_peak_gain": 0.024640746665516383,
+          "base_numerical_abscissa": -0.5751577713293178,
+          "base_peak_time": 0.0,
+          "base_peak_time_in_enhanced_dissipation_units": 0.0,
+          "base_spectral_abscissa": -1.1773948136713237,
+          "discrete_screen": {
+            "checks": {
+              "profile": {
+                "profile_source_relative_drift": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 4.18916110188918e-06
+                },
+                "projection_relative_drift": {
+                  "passed": true,
+                  "upper_bound": 1e-06,
+                  "value": 1.1613872923504452e-15
+                }
+              },
+              "spectrum": {
+                "discrete_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 5.492905294785808e-13
+                },
+                "divergence_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 1.6249386027703276e-22
+                },
+                "eigenpair_lift_relative_residual": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.07877338519091363
+                },
+                "eigenvector_tail_fraction": {
+                  "passed": false,
+                  "upper_bound": 0.05,
+                  "value": 0.08457525318906925
+                },
+                "energy_rate_identity_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 2.0161650127192843e-13
+                },
+                "spectral_abscissa_relative_drift": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 0.033611538961124045
+                }
+              },
+              "transient": {
+                "adjoint_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 2.4946516220052293e-15
+                },
+                "direction_overlap_defect": {
+                  "passed": true,
+                  "upper_bound": 0.2,
+                  "value": 0.010438180289219612
+                },
+                "generator_lift_defect": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.0006944501696834456
+                },
+                "h2_input_norm_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 0.0
+                },
+                "h2_overflow_fraction": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 8.938377748238135e-05
+                },
+                "peak_on_final_boundary": {
+                  "passed": false,
+                  "required": false,
+                  "value": true
+                },
+                "primal_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 1.5433003734530392e-15
+                },
+                "tail_fraction": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 1.631367817287377e-05
+                },
+                "transfer_efficiency_defect": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.0006451515761020099
+                },
+                "transient_log_peak_gain_drift": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 0.0006453597759312757
+                },
+                "transient_peak_time_ed_drift": {
+                  "passed": true,
+                  "upper_bound": 0.25,
+                  "value": 0.0
+                }
+              }
+            },
+            "classification": "raw_candidate",
+            "spectrum_converged": false,
+            "transient_converged": false
+          },
+          "eigenpair_transfer": {
+            "leading_eigenvector_overlap": 0.021979890407874954,
+            "lifted_divergence_defect": 1.6249386027703273e-22,
+            "lifted_eigen_relative_residual": 0.07877338519091363,
+            "lifted_eigen_residual": 2.2260367500917475,
+            "nearest_refined_eigenvalue_drift": 0.8724276872439661
+          },
+          "h2_peak_on_final_boundary": true,
+          "h2_peak_on_initial_boundary": true,
+          "log_h2_gain_relative_to_zero": 0.0,
+          "log_peak_gain_drift": 0.0006453597759312757,
+          "mechanism_contrast": {
+            "base_max_relative_transient_gain_effect": 0.0,
+            "base_max_transient_effect_time_factor": 0.0,
+            "base_spectral_effect": 5.548628223550622e-10,
+            "base_spectral_relative_effect": 4.712631783754984e-10,
+            "below_declared_materiality": true,
+            "classification": "unresolved_participant_screen",
+            "contrast_converged": false,
+            "participants_converged": false,
+            "refined_max_relative_transient_gain_effect": 0.0,
+            "refined_max_transient_effect_time_factor": 0.0,
+            "refined_spectral_effect": 3.095788070339722e-10,
+            "refined_spectral_relative_effect": 2.540977617277905e-10,
+            "spectral_below_declared_materiality": true,
+            "spectral_classification": "unresolved_participant_screen",
+            "spectral_contrast_converged": false,
+            "spectral_participants_converged": false,
+            "spectral_relative_resolution_drift": 0.4608155837600204,
+            "transient_below_declared_materiality": true,
+            "transient_classification": "unresolved_participant_screen",
+            "transient_contrast_converged": true,
+            "transient_participants_converged": false,
+            "transient_peak_time_factor_drift": 0.0,
+            "transient_signed_curve_relative_drift": 0.0
+          },
+          "peak_time_drift_in_enhanced_dissipation_units": 0.0,
+          "refined_h2_peak_on_final_boundary": true,
+          "refined_h2_peak_on_initial_boundary": true,
+          "refined_h2_to_l2_gain_at_base_peak": 0.024656653944670176,
+          "refined_h2_to_l2_peak_gain": 0.024656653944670176,
+          "refined_numerical_abscissa": -0.574131279686874,
+          "refined_peak_time": 0.0,
+          "refined_peak_time_in_enhanced_dissipation_units": 0.0,
+          "refined_spectral_abscissa": -1.2183452732927027,
+          "refined_spectral_shift_relative_to_zero": 3.095788070339722e-10,
+          "spectral_abscissa_drift": 0.040950459621379,
+          "spectral_shift_relative_to_zero": 5.548628223550622e-10,
+          "validation": {
+            "base_adjoint_residual": 2.4946516220052293e-15,
+            "base_h2_input_norm_defect": 0.0,
+            "base_h2_overflow_fraction": 8.938377748238135e-05,
+            "base_leading_eigenvector_energy_budget": {
+              "base_shear_production": 2.1494419037121697e-16,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -1.1773948136713108,
+              "closure_defect": -2.220446049250313e-16,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "pure",
+              "evaluated_operator_rate": -1.1773948136713108,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": 1.1274568700276907e-14,
+              "viscous_dissipation": 1.1773948136713221,
+              "wall_normal_streak_shear_production": -5.889909290135133e-22
+            },
+            "base_leading_energy_rate_identity_defect": 1.2878587085651816e-14,
+            "base_numerical_abscissa_energy_budget": {
+              "base_shear_production": 0.3418012831166196,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -0.5751577713293369,
+              "closure_defect": -4.440892098500626e-16,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "pure",
+              "evaluated_operator_rate": -0.5751577713293369,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": 4.5627326595717825e-12,
+              "viscous_dissipation": 0.9169590386397639,
+              "wall_normal_streak_shear_production": -1.58107548835386e-08
+            },
+            "base_numerical_energy_rate_identity_defect": 1.9095836023552692e-14,
+            "base_numerical_vector_tail_fraction": 5.891695403264344e-05,
+            "base_peak_on_final_boundary": true,
+            "base_peak_on_initial_boundary": true,
+            "base_primal_residual": 1.1213099138166646e-15,
+            "base_tail_fraction": 1.631367817287377e-05,
+            "discrete_screen": {
+              "checks": {
+                "profile": {
+                  "profile_source_relative_drift": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 4.18916110188918e-06
+                  },
+                  "projection_relative_drift": {
+                    "passed": true,
+                    "upper_bound": 1e-06,
+                    "value": 1.1613872923504452e-15
+                  }
+                },
+                "spectrum": {
+                  "discrete_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 5.492905294785808e-13
+                  },
+                  "divergence_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 1.6249386027703276e-22
+                  },
+                  "eigenpair_lift_relative_residual": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.07877338519091363
+                  },
+                  "eigenvector_tail_fraction": {
+                    "passed": false,
+                    "upper_bound": 0.05,
+                    "value": 0.08457525318906925
+                  },
+                  "energy_rate_identity_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 2.0161650127192843e-13
+                  },
+                  "spectral_abscissa_relative_drift": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 0.033611538961124045
+                  }
+                },
+                "transient": {
+                  "adjoint_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 2.4946516220052293e-15
+                  },
+                  "direction_overlap_defect": {
+                    "passed": true,
+                    "upper_bound": 0.2,
+                    "value": 0.010438180289219612
+                  },
+                  "generator_lift_defect": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.0006944501696834456
+                  },
+                  "h2_input_norm_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 0.0
+                  },
+                  "h2_overflow_fraction": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 8.938377748238135e-05
+                  },
+                  "peak_on_final_boundary": {
+                    "passed": false,
+                    "required": false,
+                    "value": true
+                  },
+                  "primal_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 1.5433003734530392e-15
+                  },
+                  "tail_fraction": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 1.631367817287377e-05
+                  },
+                  "transfer_efficiency_defect": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.0006451515761020099
+                  },
+                  "transient_log_peak_gain_drift": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 0.0006453597759312757
+                  },
+                  "transient_peak_time_ed_drift": {
+                    "passed": true,
+                    "upper_bound": 0.25,
+                    "value": 0.0
+                  }
+                }
+              },
+              "classification": "raw_candidate",
+              "spectrum_converged": false,
+              "transient_converged": false
+            },
+            "eigenpair_transfer": {
+              "leading_eigenvector_overlap": 0.021979890407874954,
+              "lifted_divergence_defect": 1.6249386027703273e-22,
+              "lifted_eigen_relative_residual": 0.07877338519091363,
+              "lifted_eigen_residual": 2.2260367500917475,
+              "nearest_refined_eigenvalue_drift": 0.8724276872439661
+            },
+            "energy_budget_at_h2_peak_input": {
+              "base_shear_production": -0.0,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -0.0004806450976765704,
+              "closure_defect": 0.0,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "pure",
+              "evaluated_operator_rate": -0.0004806450976765704,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": -0.0,
+              "viscous_dissipation": 0.0004806450976765704,
+              "wall_normal_streak_shear_production": -0.0
+            },
+            "final_direction_overlap": 1.0000000000000002,
+            "generator_lift_defect": 0.0006944501696834456,
+            "input_direction_h2_overlap": 0.9895618197107804,
+            "log_gain_drift_at_base_peak_time": 0.0006453597759312757,
+            "log_peak_gain_drift": 0.0006453597759312757,
+            "nu": 0.02,
+            "operator_kind": "pure",
+            "refined_adjoint_residual": 2.3365096909449724e-15,
+            "refined_gain_at_base_peak_time": 0.024656653944670176,
+            "refined_h2_input_norm_defect": 0.0,
+            "refined_h2_overflow_fraction": 5.630820998531644e-05,
+            "refined_leading_eigenvector_energy_budget": {
+              "base_shear_production": 9.717367564752612e-17,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -1.2183452732929043,
+              "closure_defect": -6.661338147750939e-16,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "pure",
+              "evaluated_operator_rate": -1.2183452732929043,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": 6.3572525358647186e-15,
+              "viscous_dissipation": 1.21834527329291,
+              "wall_normal_streak_shear_production": -2.8887000622048687e-22
+            },
+            "refined_leading_energy_rate_identity_defect": 2.0161650127192843e-13,
+            "refined_numerical_abscissa_energy_budget": {
+              "base_shear_production": 0.3414782095903769,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -0.5741312796869147,
+              "closure_defect": -1.3322676295501878e-15,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "pure",
+              "evaluated_operator_rate": -0.5741312796869147,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": 3.936285796172497e-12,
+              "viscous_dissipation": 0.9156094789767569,
+              "wall_normal_streak_shear_production": -1.030446954050352e-08
+            },
+            "refined_numerical_energy_rate_identity_defect": 4.063416270128073e-14,
+            "refined_numerical_vector_tail_fraction": 1.7938171946192924e-05,
+            "refined_peak_on_final_boundary": true,
+            "refined_peak_on_initial_boundary": true,
+            "refined_peak_time_drift_in_enhanced_dissipation_units": 0.0,
+            "refined_primal_residual": 1.5433003734530392e-15,
+            "refined_tail_fraction": 5.742789887375133e-06,
+            "transfer_efficiency": 0.999354848423898
+          }
+        },
+        "zero": {
+          "base_h2_to_l2_peak_gain": 0.024640746665516383,
+          "base_numerical_abscissa": -0.5751577555105063,
+          "base_peak_time": 0.0,
+          "base_peak_time_in_enhanced_dissipation_units": 0.0,
+          "base_spectral_abscissa": -1.1773948142261865,
+          "discrete_screen": {
+            "checks": {
+              "profile": {},
+              "spectrum": {
+                "discrete_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 1.495221425062946e-13
+                },
+                "divergence_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 0.0
+                },
+                "eigenpair_lift_relative_residual": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.07877338505417933
+                },
+                "eigenvector_tail_fraction": {
+                  "passed": false,
+                  "upper_bound": 0.05,
+                  "value": 0.08457525366807778
+                },
+                "energy_rate_identity_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 4.3076653355456074e-14
+                },
+                "spectral_abscissa_relative_drift": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 0.03361153875125789
+                }
+              },
+              "transient": {
+                "adjoint_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 2.4946516220052293e-15
+                },
+                "direction_overlap_defect": {
+                  "passed": true,
+                  "upper_bound": 0.2,
+                  "value": 0.010438180289219612
+                },
+                "generator_lift_defect": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.0006944501219839169
+                },
+                "h2_input_norm_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 0.0
+                },
+                "h2_overflow_fraction": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 8.938377748238135e-05
+                },
+                "peak_on_final_boundary": {
+                  "passed": false,
+                  "required": false,
+                  "value": true
+                },
+                "primal_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 1.5433003734530392e-15
+                },
+                "tail_fraction": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 1.631367817287377e-05
+                },
+                "transfer_efficiency_defect": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.0006451515761020099
+                },
+                "transient_log_peak_gain_drift": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 0.0006453597759312757
+                },
+                "transient_peak_time_ed_drift": {
+                  "passed": true,
+                  "upper_bound": 0.25,
+                  "value": 0.0
+                }
+              }
+            },
+            "classification": "raw_candidate",
+            "spectrum_converged": false,
+            "transient_converged": false
+          },
+          "eigenpair_transfer": {
+            "leading_eigenvector_overlap": 0.0015547440946474178,
+            "lifted_divergence_defect": 0.0,
+            "lifted_eigen_relative_residual": 0.07877338505417933,
+            "lifted_eigen_residual": 2.2260367462993718,
+            "nearest_refined_eigenvalue_drift": 0.872427687014325
+          },
+          "h2_peak_on_final_boundary": true,
+          "h2_peak_on_initial_boundary": true,
+          "log_peak_gain_drift": 0.0006453597759312757,
+          "peak_time_drift_in_enhanced_dissipation_units": 0.0,
+          "refined_h2_peak_on_final_boundary": true,
+          "refined_h2_peak_on_initial_boundary": true,
+          "refined_h2_to_l2_gain_at_base_peak": 0.024656653944670176,
+          "refined_h2_to_l2_peak_gain": 0.024656653944670176,
+          "refined_numerical_abscissa": -0.5741312693754422,
+          "refined_peak_time": 0.0,
+          "refined_peak_time_in_enhanced_dissipation_units": 0.0,
+          "refined_spectral_abscissa": -1.2183452736022815,
+          "spectral_abscissa_drift": 0.04095045937609498,
+          "validation": {
+            "base_adjoint_residual": 2.4946516220052293e-15,
+            "base_h2_input_norm_defect": 0.0,
+            "base_h2_overflow_fraction": 8.938377748238135e-05,
+            "base_leading_eigenvector_energy_budget": {
+              "base_shear_production": -0.0,
+              "budget_closure_scope": "zero",
+              "budget_operator_rate": -1.1773948142262296,
+              "closure_defect": -4.440892098500626e-16,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "zero",
+              "evaluated_operator_rate": -1.1773948142262296,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": -0.0,
+              "viscous_dissipation": 1.1773948142262292,
+              "wall_normal_streak_shear_production": -0.0
+            },
+            "base_leading_energy_rate_identity_defect": 4.3076653355456074e-14,
+            "base_numerical_abscissa_energy_budget": {
+              "base_shear_production": 0.3418012860646956,
+              "budget_closure_scope": "zero",
+              "budget_operator_rate": -0.5751577555105062,
+              "closure_defect": -8.881784197001252e-16,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "zero",
+              "evaluated_operator_rate": -0.5751577555105062,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": -0.0,
+              "viscous_dissipation": 0.9169590415752009,
+              "wall_normal_streak_shear_production": -0.0
+            },
+            "base_numerical_energy_rate_identity_defect": 1.1102230246251565e-16,
+            "base_numerical_vector_tail_fraction": 5.89166169619418e-05,
+            "base_peak_on_final_boundary": true,
+            "base_peak_on_initial_boundary": true,
+            "base_primal_residual": 1.1213099138166646e-15,
+            "base_tail_fraction": 1.631367817287377e-05,
+            "discrete_screen": {
+              "checks": {
+                "profile": {},
+                "spectrum": {
+                  "discrete_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 1.495221425062946e-13
+                  },
+                  "divergence_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 0.0
+                  },
+                  "eigenpair_lift_relative_residual": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.07877338505417933
+                  },
+                  "eigenvector_tail_fraction": {
+                    "passed": false,
+                    "upper_bound": 0.05,
+                    "value": 0.08457525366807778
+                  },
+                  "energy_rate_identity_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 4.3076653355456074e-14
+                  },
+                  "spectral_abscissa_relative_drift": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 0.03361153875125789
+                  }
+                },
+                "transient": {
+                  "adjoint_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 2.4946516220052293e-15
+                  },
+                  "direction_overlap_defect": {
+                    "passed": true,
+                    "upper_bound": 0.2,
+                    "value": 0.010438180289219612
+                  },
+                  "generator_lift_defect": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.0006944501219839169
+                  },
+                  "h2_input_norm_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 0.0
+                  },
+                  "h2_overflow_fraction": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 8.938377748238135e-05
+                  },
+                  "peak_on_final_boundary": {
+                    "passed": false,
+                    "required": false,
+                    "value": true
+                  },
+                  "primal_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 1.5433003734530392e-15
+                  },
+                  "tail_fraction": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 1.631367817287377e-05
+                  },
+                  "transfer_efficiency_defect": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.0006451515761020099
+                  },
+                  "transient_log_peak_gain_drift": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 0.0006453597759312757
+                  },
+                  "transient_peak_time_ed_drift": {
+                    "passed": true,
+                    "upper_bound": 0.25,
+                    "value": 0.0
+                  }
+                }
+              },
+              "classification": "raw_candidate",
+              "spectrum_converged": false,
+              "transient_converged": false
+            },
+            "eigenpair_transfer": {
+              "leading_eigenvector_overlap": 0.0015547440946474178,
+              "lifted_divergence_defect": 0.0,
+              "lifted_eigen_relative_residual": 0.07877338505417933,
+              "lifted_eigen_residual": 2.2260367462993718,
+              "nearest_refined_eigenvalue_drift": 0.872427687014325
+            },
+            "energy_budget_at_h2_peak_input": {
+              "base_shear_production": -0.0,
+              "budget_closure_scope": "zero",
+              "budget_operator_rate": -0.0004806450976765704,
+              "closure_defect": 0.0,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "zero",
+              "evaluated_operator_rate": -0.0004806450976765704,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": -0.0,
+              "viscous_dissipation": 0.0004806450976765704,
+              "wall_normal_streak_shear_production": -0.0
+            },
+            "final_direction_overlap": 1.0000000000000002,
+            "generator_lift_defect": 0.0006944501219839169,
+            "input_direction_h2_overlap": 0.9895618197107804,
+            "log_gain_drift_at_base_peak_time": 0.0006453597759312757,
+            "log_peak_gain_drift": 0.0006453597759312757,
+            "nu": 0.02,
+            "operator_kind": "zero",
+            "refined_adjoint_residual": 2.3365096909449724e-15,
+            "refined_gain_at_base_peak_time": 0.024656653944670176,
+            "refined_h2_input_norm_defect": 0.0,
+            "refined_h2_overflow_fraction": 5.630820998531644e-05,
+            "refined_leading_eigenvector_energy_budget": {
+              "base_shear_production": -0.0,
+              "budget_closure_scope": "zero",
+              "budget_operator_rate": -1.2183452736022797,
+              "closure_defect": 0.0,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "zero",
+              "evaluated_operator_rate": -1.2183452736022797,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": -0.0,
+              "viscous_dissipation": 1.2183452736022797,
+              "wall_normal_streak_shear_production": -0.0
+            },
+            "refined_leading_energy_rate_identity_defect": 1.7763568394002505e-15,
+            "refined_numerical_abscissa_energy_budget": {
+              "base_shear_production": 0.3414782150095048,
+              "budget_closure_scope": "zero",
+              "budget_operator_rate": -0.5741312693754403,
+              "closure_defect": -2.220446049250313e-16,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "zero",
+              "evaluated_operator_rate": -0.5741312693754403,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": -0.0,
+              "viscous_dissipation": 0.9156094843849449,
+              "wall_normal_streak_shear_production": -0.0
+            },
+            "refined_numerical_energy_rate_identity_defect": 1.887379141862766e-15,
+            "refined_numerical_vector_tail_fraction": 1.793808230879952e-05,
+            "refined_peak_on_final_boundary": true,
+            "refined_peak_on_initial_boundary": true,
+            "refined_peak_time_drift_in_enhanced_dissipation_units": 0.0,
+            "refined_primal_residual": 1.5433003734530392e-15,
+            "refined_tail_fraction": 5.742789887375133e-06,
+            "transfer_efficiency": 0.999354848423898
+          }
+        }
+      },
+      "profile": {
+        "amplitude_factor": 30.0,
+        "base": {
+          "coordinate_system": "sheared",
+          "coordinate_system_source": "config",
+          "mean_divergence_defect": 1.7283732015847245e-15,
+          "mean_reality_defect": 0.0,
+          "mean_tail_fraction": 2.809637040138219e-12,
+          "reconstructed_streak_l2": 7.16996627423041e-06,
+          "reported_native_streak_l2": 7.1699662745812774e-06,
+          "roll_l2": 1.2842834192320514e-05,
+          "sampled_peak_time": 0.3245821833395973,
+          "source": "replayed",
+          "source_config_digest": "04de2e8ffaa7",
+          "source_git_commit": "50386137ecfb2f6873f06442baa4787b44b77ab9",
+          "source_oblique_seed_sha256": "18357a2a03c92c761c54fe5e88e614b7564f7f6fd67953cfaec7384d20e38af4",
+          "source_tree_sha256": "b478d5dbc32b5df59eadf0b5dfb835c413f40adf72864bf27cfd695ff11b9d8d",
+          "streak_l2": 7.16996627423041e-06,
+          "streak_linf_collocation": 1.6580184312549537e-05,
+          "streak_y_linf_collocation": 5.3091726188532075e-05,
+          "streak_z_linf_collocation": 0.00015252621526611022
+        },
+        "base_native": {
+          "coordinate_system": "sheared",
+          "coordinate_system_source": "config",
+          "mean_divergence_defect": 2.039515609501385e-15,
+          "mean_reality_defect": 4.337784358457172e-16,
+          "mean_tail_fraction": 3.654322859097521e-18,
+          "reconstructed_streak_l2": 7.169966274238927e-06,
+          "reported_native_streak_l2": 7.1699662745812774e-06,
+          "roll_l2": 1.2842834192321173e-05,
+          "sampled_peak_time": 0.3245821833395973,
+          "source": "replayed",
+          "source_config_digest": "04de2e8ffaa7",
+          "source_git_commit": "50386137ecfb2f6873f06442baa4787b44b77ab9",
+          "source_oblique_seed_sha256": "18357a2a03c92c761c54fe5e88e614b7564f7f6fd67953cfaec7384d20e38af4",
+          "source_tree_sha256": "b478d5dbc32b5df59eadf0b5dfb835c413f40adf72864bf27cfd695ff11b9d8d",
+          "streak_l2": 7.169966274238927e-06,
+          "streak_linf_collocation": 1.660440980432073e-05,
+          "streak_y_linf_collocation": 5.12507975542811e-05,
+          "streak_z_linf_collocation": 0.00015291308765511805
+        },
+        "base_projection_quadrature_drift": 1.0208444488513576e-15,
+        "base_refined_time_drift": 0.0,
+        "mean_source_drift_on_base_target": 4.189160073292358e-06,
+        "mean_source_drift_on_refined_target": 4.18916110188918e-06,
+        "nu": 0.02,
+        "refined": {
+          "coordinate_system": "sheared",
+          "coordinate_system_source": "config",
+          "mean_divergence_defect": 1.9062107327674496e-15,
+          "mean_reality_defect": 0.0,
+          "mean_tail_fraction": 1.319546346137082e-17,
+          "reconstructed_streak_l2": 7.169966274361464e-06,
+          "reported_native_streak_l2": 7.16996627423823e-06,
+          "roll_l2": 1.284283419169855e-05,
+          "sampled_peak_time": 0.3245821833395973,
+          "source": "replayed",
+          "source_config_digest": "634b30920a7d",
+          "source_git_commit": "50386137ecfb2f6873f06442baa4787b44b77ab9",
+          "source_oblique_seed_sha256": "18357a2a03c92c761c54fe5e88e614b7564f7f6fd67953cfaec7384d20e38af4",
+          "source_tree_sha256": "b478d5dbc32b5df59eadf0b5dfb835c413f40adf72864bf27cfd695ff11b9d8d",
+          "streak_l2": 7.169966274361464e-06,
+          "streak_linf_collocation": 1.660446503998524e-05,
+          "streak_y_linf_collocation": 5.125095209248289e-05,
+          "streak_z_linf_collocation": 0.00015317075364151955
+        },
+        "refined_native": {
+          "coordinate_system": "sheared",
+          "coordinate_system_source": "config",
+          "mean_divergence_defect": 1.5994423548520949e-15,
+          "mean_reality_defect": 2.409121996315212e-16,
+          "mean_tail_fraction": 1.7549066509759323e-11,
+          "reconstructed_streak_l2": 7.1699662743614665e-06,
+          "reported_native_streak_l2": 7.16996627423823e-06,
+          "roll_l2": 1.2842834191698553e-05,
+          "sampled_peak_time": 0.3245821833395973,
+          "source": "replayed",
+          "source_config_digest": "634b30920a7d",
+          "source_git_commit": "50386137ecfb2f6873f06442baa4787b44b77ab9",
+          "source_oblique_seed_sha256": "18357a2a03c92c761c54fe5e88e614b7564f7f6fd67953cfaec7384d20e38af4",
+          "source_tree_sha256": "b478d5dbc32b5df59eadf0b5dfb835c413f40adf72864bf27cfd695ff11b9d8d",
+          "streak_l2": 7.1699662743614665e-06,
+          "streak_linf_collocation": 1.6611409430294244e-05,
+          "streak_y_linf_collocation": 5.371784107987573e-05,
+          "streak_z_linf_collocation": 0.00015366781887653233
+        },
+        "refined_projection_quadrature_drift": 1.1613872923504452e-15,
+        "roll_source_drift_on_refined_target": 4.401323180747615e-06,
+        "streak_source_drift_on_refined_target": 3.420750549239947e-06
+      }
+    },
+    {
+      "amplitude_factor": 30.0,
+      "enhanced_dissipation_time": 1.363159750701319,
+      "mechanism_contrast": {
+        "comparisons": {
+          "full_relative_to_zero": {
+            "base_max_relative_transient_gain_effect": 0.0,
+            "base_max_transient_effect_time_factor": 0.0,
+            "base_spectral_effect": 1.6780010714256832e-10,
+            "base_spectral_relative_effect": 2.831419489330029e-10,
+            "below_declared_materiality": true,
+            "classification": "unresolved_participant_screen",
+            "contrast_converged": false,
+            "participants_converged": false,
+            "refined_max_relative_transient_gain_effect": 0.0,
+            "refined_max_transient_effect_time_factor": 0.0,
+            "refined_spectral_effect": 9.611622608929338e-11,
+            "refined_spectral_relative_effect": 1.562242818200674e-10,
+            "spectral_below_declared_materiality": true,
+            "spectral_classification": "unresolved_participant_screen",
+            "spectral_contrast_converged": false,
+            "spectral_participants_converged": false,
+            "spectral_relative_resolution_drift": 0.4482474871392751,
+            "transient_below_declared_materiality": true,
+            "transient_classification": "unresolved_participant_screen",
+            "transient_contrast_converged": true,
+            "transient_participants_converged": false,
+            "transient_peak_time_factor_drift": 0.0,
+            "transient_signed_curve_relative_drift": 0.0
+          },
+          "full_roll_increment_relative_to_pure": {
+            "base_max_relative_transient_gain_effect": 0.0,
+            "base_max_transient_effect_time_factor": 0.0,
+            "base_spectral_effect": 5.5844218138645374e-14,
+            "base_spectral_relative_effect": 9.423021852695876e-14,
+            "below_declared_materiality": true,
+            "classification": "unresolved_participant_screen",
+            "contrast_converged": false,
+            "participants_converged": false,
+            "refined_max_relative_transient_gain_effect": 0.0,
+            "refined_max_transient_effect_time_factor": 0.0,
+            "refined_spectral_effect": -1.0935696792557792e-13,
+            "refined_spectral_relative_effect": -1.777453659384637e-13,
+            "spectral_below_declared_materiality": true,
+            "spectral_classification": "unresolved_participant_screen",
+            "spectral_contrast_converged": false,
+            "spectral_participants_converged": false,
+            "spectral_relative_resolution_drift": 1.530141632832114,
+            "transient_below_declared_materiality": true,
+            "transient_classification": "unresolved_participant_screen",
+            "transient_contrast_converged": true,
+            "transient_participants_converged": false,
+            "transient_peak_time_factor_drift": 0.0,
+            "transient_signed_curve_relative_drift": 0.0
+          },
+          "pure_relative_to_zero": {
+            "base_max_relative_transient_gain_effect": 0.0,
+            "base_max_transient_effect_time_factor": 0.0,
+            "base_spectral_effect": 1.6774426292442968e-10,
+            "base_spectral_relative_effect": 2.830477187145026e-10,
+            "below_declared_materiality": true,
+            "classification": "unresolved_participant_screen",
+            "contrast_converged": false,
+            "participants_converged": false,
+            "refined_max_relative_transient_gain_effect": 0.0,
+            "refined_max_transient_effect_time_factor": 0.0,
+            "refined_spectral_effect": 9.622558305721896e-11,
+            "refined_spectral_relative_effect": 1.5640202718597805e-10,
+            "spectral_below_declared_materiality": true,
+            "spectral_classification": "unresolved_participant_screen",
+            "spectral_contrast_converged": false,
+            "spectral_participants_converged": false,
+            "spectral_relative_resolution_drift": 0.44743583203461995,
+            "transient_below_declared_materiality": true,
+            "transient_classification": "unresolved_participant_screen",
+            "transient_contrast_converged": true,
+            "transient_participants_converged": false,
+            "transient_peak_time_factor_drift": 0.0,
+            "transient_signed_curve_relative_drift": 0.0
+          }
+        },
+        "policy": "Each spectral or transient channel first requires both participant operator screens to converge. A gated contrast below its declared relative materiality threshold is screen-negative even when its tiny nonzero difference is not relatively converged. Material contrasts require signed base/refined curve and peak-location agreement within the declared relative-drift bound.",
+        "thresholds": {
+          "relative_resolution_drift": 0.2,
+          "spectral_relative_materiality": 1e-05,
+          "transient_relative_materiality": 1e-05
+        }
+      },
+      "nu": 0.01,
+      "operators": {
+        "full": {
+          "base_h2_to_l2_peak_gain": 0.024640746665516383,
+          "base_numerical_abscissa": -0.09470997843363473,
+          "base_peak_time": 0.0,
+          "base_peak_time_in_enhanced_dissipation_units": 0.0,
+          "base_spectral_abscissa": -0.5926359825077067,
+          "discrete_screen": {
+            "checks": {
+              "profile": {
+                "profile_source_relative_drift": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 4.147520100853687e-06
+                },
+                "projection_relative_drift": {
+                  "passed": true,
+                  "upper_bound": 1e-06,
+                  "value": 1.1499366453115933e-15
+                }
+              },
+              "spectrum": {
+                "discrete_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 4.966022671648633e-13
+                },
+                "divergence_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 2.644489283035361e-22
+                },
+                "eigenpair_lift_relative_residual": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.07859103162174648
+                },
+                "eigenvector_tail_fraction": {
+                  "passed": false,
+                  "upper_bound": 0.05,
+                  "value": 0.0901692871251378
+                },
+                "energy_rate_identity_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 1.0491607582707729e-13
+                },
+                "spectral_abscissa_relative_drift": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 0.036748169071386824
+                }
+              },
+              "transient": {
+                "adjoint_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 2.4946516220052293e-15
+                },
+                "direction_overlap_defect": {
+                  "passed": true,
+                  "upper_bound": 0.2,
+                  "value": 0.010438180289219612
+                },
+                "generator_lift_defect": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.00034789534820616163
+                },
+                "h2_input_norm_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 0.0
+                },
+                "h2_overflow_fraction": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 8.938377748238135e-05
+                },
+                "peak_on_final_boundary": {
+                  "passed": false,
+                  "required": false,
+                  "value": true
+                },
+                "primal_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 1.5433003734530392e-15
+                },
+                "tail_fraction": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 1.631367817287377e-05
+                },
+                "transfer_efficiency_defect": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.0006451515761020099
+                },
+                "transient_log_peak_gain_drift": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 0.0006453597759312757
+                },
+                "transient_peak_time_ed_drift": {
+                  "passed": true,
+                  "upper_bound": 0.25,
+                  "value": 0.0
+                }
+              }
+            },
+            "classification": "raw_candidate",
+            "spectrum_converged": false,
+            "transient_converged": false
+          },
+          "eigenpair_transfer": {
+            "leading_eigenvector_overlap": 0.0165254565250685,
+            "lifted_divergence_defect": 2.644489283035361e-22,
+            "lifted_eigen_relative_residual": 0.07859103162174648,
+            "lifted_eigen_residual": 2.2223481144788857,
+            "nearest_refined_eigenvalue_drift": 0.5039376085250503
+          },
+          "h2_peak_on_final_boundary": true,
+          "h2_peak_on_initial_boundary": true,
+          "log_h2_gain_relative_to_zero": 0.0,
+          "log_peak_gain_drift": 0.0006453597759312757,
+          "mechanism_contrast": {
+            "base_max_relative_transient_gain_effect": 0.0,
+            "base_max_transient_effect_time_factor": 0.0,
+            "base_spectral_effect": 1.6780010714256832e-10,
+            "base_spectral_relative_effect": 2.831419489330029e-10,
+            "below_declared_materiality": true,
+            "classification": "unresolved_participant_screen",
+            "contrast_converged": false,
+            "participants_converged": false,
+            "refined_max_relative_transient_gain_effect": 0.0,
+            "refined_max_transient_effect_time_factor": 0.0,
+            "refined_spectral_effect": 9.611622608929338e-11,
+            "refined_spectral_relative_effect": 1.562242818200674e-10,
+            "spectral_below_declared_materiality": true,
+            "spectral_classification": "unresolved_participant_screen",
+            "spectral_contrast_converged": false,
+            "spectral_participants_converged": false,
+            "spectral_relative_resolution_drift": 0.4482474871392751,
+            "transient_below_declared_materiality": true,
+            "transient_classification": "unresolved_participant_screen",
+            "transient_contrast_converged": true,
+            "transient_participants_converged": false,
+            "transient_peak_time_factor_drift": 0.0,
+            "transient_signed_curve_relative_drift": 0.0
+          },
+          "peak_time_drift_in_enhanced_dissipation_units": 0.0,
+          "refined_h2_peak_on_final_boundary": true,
+          "refined_h2_peak_on_initial_boundary": true,
+          "refined_h2_to_l2_gain_at_base_peak": 0.024656653944670176,
+          "refined_h2_to_l2_peak_gain": 0.024656653944670176,
+          "refined_numerical_abscissa": -0.09397147562821269,
+          "refined_peak_time": 0.0,
+          "refined_peak_time_in_enhanced_dissipation_units": 0.0,
+          "refined_spectral_abscissa": -0.6152451139764582,
+          "refined_spectral_shift_relative_to_zero": 9.611622608929338e-11,
+          "roll_increment_contrast": {
+            "base_max_relative_transient_gain_effect": 0.0,
+            "base_max_transient_effect_time_factor": 0.0,
+            "base_spectral_effect": 5.5844218138645374e-14,
+            "base_spectral_relative_effect": 9.423021852695876e-14,
+            "below_declared_materiality": true,
+            "classification": "unresolved_participant_screen",
+            "contrast_converged": false,
+            "participants_converged": false,
+            "refined_max_relative_transient_gain_effect": 0.0,
+            "refined_max_transient_effect_time_factor": 0.0,
+            "refined_spectral_effect": -1.0935696792557792e-13,
+            "refined_spectral_relative_effect": -1.777453659384637e-13,
+            "spectral_below_declared_materiality": true,
+            "spectral_classification": "unresolved_participant_screen",
+            "spectral_contrast_converged": false,
+            "spectral_participants_converged": false,
+            "spectral_relative_resolution_drift": 1.530141632832114,
+            "transient_below_declared_materiality": true,
+            "transient_classification": "unresolved_participant_screen",
+            "transient_contrast_converged": true,
+            "transient_participants_converged": false,
+            "transient_peak_time_factor_drift": 0.0,
+            "transient_signed_curve_relative_drift": 0.0
+          },
+          "spectral_abscissa_drift": 0.022609131468751542,
+          "spectral_shift_relative_to_zero": 1.6780010714256832e-10,
+          "validation": {
+            "base_adjoint_residual": 2.4946516220052293e-15,
+            "base_h2_input_norm_defect": 0.0,
+            "base_h2_overflow_fraction": 8.938377748238135e-05,
+            "base_leading_eigenvector_energy_budget": {
+              "base_shear_production": -1.311321826595978e-16,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -0.592635982507795,
+              "closure_defect": 2.220446049250313e-16,
+              "evaluated_minus_budget_operator_rate": 1.1102230246251565e-14,
+              "evaluated_operator_kind": "full",
+              "evaluated_operator_rate": -0.5926359825077839,
+              "full_mean_roll_remainder": 1.1102230246251565e-14,
+              "spanwise_push_over_production": -3.5324581480307895e-15,
+              "viscous_dissipation": 0.5926359825077916,
+              "wall_normal_streak_shear_production": 2.19999382372519e-22
+            },
+            "base_leading_energy_rate_identity_defect": 7.72715225139109e-14,
+            "base_numerical_abscissa_energy_budget": {
+              "base_shear_production": 0.41599886468208735,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -0.09470997851995094,
+              "closure_defect": 6.106226635438361e-16,
+              "evaluated_minus_budget_operator_rate": 8.630746117788135e-11,
+              "evaluated_operator_kind": "full",
+              "evaluated_operator_rate": -0.09470997843364348,
+              "full_mean_roll_remainder": 8.630746117788135e-11,
+              "spanwise_push_over_production": 1.662399249662089e-11,
+              "viscous_dissipation": 0.5107088325310152,
+              "wall_normal_streak_shear_production": -1.0687647710731144e-08
+            },
+            "base_numerical_energy_rate_identity_defect": 8.756884106730922e-15,
+            "base_numerical_vector_tail_fraction": 6.540758706437944e-05,
+            "base_peak_on_final_boundary": true,
+            "base_peak_on_initial_boundary": true,
+            "base_primal_residual": 1.1213099138166646e-15,
+            "base_tail_fraction": 1.631367817287377e-05,
+            "discrete_screen": {
+              "checks": {
+                "profile": {
+                  "profile_source_relative_drift": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 4.147520100853687e-06
+                  },
+                  "projection_relative_drift": {
+                    "passed": true,
+                    "upper_bound": 1e-06,
+                    "value": 1.1499366453115933e-15
+                  }
+                },
+                "spectrum": {
+                  "discrete_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 4.966022671648633e-13
+                  },
+                  "divergence_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 2.644489283035361e-22
+                  },
+                  "eigenpair_lift_relative_residual": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.07859103162174648
+                  },
+                  "eigenvector_tail_fraction": {
+                    "passed": false,
+                    "upper_bound": 0.05,
+                    "value": 0.0901692871251378
+                  },
+                  "energy_rate_identity_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 1.0491607582707729e-13
+                  },
+                  "spectral_abscissa_relative_drift": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 0.036748169071386824
+                  }
+                },
+                "transient": {
+                  "adjoint_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 2.4946516220052293e-15
+                  },
+                  "direction_overlap_defect": {
+                    "passed": true,
+                    "upper_bound": 0.2,
+                    "value": 0.010438180289219612
+                  },
+                  "generator_lift_defect": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.00034789534820616163
+                  },
+                  "h2_input_norm_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 0.0
+                  },
+                  "h2_overflow_fraction": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 8.938377748238135e-05
+                  },
+                  "peak_on_final_boundary": {
+                    "passed": false,
+                    "required": false,
+                    "value": true
+                  },
+                  "primal_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 1.5433003734530392e-15
+                  },
+                  "tail_fraction": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 1.631367817287377e-05
+                  },
+                  "transfer_efficiency_defect": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.0006451515761020099
+                  },
+                  "transient_log_peak_gain_drift": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 0.0006453597759312757
+                  },
+                  "transient_peak_time_ed_drift": {
+                    "passed": true,
+                    "upper_bound": 0.25,
+                    "value": 0.0
+                  }
+                }
+              },
+              "classification": "raw_candidate",
+              "spectrum_converged": false,
+              "transient_converged": false
+            },
+            "eigenpair_transfer": {
+              "leading_eigenvector_overlap": 0.0165254565250685,
+              "lifted_divergence_defect": 2.644489283035361e-22,
+              "lifted_eigen_relative_residual": 0.07859103162174648,
+              "lifted_eigen_residual": 2.2223481144788857,
+              "nearest_refined_eigenvalue_drift": 0.5039376085250503
+            },
+            "energy_budget_at_h2_peak_input": {
+              "base_shear_production": -0.0,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -0.0002403225488382852,
+              "closure_defect": 0.0,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "full",
+              "evaluated_operator_rate": -0.0002403225488382852,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": -0.0,
+              "viscous_dissipation": 0.0002403225488382852,
+              "wall_normal_streak_shear_production": -0.0
+            },
+            "final_direction_overlap": 1.0000000000000002,
+            "generator_lift_defect": 0.00034789534820616163,
+            "input_direction_h2_overlap": 0.9895618197107804,
+            "log_gain_drift_at_base_peak_time": 0.0006453597759312757,
+            "log_peak_gain_drift": 0.0006453597759312757,
+            "nu": 0.01,
+            "operator_kind": "full",
+            "refined_adjoint_residual": 2.3365096909449724e-15,
+            "refined_gain_at_base_peak_time": 0.024656653944670176,
+            "refined_h2_input_norm_defect": 0.0,
+            "refined_h2_overflow_fraction": 5.630820998531644e-05,
+            "refined_leading_eigenvector_energy_budget": {
+              "base_shear_production": -1.012975694943126e-16,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -0.6152451139763626,
+              "closure_defect": 3.3306690738754696e-16,
+              "evaluated_minus_budget_operator_rate": 9.325873406851315e-15,
+              "evaluated_operator_kind": "full",
+              "evaluated_operator_rate": -0.6152451139763533,
+              "full_mean_roll_remainder": 9.325873406851315e-15,
+              "spanwise_push_over_production": -1.6468925625660684e-15,
+              "viscous_dissipation": 0.6152451139763612,
+              "wall_normal_streak_shear_production": 2.6535672207161537e-22
+            },
+            "refined_leading_energy_rate_identity_defect": 1.0491607582707729e-13,
+            "refined_numerical_abscissa_energy_budget": {
+              "base_shear_production": 0.41674725076406116,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -0.09397147570287907,
+              "closure_defect": 1.5404344466674047e-15,
+              "evaluated_minus_budget_operator_rate": 7.465428275565955e-11,
+              "evaluated_operator_kind": "full",
+              "evaluated_operator_rate": -0.09397147562822479,
+              "full_mean_roll_remainder": 7.465428275565955e-11,
+              "spanwise_push_over_production": 1.4372409761751325e-11,
+              "viscous_dissipation": 0.510718719579424,
+              "wall_normal_streak_shear_production": -6.901890132940169e-09
+            },
+            "refined_numerical_energy_rate_identity_defect": 1.2101430968414206e-14,
+            "refined_numerical_vector_tail_fraction": 3.520410333303706e-05,
+            "refined_peak_on_final_boundary": true,
+            "refined_peak_on_initial_boundary": true,
+            "refined_peak_time_drift_in_enhanced_dissipation_units": 0.0,
+            "refined_primal_residual": 1.5433003734530392e-15,
+            "refined_tail_fraction": 5.742789887375133e-06,
+            "transfer_efficiency": 0.999354848423898
+          }
+        },
+        "pure": {
+          "base_h2_to_l2_peak_gain": 0.024640746665516383,
+          "base_numerical_abscissa": -0.09470997848525292,
+          "base_peak_time": 0.0,
+          "base_peak_time_in_enhanced_dissipation_units": 0.0,
+          "base_spectral_abscissa": -0.5926359825077625,
+          "discrete_screen": {
+            "checks": {
+              "profile": {
+                "profile_source_relative_drift": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 4.147520100853687e-06
+                },
+                "projection_relative_drift": {
+                  "passed": true,
+                  "upper_bound": 1e-06,
+                  "value": 1.1499366453115933e-15
+                }
+              },
+              "spectrum": {
+                "discrete_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 6.912510779667698e-13
+                },
+                "divergence_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 1.114471407382343e-22
+                },
+                "eigenpair_lift_relative_residual": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.07859103162175242
+                },
+                "eigenvector_tail_fraction": {
+                  "passed": false,
+                  "upper_bound": 0.05,
+                  "value": 0.09016928712512388
+                },
+                "energy_rate_identity_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 1.8318679906315083e-14
+                },
+                "spectral_abscissa_relative_drift": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 0.03674816907112484
+                }
+              },
+              "transient": {
+                "adjoint_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 2.4946516220052293e-15
+                },
+                "direction_overlap_defect": {
+                  "passed": true,
+                  "upper_bound": 0.2,
+                  "value": 0.010438180289219612
+                },
+                "generator_lift_defect": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.000347895348207488
+                },
+                "h2_input_norm_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 0.0
+                },
+                "h2_overflow_fraction": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 8.938377748238135e-05
+                },
+                "peak_on_final_boundary": {
+                  "passed": false,
+                  "required": false,
+                  "value": true
+                },
+                "primal_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 1.5433003734530392e-15
+                },
+                "tail_fraction": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 1.631367817287377e-05
+                },
+                "transfer_efficiency_defect": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.0006451515761020099
+                },
+                "transient_log_peak_gain_drift": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 0.0006453597759312757
+                },
+                "transient_peak_time_ed_drift": {
+                  "passed": true,
+                  "upper_bound": 0.25,
+                  "value": 0.0
+                }
+              }
+            },
+            "classification": "raw_candidate",
+            "spectrum_converged": false,
+            "transient_converged": false
+          },
+          "eigenpair_transfer": {
+            "leading_eigenvector_overlap": 0.016525456525066824,
+            "lifted_divergence_defect": 1.114471407382343e-22,
+            "lifted_eigen_relative_residual": 0.07859103162175242,
+            "lifted_eigen_residual": 2.2223481144790562,
+            "nearest_refined_eigenvalue_drift": 0.5039376085249931
+          },
+          "h2_peak_on_final_boundary": true,
+          "h2_peak_on_initial_boundary": true,
+          "log_h2_gain_relative_to_zero": 0.0,
+          "log_peak_gain_drift": 0.0006453597759312757,
+          "mechanism_contrast": {
+            "base_max_relative_transient_gain_effect": 0.0,
+            "base_max_transient_effect_time_factor": 0.0,
+            "base_spectral_effect": 1.6774426292442968e-10,
+            "base_spectral_relative_effect": 2.830477187145026e-10,
+            "below_declared_materiality": true,
+            "classification": "unresolved_participant_screen",
+            "contrast_converged": false,
+            "participants_converged": false,
+            "refined_max_relative_transient_gain_effect": 0.0,
+            "refined_max_transient_effect_time_factor": 0.0,
+            "refined_spectral_effect": 9.622558305721896e-11,
+            "refined_spectral_relative_effect": 1.5640202718597805e-10,
+            "spectral_below_declared_materiality": true,
+            "spectral_classification": "unresolved_participant_screen",
+            "spectral_contrast_converged": false,
+            "spectral_participants_converged": false,
+            "spectral_relative_resolution_drift": 0.44743583203461995,
+            "transient_below_declared_materiality": true,
+            "transient_classification": "unresolved_participant_screen",
+            "transient_contrast_converged": true,
+            "transient_participants_converged": false,
+            "transient_peak_time_factor_drift": 0.0,
+            "transient_signed_curve_relative_drift": 0.0
+          },
+          "peak_time_drift_in_enhanced_dissipation_units": 0.0,
+          "refined_h2_peak_on_final_boundary": true,
+          "refined_h2_peak_on_initial_boundary": true,
+          "refined_h2_to_l2_gain_at_base_peak": 0.024656653944670176,
+          "refined_h2_to_l2_peak_gain": 0.024656653944670176,
+          "refined_numerical_abscissa": -0.09397147567288078,
+          "refined_peak_time": 0.0,
+          "refined_peak_time_in_enhanced_dissipation_units": 0.0,
+          "refined_spectral_abscissa": -0.6152451139763488,
+          "refined_spectral_shift_relative_to_zero": 9.622558305721896e-11,
+          "spectral_abscissa_drift": 0.02260913146858634,
+          "spectral_shift_relative_to_zero": 1.6774426292442968e-10,
+          "validation": {
+            "base_adjoint_residual": 2.4946516220052293e-15,
+            "base_h2_input_norm_defect": 0.0,
+            "base_h2_overflow_fraction": 8.938377748238135e-05,
+            "base_leading_eigenvector_energy_budget": {
+              "base_shear_production": 1.140133941308074e-16,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -0.5926359825077561,
+              "closure_defect": 3.3306690738754696e-16,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "pure",
+              "evaluated_operator_rate": -0.5926359825077561,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": 2.0019719401609108e-15,
+              "viscous_dissipation": 0.5926359825077585,
+              "wall_normal_streak_shear_production": -5.758766064227597e-23
+            },
+            "base_leading_energy_rate_identity_defect": 6.439293542825908e-15,
+            "base_numerical_abscissa_energy_budget": {
+              "base_shear_production": 0.41599886469228,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -0.09470997848526463,
+              "closure_defect": 4.440892098500626e-16,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "pure",
+              "evaluated_operator_rate": -0.09470997848526463,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": 3.794804128246896e-12,
+              "viscous_dissipation": 0.5107088324895874,
+              "wall_normal_streak_shear_production": -1.0691752444315845e-08
+            },
+            "base_numerical_energy_rate_identity_defect": 1.1712852909795402e-14,
+            "base_numerical_vector_tail_fraction": 6.540758764159717e-05,
+            "base_peak_on_final_boundary": true,
+            "base_peak_on_initial_boundary": true,
+            "base_primal_residual": 1.1213099138166646e-15,
+            "base_tail_fraction": 1.631367817287377e-05,
+            "discrete_screen": {
+              "checks": {
+                "profile": {
+                  "profile_source_relative_drift": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 4.147520100853687e-06
+                  },
+                  "projection_relative_drift": {
+                    "passed": true,
+                    "upper_bound": 1e-06,
+                    "value": 1.1499366453115933e-15
+                  }
+                },
+                "spectrum": {
+                  "discrete_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 6.912510779667698e-13
+                  },
+                  "divergence_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 1.114471407382343e-22
+                  },
+                  "eigenpair_lift_relative_residual": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.07859103162175242
+                  },
+                  "eigenvector_tail_fraction": {
+                    "passed": false,
+                    "upper_bound": 0.05,
+                    "value": 0.09016928712512388
+                  },
+                  "energy_rate_identity_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 1.8318679906315083e-14
+                  },
+                  "spectral_abscissa_relative_drift": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 0.03674816907112484
+                  }
+                },
+                "transient": {
+                  "adjoint_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 2.4946516220052293e-15
+                  },
+                  "direction_overlap_defect": {
+                    "passed": true,
+                    "upper_bound": 0.2,
+                    "value": 0.010438180289219612
+                  },
+                  "generator_lift_defect": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.000347895348207488
+                  },
+                  "h2_input_norm_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 0.0
+                  },
+                  "h2_overflow_fraction": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 8.938377748238135e-05
+                  },
+                  "peak_on_final_boundary": {
+                    "passed": false,
+                    "required": false,
+                    "value": true
+                  },
+                  "primal_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 1.5433003734530392e-15
+                  },
+                  "tail_fraction": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 1.631367817287377e-05
+                  },
+                  "transfer_efficiency_defect": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.0006451515761020099
+                  },
+                  "transient_log_peak_gain_drift": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 0.0006453597759312757
+                  },
+                  "transient_peak_time_ed_drift": {
+                    "passed": true,
+                    "upper_bound": 0.25,
+                    "value": 0.0
+                  }
+                }
+              },
+              "classification": "raw_candidate",
+              "spectrum_converged": false,
+              "transient_converged": false
+            },
+            "eigenpair_transfer": {
+              "leading_eigenvector_overlap": 0.016525456525066824,
+              "lifted_divergence_defect": 1.114471407382343e-22,
+              "lifted_eigen_relative_residual": 0.07859103162175242,
+              "lifted_eigen_residual": 2.2223481144790562,
+              "nearest_refined_eigenvalue_drift": 0.5039376085249931
+            },
+            "energy_budget_at_h2_peak_input": {
+              "base_shear_production": -0.0,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -0.0002403225488382852,
+              "closure_defect": 0.0,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "pure",
+              "evaluated_operator_rate": -0.0002403225488382852,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": -0.0,
+              "viscous_dissipation": 0.0002403225488382852,
+              "wall_normal_streak_shear_production": -0.0
+            },
+            "final_direction_overlap": 1.0000000000000002,
+            "generator_lift_defect": 0.000347895348207488,
+            "input_direction_h2_overlap": 0.9895618197107804,
+            "log_gain_drift_at_base_peak_time": 0.0006453597759312757,
+            "log_peak_gain_drift": 0.0006453597759312757,
+            "nu": 0.01,
+            "operator_kind": "pure",
+            "refined_adjoint_residual": 2.3365096909449724e-15,
+            "refined_gain_at_base_peak_time": 0.024656653944670176,
+            "refined_h2_input_norm_defect": 0.0,
+            "refined_h2_overflow_fraction": 5.630820998531644e-05,
+            "refined_leading_eigenvector_energy_budget": {
+              "base_shear_production": 4.979263493497534e-17,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -0.6152451139763305,
+              "closure_defect": -3.3306690738754696e-16,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "pure",
+              "evaluated_operator_rate": -0.6152451139763305,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": 1.1218306799204878e-15,
+              "viscous_dissipation": 0.6152451139763314,
+              "wall_normal_streak_shear_production": -2.8842114850026625e-23
+            },
+            "refined_leading_energy_rate_identity_defect": 1.8318679906315083e-14,
+            "refined_numerical_abscissa_energy_budget": {
+              "base_shear_production": 0.4167472507759225,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -0.093971475672881,
+              "closure_defect": 6.106226635438361e-16,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "pure",
+              "evaluated_operator_rate": -0.093971475672881,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": 3.279112378056549e-12,
+              "viscous_dissipation": 0.5107187195466304,
+              "wall_normal_streak_shear_production": -6.905452839514411e-09
+            },
+            "refined_numerical_energy_rate_identity_defect": 2.220446049250313e-16,
+            "refined_numerical_vector_tail_fraction": 3.5204103692317655e-05,
+            "refined_peak_on_final_boundary": true,
+            "refined_peak_on_initial_boundary": true,
+            "refined_peak_time_drift_in_enhanced_dissipation_units": 0.0,
+            "refined_primal_residual": 1.5433003734530392e-15,
+            "refined_tail_fraction": 5.742789887375133e-06,
+            "transfer_efficiency": 0.999354848423898
+          }
+        },
+        "zero": {
+          "base_h2_to_l2_peak_gain": 0.024640746665516383,
+          "base_numerical_abscissa": -0.09470996779019848,
+          "base_peak_time": 0.0,
+          "base_peak_time_in_enhanced_dissipation_units": 0.0,
+          "base_spectral_abscissa": -0.5926359826755068,
+          "discrete_screen": {
+            "checks": {
+              "profile": {},
+              "spectrum": {
+                "discrete_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 1.281855954660495e-13
+                },
+                "divergence_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 0.0
+                },
+                "eigenpair_lift_relative_residual": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.07859103153702342
+                },
+                "eigenvector_tail_fraction": {
+                  "passed": false,
+                  "upper_bound": 0.05,
+                  "value": 0.09016928744260204
+                },
+                "energy_rate_identity_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 5.218048215738236e-15
+                },
+                "spectral_abscissa_relative_drift": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 0.036748168949133145
+                }
+              },
+              "transient": {
+                "adjoint_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 2.4946516220052293e-15
+                },
+                "direction_overlap_defect": {
+                  "passed": true,
+                  "upper_bound": 0.2,
+                  "value": 0.010438180289219612
+                },
+                "generator_lift_defect": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.00034789533485029585
+                },
+                "h2_input_norm_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 0.0
+                },
+                "h2_overflow_fraction": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 8.938377748238135e-05
+                },
+                "peak_on_final_boundary": {
+                  "passed": false,
+                  "required": false,
+                  "value": true
+                },
+                "primal_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 1.5433003734530392e-15
+                },
+                "tail_fraction": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 1.631367817287377e-05
+                },
+                "transfer_efficiency_defect": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.0006451515761020099
+                },
+                "transient_log_peak_gain_drift": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 0.0006453597759312757
+                },
+                "transient_peak_time_ed_drift": {
+                  "passed": true,
+                  "upper_bound": 0.25,
+                  "value": 0.0
+                }
+              }
+            },
+            "classification": "raw_candidate",
+            "spectrum_converged": false,
+            "transient_converged": false
+          },
+          "eigenpair_transfer": {
+            "leading_eigenvector_overlap": 0.01652545652321337,
+            "lifted_divergence_defect": 0.0,
+            "lifted_eigen_relative_residual": 0.07859103153702342,
+            "lifted_eigen_residual": 2.222348112126575,
+            "nearest_refined_eigenvalue_drift": 0.503937608616179
+          },
+          "h2_peak_on_final_boundary": true,
+          "h2_peak_on_initial_boundary": true,
+          "log_peak_gain_drift": 0.0006453597759312757,
+          "peak_time_drift_in_enhanced_dissipation_units": 0.0,
+          "refined_h2_peak_on_final_boundary": true,
+          "refined_h2_peak_on_initial_boundary": true,
+          "refined_h2_to_l2_gain_at_base_peak": 0.024656653944670176,
+          "refined_h2_to_l2_peak_gain": 0.024656653944670176,
+          "refined_numerical_abscissa": -0.09397146876456905,
+          "refined_peak_time": 0.0,
+          "refined_peak_time_in_enhanced_dissipation_units": 0.0,
+          "refined_spectral_abscissa": -0.6152451140725744,
+          "spectral_abscissa_drift": 0.02260913139706766,
+          "validation": {
+            "base_adjoint_residual": 2.4946516220052293e-15,
+            "base_h2_input_norm_defect": 0.0,
+            "base_h2_overflow_fraction": 8.938377748238135e-05,
+            "base_leading_eigenvector_energy_budget": {
+              "base_shear_production": -0.0,
+              "budget_closure_scope": "zero",
+              "budget_operator_rate": -0.5926359826755109,
+              "closure_defect": -1.1102230246251565e-16,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "zero",
+              "evaluated_operator_rate": -0.5926359826755109,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": -0.0,
+              "viscous_dissipation": 0.5926359826755108,
+              "wall_normal_streak_shear_production": -0.0
+            },
+            "base_leading_energy_rate_identity_defect": 4.107825191113079e-15,
+            "base_numerical_abscissa_energy_budget": {
+              "base_shear_production": 0.41599886848971246,
+              "budget_closure_scope": "zero",
+              "budget_operator_rate": -0.0947099677901992,
+              "closure_defect": 1.5265566588595902e-16,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "zero",
+              "evaluated_operator_rate": -0.0947099677901992,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": -0.0,
+              "viscous_dissipation": 0.5107088362799118,
+              "wall_normal_streak_shear_production": -0.0
+            },
+            "base_numerical_energy_rate_identity_defect": 7.216449660063518e-16,
+            "base_numerical_vector_tail_fraction": 6.540722732028176e-05,
+            "base_peak_on_final_boundary": true,
+            "base_peak_on_initial_boundary": true,
+            "base_primal_residual": 1.1213099138166646e-15,
+            "base_tail_fraction": 1.631367817287377e-05,
+            "discrete_screen": {
+              "checks": {
+                "profile": {},
+                "spectrum": {
+                  "discrete_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 1.281855954660495e-13
+                  },
+                  "divergence_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 0.0
+                  },
+                  "eigenpair_lift_relative_residual": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.07859103153702342
+                  },
+                  "eigenvector_tail_fraction": {
+                    "passed": false,
+                    "upper_bound": 0.05,
+                    "value": 0.09016928744260204
+                  },
+                  "energy_rate_identity_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 5.218048215738236e-15
+                  },
+                  "spectral_abscissa_relative_drift": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 0.036748168949133145
+                  }
+                },
+                "transient": {
+                  "adjoint_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 2.4946516220052293e-15
+                  },
+                  "direction_overlap_defect": {
+                    "passed": true,
+                    "upper_bound": 0.2,
+                    "value": 0.010438180289219612
+                  },
+                  "generator_lift_defect": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.00034789533485029585
+                  },
+                  "h2_input_norm_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 0.0
+                  },
+                  "h2_overflow_fraction": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 8.938377748238135e-05
+                  },
+                  "peak_on_final_boundary": {
+                    "passed": false,
+                    "required": false,
+                    "value": true
+                  },
+                  "primal_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 1.5433003734530392e-15
+                  },
+                  "tail_fraction": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 1.631367817287377e-05
+                  },
+                  "transfer_efficiency_defect": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.0006451515761020099
+                  },
+                  "transient_log_peak_gain_drift": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 0.0006453597759312757
+                  },
+                  "transient_peak_time_ed_drift": {
+                    "passed": true,
+                    "upper_bound": 0.25,
+                    "value": 0.0
+                  }
+                }
+              },
+              "classification": "raw_candidate",
+              "spectrum_converged": false,
+              "transient_converged": false
+            },
+            "eigenpair_transfer": {
+              "leading_eigenvector_overlap": 0.01652545652321337,
+              "lifted_divergence_defect": 0.0,
+              "lifted_eigen_relative_residual": 0.07859103153702342,
+              "lifted_eigen_residual": 2.222348112126575,
+              "nearest_refined_eigenvalue_drift": 0.503937608616179
+            },
+            "energy_budget_at_h2_peak_input": {
+              "base_shear_production": -0.0,
+              "budget_closure_scope": "zero",
+              "budget_operator_rate": -0.0002403225488382852,
+              "closure_defect": 0.0,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "zero",
+              "evaluated_operator_rate": -0.0002403225488382852,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": -0.0,
+              "viscous_dissipation": 0.0002403225488382852,
+              "wall_normal_streak_shear_production": -0.0
+            },
+            "final_direction_overlap": 1.0000000000000002,
+            "generator_lift_defect": 0.00034789533485029585,
+            "input_direction_h2_overlap": 0.9895618197107804,
+            "log_gain_drift_at_base_peak_time": 0.0006453597759312757,
+            "log_peak_gain_drift": 0.0006453597759312757,
+            "nu": 0.01,
+            "operator_kind": "zero",
+            "refined_adjoint_residual": 2.3365096909449724e-15,
+            "refined_gain_at_base_peak_time": 0.024656653944670176,
+            "refined_h2_input_norm_defect": 0.0,
+            "refined_h2_overflow_fraction": 5.630820998531644e-05,
+            "refined_leading_eigenvector_energy_budget": {
+              "base_shear_production": -0.0,
+              "budget_closure_scope": "zero",
+              "budget_operator_rate": -0.6152451140725692,
+              "closure_defect": 2.220446049250313e-16,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "zero",
+              "evaluated_operator_rate": -0.6152451140725692,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": -0.0,
+              "viscous_dissipation": 0.6152451140725694,
+              "wall_normal_streak_shear_production": -0.0
+            },
+            "refined_leading_energy_rate_identity_defect": 5.218048215738236e-15,
+            "refined_numerical_abscissa_energy_budget": {
+              "base_shear_production": 0.4167472517980441,
+              "budget_closure_scope": "zero",
+              "budget_operator_rate": -0.09397146876456922,
+              "closure_defect": 1.3600232051658168e-15,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "zero",
+              "evaluated_operator_rate": -0.09397146876456922,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": -0.0,
+              "viscous_dissipation": 0.5107187205626147,
+              "wall_normal_streak_shear_production": -0.0
+            },
+            "refined_numerical_energy_rate_identity_defect": 1.6653345369377348e-16,
+            "refined_numerical_vector_tail_fraction": 3.5203936184292294e-05,
+            "refined_peak_on_final_boundary": true,
+            "refined_peak_on_initial_boundary": true,
+            "refined_peak_time_drift_in_enhanced_dissipation_units": 0.0,
+            "refined_primal_residual": 1.5433003734530392e-15,
+            "refined_tail_fraction": 5.742789887375133e-06,
+            "transfer_efficiency": 0.999354848423898
+          }
+        }
+      },
+      "profile": {
+        "amplitude_factor": 30.0,
+        "base": {
+          "coordinate_system": "sheared",
+          "coordinate_system_source": "config",
+          "mean_divergence_defect": 1.797663071984223e-15,
+          "mean_reality_defect": 0.0,
+          "mean_tail_fraction": 2.2657973497359484e-12,
+          "reconstructed_streak_l2": 3.8046590796654313e-06,
+          "reported_native_streak_l2": 3.804659074002619e-06,
+          "roll_l2": 6.698478290297591e-06,
+          "sampled_peak_time": 0.6815798753506594,
+          "source": "replayed",
+          "source_config_digest": "04de2e8ffaa7",
+          "source_git_commit": "50386137ecfb2f6873f06442baa4787b44b77ab9",
+          "source_oblique_seed_sha256": "18357a2a03c92c761c54fe5e88e614b7564f7f6fd67953cfaec7384d20e38af4",
+          "source_tree_sha256": "b478d5dbc32b5df59eadf0b5dfb835c413f40adf72864bf27cfd695ff11b9d8d",
+          "streak_l2": 3.8046590796654313e-06,
+          "streak_linf_collocation": 8.734849500016336e-06,
+          "streak_y_linf_collocation": 2.873555194701246e-05,
+          "streak_z_linf_collocation": 8.227325621219701e-05
+        },
+        "base_native": {
+          "coordinate_system": "sheared",
+          "coordinate_system_source": "config",
+          "mean_divergence_defect": 1.859169281087508e-15,
+          "mean_reality_defect": 9.77359365169694e-16,
+          "mean_tail_fraction": 5.6167080513727355e-18,
+          "reconstructed_streak_l2": 3.8046590796689198e-06,
+          "reported_native_streak_l2": 3.804659074002619e-06,
+          "roll_l2": 6.698478290297828e-06,
+          "sampled_peak_time": 0.6815798753506594,
+          "source": "replayed",
+          "source_config_digest": "04de2e8ffaa7",
+          "source_git_commit": "50386137ecfb2f6873f06442baa4787b44b77ab9",
+          "source_oblique_seed_sha256": "18357a2a03c92c761c54fe5e88e614b7564f7f6fd67953cfaec7384d20e38af4",
+          "source_tree_sha256": "b478d5dbc32b5df59eadf0b5dfb835c413f40adf72864bf27cfd695ff11b9d8d",
+          "streak_l2": 3.8046590796689198e-06,
+          "streak_linf_collocation": 8.732531591228746e-06,
+          "streak_y_linf_collocation": 2.799882206066085e-05,
+          "streak_z_linf_collocation": 8.239494917497563e-05
+        },
+        "base_projection_quadrature_drift": 9.362765357020962e-16,
+        "base_refined_time_drift": 0.0,
+        "mean_source_drift_on_base_target": 4.1475187080703065e-06,
+        "mean_source_drift_on_refined_target": 4.147520100853687e-06,
+        "nu": 0.01,
+        "refined": {
+          "coordinate_system": "sheared",
+          "coordinate_system_source": "config",
+          "mean_divergence_defect": 1.7692962040147238e-15,
+          "mean_reality_defect": 0.0,
+          "mean_tail_fraction": 1.9287058391193447e-17,
+          "reconstructed_streak_l2": 3.8046590798704437e-06,
+          "reported_native_streak_l2": 3.8046590749297984e-06,
+          "roll_l2": 6.698478290396288e-06,
+          "sampled_peak_time": 0.6815798753506594,
+          "source": "replayed",
+          "source_config_digest": "634b30920a7d",
+          "source_git_commit": "50386137ecfb2f6873f06442baa4787b44b77ab9",
+          "source_oblique_seed_sha256": "18357a2a03c92c761c54fe5e88e614b7564f7f6fd67953cfaec7384d20e38af4",
+          "source_tree_sha256": "b478d5dbc32b5df59eadf0b5dfb835c413f40adf72864bf27cfd695ff11b9d8d",
+          "streak_l2": 3.8046590798704437e-06,
+          "streak_linf_collocation": 8.732555623086486e-06,
+          "streak_y_linf_collocation": 2.7998896539229207e-05,
+          "streak_z_linf_collocation": 8.25337817239746e-05
+        },
+        "refined_native": {
+          "coordinate_system": "sheared",
+          "coordinate_system_source": "config",
+          "mean_divergence_defect": 1.1692306293508858e-15,
+          "mean_reality_defect": 3.628439901984012e-16,
+          "mean_tail_fraction": 1.7201916991278422e-11,
+          "reconstructed_streak_l2": 3.8046590798704425e-06,
+          "reported_native_streak_l2": 3.8046590749297984e-06,
+          "roll_l2": 6.6984782903962904e-06,
+          "sampled_peak_time": 0.6815798753506594,
+          "source": "replayed",
+          "source_config_digest": "634b30920a7d",
+          "source_git_commit": "50386137ecfb2f6873f06442baa4787b44b77ab9",
+          "source_oblique_seed_sha256": "18357a2a03c92c761c54fe5e88e614b7564f7f6fd67953cfaec7384d20e38af4",
+          "source_tree_sha256": "b478d5dbc32b5df59eadf0b5dfb835c413f40adf72864bf27cfd695ff11b9d8d",
+          "streak_l2": 3.8046590798704425e-06,
+          "streak_linf_collocation": 8.718003111540419e-06,
+          "streak_y_linf_collocation": 2.8704727803460468e-05,
+          "streak_z_linf_collocation": 8.269335563968582e-05
+        },
+        "refined_projection_quadrature_drift": 1.1499366453115933e-15,
+        "roll_source_drift_on_refined_target": 4.517802531366431e-06,
+        "streak_source_drift_on_refined_target": 2.693723702422925e-06
+      }
+    },
+    {
+      "amplitude_factor": 30.0,
+      "enhanced_dissipation_time": 1.7174736642780393,
+      "mechanism_contrast": {
+        "comparisons": {
+          "full_relative_to_zero": {
+            "base_max_relative_transient_gain_effect": 0.0,
+            "base_max_transient_effect_time_factor": 0.0,
+            "base_spectral_effect": 5.273009806572304e-11,
+            "base_spectral_relative_effect": 1.7763809547033452e-10,
+            "below_declared_materiality": true,
+            "classification": "unresolved_participant_screen",
+            "contrast_converged": false,
+            "participants_converged": false,
+            "refined_max_relative_transient_gain_effect": 0.0,
+            "refined_max_transient_effect_time_factor": 0.0,
+            "refined_spectral_effect": 3.068406639883392e-11,
+            "refined_spectral_relative_effect": 9.947876309976767e-11,
+            "spectral_below_declared_materiality": true,
+            "spectral_classification": "unresolved_participant_screen",
+            "spectral_contrast_converged": false,
+            "spectral_participants_converged": false,
+            "spectral_relative_resolution_drift": 0.4399919519719205,
+            "transient_below_declared_materiality": true,
+            "transient_classification": "unresolved_participant_screen",
+            "transient_contrast_converged": true,
+            "transient_participants_converged": false,
+            "transient_peak_time_factor_drift": 0.0,
+            "transient_signed_curve_relative_drift": 0.0
+          },
+          "full_roll_increment_relative_to_pure": {
+            "base_max_relative_transient_gain_effect": 0.0,
+            "base_max_transient_effect_time_factor": 0.0,
+            "base_spectral_effect": -6.283862319378386e-14,
+            "base_spectral_relative_effect": -2.1169187537246705e-13,
+            "below_declared_materiality": true,
+            "classification": "unresolved_participant_screen",
+            "contrast_converged": false,
+            "participants_converged": false,
+            "refined_max_relative_transient_gain_effect": 0.0,
+            "refined_max_transient_effect_time_factor": 0.0,
+            "refined_spectral_effect": -8.837375276016246e-14,
+            "refined_spectral_relative_effect": -2.8651064372213726e-13,
+            "spectral_below_declared_materiality": true,
+            "spectral_classification": "unresolved_participant_screen",
+            "spectral_contrast_converged": false,
+            "spectral_participants_converged": false,
+            "spectral_relative_resolution_drift": 0.26113783201098345,
+            "transient_below_declared_materiality": true,
+            "transient_classification": "unresolved_participant_screen",
+            "transient_contrast_converged": true,
+            "transient_participants_converged": false,
+            "transient_peak_time_factor_drift": 0.0,
+            "transient_signed_curve_relative_drift": 0.0
+          },
+          "pure_relative_to_zero": {
+            "base_max_relative_transient_gain_effect": 0.0,
+            "base_max_transient_effect_time_factor": 0.0,
+            "base_spectral_effect": 5.2792936688916825e-11,
+            "base_spectral_relative_effect": 1.7784978734566932e-10,
+            "below_declared_materiality": true,
+            "classification": "unresolved_participant_screen",
+            "contrast_converged": false,
+            "participants_converged": false,
+            "refined_max_relative_transient_gain_effect": 0.0,
+            "refined_max_transient_effect_time_factor": 0.0,
+            "refined_spectral_effect": 3.077244015159408e-11,
+            "refined_spectral_relative_effect": 9.976527374346122e-11,
+            "spectral_below_declared_materiality": true,
+            "spectral_classification": "unresolved_participant_screen",
+            "spectral_contrast_converged": false,
+            "spectral_participants_converged": false,
+            "spectral_relative_resolution_drift": 0.4390475511249436,
+            "transient_below_declared_materiality": true,
+            "transient_classification": "unresolved_participant_screen",
+            "transient_contrast_converged": true,
+            "transient_participants_converged": false,
+            "transient_peak_time_factor_drift": 0.0,
+            "transient_signed_curve_relative_drift": 0.0
+          }
+        },
+        "policy": "Each spectral or transient channel first requires both participant operator screens to converge. A gated contrast below its declared relative materiality threshold is screen-negative even when its tiny nonzero difference is not relatively converged. Material contrasts require signed base/refined curve and peak-location agreement within the declared relative-drift bound.",
+        "thresholds": {
+          "relative_resolution_drift": 0.2,
+          "spectral_relative_materiality": 1e-05,
+          "transient_relative_materiality": 1e-05
+        }
+      },
+      "nu": 0.005,
+      "operators": {
+        "full": {
+          "base_h2_to_l2_peak_gain": 0.024640746665516383,
+          "base_numerical_abscissa": 0.17431169750299416,
+          "base_peak_time": 0.0,
+          "base_peak_time_in_enhanced_dissipation_units": 0.0,
+          "base_spectral_abscissa": -0.29684003263343967,
+          "discrete_screen": {
+            "checks": {
+              "profile": {
+                "profile_source_relative_drift": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 2.688640967454284e-06
+                },
+                "projection_relative_drift": {
+                  "passed": true,
+                  "upper_bound": 1e-06,
+                  "value": 1.5073044106506579e-15
+                }
+              },
+              "spectrum": {
+                "discrete_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 5.207076593480213e-13
+                },
+                "divergence_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 1.3179276438324414e-22
+                },
+                "eigenpair_lift_relative_residual": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.07855232787430642
+                },
+                "eigenvector_tail_fraction": {
+                  "passed": false,
+                  "upper_bound": 0.05,
+                  "value": 0.09171753979852235
+                },
+                "energy_rate_identity_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 1.0152989560197057e-13
+                },
+                "spectral_abscissa_relative_drift": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 0.037634748146387155
+                }
+              },
+              "transient": {
+                "adjoint_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 2.4946516220052293e-15
+                },
+                "direction_overlap_defect": {
+                  "passed": true,
+                  "upper_bound": 0.2,
+                  "value": 0.010438180289219612
+                },
+                "generator_lift_defect": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.000174031759635178
+                },
+                "h2_input_norm_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 0.0
+                },
+                "h2_overflow_fraction": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 8.938377748238135e-05
+                },
+                "peak_on_final_boundary": {
+                  "passed": false,
+                  "required": false,
+                  "value": true
+                },
+                "primal_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 1.5433003734530392e-15
+                },
+                "tail_fraction": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 1.631367817287377e-05
+                },
+                "transfer_efficiency_defect": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.0006451515761020099
+                },
+                "transient_log_peak_gain_drift": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 0.0006453597759312757
+                },
+                "transient_peak_time_ed_drift": {
+                  "passed": true,
+                  "upper_bound": 0.25,
+                  "value": 0.0
+                }
+              }
+            },
+            "classification": "raw_candidate",
+            "spectrum_converged": false,
+            "transient_converged": false
+          },
+          "eigenpair_transfer": {
+            "leading_eigenvector_overlap": 0.01517707671190242,
+            "lifted_divergence_defect": 1.3179276438324411e-22,
+            "lifted_eigen_relative_residual": 0.07855232787430642,
+            "lifted_eigen_residual": 2.221650844578478,
+            "nearest_refined_eigenvalue_drift": 0.31336191263512925
+          },
+          "h2_peak_on_final_boundary": true,
+          "h2_peak_on_initial_boundary": true,
+          "log_h2_gain_relative_to_zero": 0.0,
+          "log_peak_gain_drift": 0.0006453597759312757,
+          "mechanism_contrast": {
+            "base_max_relative_transient_gain_effect": 0.0,
+            "base_max_transient_effect_time_factor": 0.0,
+            "base_spectral_effect": 5.273009806572304e-11,
+            "base_spectral_relative_effect": 1.7763809547033452e-10,
+            "below_declared_materiality": true,
+            "classification": "unresolved_participant_screen",
+            "contrast_converged": false,
+            "participants_converged": false,
+            "refined_max_relative_transient_gain_effect": 0.0,
+            "refined_max_transient_effect_time_factor": 0.0,
+            "refined_spectral_effect": 3.068406639883392e-11,
+            "refined_spectral_relative_effect": 9.947876309976767e-11,
+            "spectral_below_declared_materiality": true,
+            "spectral_classification": "unresolved_participant_screen",
+            "spectral_contrast_converged": false,
+            "spectral_participants_converged": false,
+            "spectral_relative_resolution_drift": 0.4399919519719205,
+            "transient_below_declared_materiality": true,
+            "transient_classification": "unresolved_participant_screen",
+            "transient_contrast_converged": true,
+            "transient_participants_converged": false,
+            "transient_peak_time_factor_drift": 0.0,
+            "transient_signed_curve_relative_drift": 0.0
+          },
+          "peak_time_drift_in_enhanced_dissipation_units": 0.0,
+          "refined_h2_peak_on_final_boundary": true,
+          "refined_h2_peak_on_initial_boundary": true,
+          "refined_h2_to_l2_gain_at_base_peak": 0.024656653944670176,
+          "refined_h2_to_l2_peak_gain": 0.024656653944670176,
+          "refined_numerical_abscissa": 0.1748596237896571,
+          "refined_peak_time": 0.0,
+          "refined_peak_time_in_enhanced_dissipation_units": 0.0,
+          "refined_spectral_abscissa": -0.3084484108935726,
+          "refined_spectral_shift_relative_to_zero": 3.068406639883392e-11,
+          "roll_increment_contrast": {
+            "base_max_relative_transient_gain_effect": 0.0,
+            "base_max_transient_effect_time_factor": 0.0,
+            "base_spectral_effect": -6.283862319378386e-14,
+            "base_spectral_relative_effect": -2.1169187537246705e-13,
+            "below_declared_materiality": true,
+            "classification": "unresolved_participant_screen",
+            "contrast_converged": false,
+            "participants_converged": false,
+            "refined_max_relative_transient_gain_effect": 0.0,
+            "refined_max_transient_effect_time_factor": 0.0,
+            "refined_spectral_effect": -8.837375276016246e-14,
+            "refined_spectral_relative_effect": -2.8651064372213726e-13,
+            "spectral_below_declared_materiality": true,
+            "spectral_classification": "unresolved_participant_screen",
+            "spectral_contrast_converged": false,
+            "spectral_participants_converged": false,
+            "spectral_relative_resolution_drift": 0.26113783201098345,
+            "transient_below_declared_materiality": true,
+            "transient_classification": "unresolved_participant_screen",
+            "transient_contrast_converged": true,
+            "transient_participants_converged": false,
+            "transient_peak_time_factor_drift": 0.0,
+            "transient_signed_curve_relative_drift": 0.0
+          },
+          "spectral_abscissa_drift": 0.011608378260132945,
+          "spectral_shift_relative_to_zero": 5.273009806572304e-11,
+          "validation": {
+            "base_adjoint_residual": 2.4946516220052293e-15,
+            "base_h2_input_norm_defect": 0.0,
+            "base_h2_overflow_fraction": 8.938377748238135e-05,
+            "base_leading_eigenvector_energy_budget": {
+              "base_shear_production": 9.012335654974748e-17,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -0.2968400326334133,
+              "closure_defect": 0.0,
+              "evaluated_minus_budget_operator_rate": -1.6653345369377348e-16,
+              "evaluated_operator_kind": "full",
+              "evaluated_operator_rate": -0.29684003263341346,
+              "full_mean_roll_remainder": -1.6653345369377348e-16,
+              "spanwise_push_over_production": -8.308466989895299e-16,
+              "viscous_dissipation": 0.2968400326334126,
+              "wall_normal_streak_shear_production": 7.619630238984207e-24
+            },
+            "base_leading_energy_rate_identity_defect": 2.6201263381153694e-14,
+            "base_numerical_abscissa_energy_budget": {
+              "base_shear_production": 0.46078736002478893,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": 0.1743116974850541,
+              "closure_defect": -1.0547118733938987e-15,
+              "evaluated_minus_budget_operator_rate": 1.7943008190357546e-11,
+              "evaluated_operator_kind": "full",
+              "evaluated_operator_rate": 0.1743116975029971,
+              "full_mean_roll_remainder": 1.7943008190357546e-11,
+              "spanwise_push_over_production": 7.72285103105233e-12,
+              "viscous_dissipation": 0.2864756546365151,
+              "wall_normal_streak_shear_production": -7.910941578001262e-09
+            },
+            "base_numerical_energy_rate_identity_defect": 2.942091015256665e-15,
+            "base_numerical_vector_tail_fraction": 4.385780432579523e-05,
+            "base_peak_on_final_boundary": true,
+            "base_peak_on_initial_boundary": true,
+            "base_primal_residual": 1.1213099138166646e-15,
+            "base_tail_fraction": 1.631367817287377e-05,
+            "discrete_screen": {
+              "checks": {
+                "profile": {
+                  "profile_source_relative_drift": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 2.688640967454284e-06
+                  },
+                  "projection_relative_drift": {
+                    "passed": true,
+                    "upper_bound": 1e-06,
+                    "value": 1.5073044106506579e-15
+                  }
+                },
+                "spectrum": {
+                  "discrete_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 5.207076593480213e-13
+                  },
+                  "divergence_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 1.3179276438324414e-22
+                  },
+                  "eigenpair_lift_relative_residual": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.07855232787430642
+                  },
+                  "eigenvector_tail_fraction": {
+                    "passed": false,
+                    "upper_bound": 0.05,
+                    "value": 0.09171753979852235
+                  },
+                  "energy_rate_identity_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 1.0152989560197057e-13
+                  },
+                  "spectral_abscissa_relative_drift": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 0.037634748146387155
+                  }
+                },
+                "transient": {
+                  "adjoint_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 2.4946516220052293e-15
+                  },
+                  "direction_overlap_defect": {
+                    "passed": true,
+                    "upper_bound": 0.2,
+                    "value": 0.010438180289219612
+                  },
+                  "generator_lift_defect": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.000174031759635178
+                  },
+                  "h2_input_norm_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 0.0
+                  },
+                  "h2_overflow_fraction": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 8.938377748238135e-05
+                  },
+                  "peak_on_final_boundary": {
+                    "passed": false,
+                    "required": false,
+                    "value": true
+                  },
+                  "primal_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 1.5433003734530392e-15
+                  },
+                  "tail_fraction": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 1.631367817287377e-05
+                  },
+                  "transfer_efficiency_defect": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.0006451515761020099
+                  },
+                  "transient_log_peak_gain_drift": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 0.0006453597759312757
+                  },
+                  "transient_peak_time_ed_drift": {
+                    "passed": true,
+                    "upper_bound": 0.25,
+                    "value": 0.0
+                  }
+                }
+              },
+              "classification": "raw_candidate",
+              "spectrum_converged": false,
+              "transient_converged": false
+            },
+            "eigenpair_transfer": {
+              "leading_eigenvector_overlap": 0.01517707671190242,
+              "lifted_divergence_defect": 1.3179276438324411e-22,
+              "lifted_eigen_relative_residual": 0.07855232787430642,
+              "lifted_eigen_residual": 2.221650844578478,
+              "nearest_refined_eigenvalue_drift": 0.31336191263512925
+            },
+            "energy_budget_at_h2_peak_input": {
+              "base_shear_production": -0.0,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -0.0001201612744191426,
+              "closure_defect": 0.0,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "full",
+              "evaluated_operator_rate": -0.0001201612744191426,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": -0.0,
+              "viscous_dissipation": 0.0001201612744191426,
+              "wall_normal_streak_shear_production": -0.0
+            },
+            "final_direction_overlap": 1.0000000000000002,
+            "generator_lift_defect": 0.000174031759635178,
+            "input_direction_h2_overlap": 0.9895618197107804,
+            "log_gain_drift_at_base_peak_time": 0.0006453597759312757,
+            "log_peak_gain_drift": 0.0006453597759312757,
+            "nu": 0.005,
+            "operator_kind": "full",
+            "refined_adjoint_residual": 2.3365096909449724e-15,
+            "refined_gain_at_base_peak_time": 0.024656653944670176,
+            "refined_h2_input_norm_defect": 0.0,
+            "refined_h2_overflow_fraction": 5.630820998531644e-05,
+            "refined_leading_eigenvector_energy_budget": {
+              "base_shear_production": 4.1048859943055544e-17,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -0.30844841089347086,
+              "closure_defect": 1.1102230246251565e-16,
+              "evaluated_minus_budget_operator_rate": -2.220446049250313e-16,
+              "evaluated_operator_kind": "full",
+              "evaluated_operator_rate": -0.3084484108934711,
+              "full_mean_roll_remainder": -2.220446049250313e-16,
+              "spanwise_push_over_production": -4.0900160625347355e-16,
+              "viscous_dissipation": 0.3084484108934706,
+              "wall_normal_streak_shear_production": 2.1500692889815421e-23
+            },
+            "refined_leading_energy_rate_identity_defect": 1.0152989560197057e-13,
+            "refined_numerical_abscissa_energy_budget": {
+              "base_shear_production": 0.4611593544850868,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": 0.1748596237741843,
+              "closure_defect": -5.551115123125783e-17,
+              "evaluated_minus_budget_operator_rate": 1.5474010961469276e-11,
+              "evaluated_operator_kind": "full",
+              "evaluated_operator_rate": 0.1748596237896583,
+              "full_mean_roll_remainder": 1.5474010961469276e-11,
+              "spanwise_push_over_production": 6.649835772993217e-12,
+              "viscous_dissipation": 0.28629972565262307,
+              "wall_normal_streak_shear_production": -5.064929268263586e-09
+            },
+            "refined_numerical_energy_rate_identity_defect": 1.1934897514720433e-15,
+            "refined_numerical_vector_tail_fraction": 2.1960816388651393e-05,
+            "refined_peak_on_final_boundary": true,
+            "refined_peak_on_initial_boundary": true,
+            "refined_peak_time_drift_in_enhanced_dissipation_units": 0.0,
+            "refined_primal_residual": 1.5433003734530392e-15,
+            "refined_tail_fraction": 5.742789887375133e-06,
+            "transfer_efficiency": 0.999354848423898
+          }
+        },
+        "pure": {
+          "base_h2_to_l2_peak_gain": 0.024640746665516383,
+          "base_numerical_abscissa": 0.17431169749069578,
+          "base_peak_time": 0.0,
+          "base_peak_time_in_enhanced_dissipation_units": 0.0,
+          "base_spectral_abscissa": -0.2968400326333768,
+          "discrete_screen": {
+            "checks": {
+              "profile": {
+                "profile_source_relative_drift": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 2.688640967454284e-06
+                },
+                "projection_relative_drift": {
+                  "passed": true,
+                  "upper_bound": 1e-06,
+                  "value": 1.5073044106506579e-15
+                }
+              },
+              "spectrum": {
+                "discrete_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 4.0802160125131306e-13
+                },
+                "divergence_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 1.0391743230219938e-22
+                },
+                "eigenpair_lift_relative_residual": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.07855232787430735
+                },
+                "eigenvector_tail_fraction": {
+                  "passed": false,
+                  "upper_bound": 0.05,
+                  "value": 0.09171753979852022
+                },
+                "energy_rate_identity_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 3.3306690738754696e-14
+                },
+                "spectral_abscissa_relative_drift": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 0.03763474814631515
+                }
+              },
+              "transient": {
+                "adjoint_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 2.4946516220052293e-15
+                },
+                "direction_overlap_defect": {
+                  "passed": true,
+                  "upper_bound": 0.2,
+                  "value": 0.010438180289219612
+                },
+                "generator_lift_defect": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.00017403175963513203
+                },
+                "h2_input_norm_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 0.0
+                },
+                "h2_overflow_fraction": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 8.938377748238135e-05
+                },
+                "peak_on_final_boundary": {
+                  "passed": false,
+                  "required": false,
+                  "value": true
+                },
+                "primal_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 1.5433003734530392e-15
+                },
+                "tail_fraction": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 1.631367817287377e-05
+                },
+                "transfer_efficiency_defect": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.0006451515761020099
+                },
+                "transient_log_peak_gain_drift": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 0.0006453597759312757
+                },
+                "transient_peak_time_ed_drift": {
+                  "passed": true,
+                  "upper_bound": 0.25,
+                  "value": 0.0
+                }
+              }
+            },
+            "classification": "raw_candidate",
+            "spectrum_converged": false,
+            "transient_converged": false
+          },
+          "eigenpair_transfer": {
+            "leading_eigenvector_overlap": 0.015177076711902146,
+            "lifted_divergence_defect": 1.0391743230219938e-22,
+            "lifted_eigen_relative_residual": 0.07855232787430735,
+            "lifted_eigen_residual": 2.2216508445785053,
+            "nearest_refined_eigenvalue_drift": 0.31336191263504853
+          },
+          "h2_peak_on_final_boundary": true,
+          "h2_peak_on_initial_boundary": true,
+          "log_h2_gain_relative_to_zero": 0.0,
+          "log_peak_gain_drift": 0.0006453597759312757,
+          "mechanism_contrast": {
+            "base_max_relative_transient_gain_effect": 0.0,
+            "base_max_transient_effect_time_factor": 0.0,
+            "base_spectral_effect": 5.2792936688916825e-11,
+            "base_spectral_relative_effect": 1.7784978734566932e-10,
+            "below_declared_materiality": true,
+            "classification": "unresolved_participant_screen",
+            "contrast_converged": false,
+            "participants_converged": false,
+            "refined_max_relative_transient_gain_effect": 0.0,
+            "refined_max_transient_effect_time_factor": 0.0,
+            "refined_spectral_effect": 3.077244015159408e-11,
+            "refined_spectral_relative_effect": 9.976527374346122e-11,
+            "spectral_below_declared_materiality": true,
+            "spectral_classification": "unresolved_participant_screen",
+            "spectral_contrast_converged": false,
+            "spectral_participants_converged": false,
+            "spectral_relative_resolution_drift": 0.4390475511249436,
+            "transient_below_declared_materiality": true,
+            "transient_classification": "unresolved_participant_screen",
+            "transient_contrast_converged": true,
+            "transient_participants_converged": false,
+            "transient_peak_time_factor_drift": 0.0,
+            "transient_signed_curve_relative_drift": 0.0
+          },
+          "peak_time_drift_in_enhanced_dissipation_units": 0.0,
+          "refined_h2_peak_on_final_boundary": true,
+          "refined_h2_peak_on_initial_boundary": true,
+          "refined_h2_to_l2_gain_at_base_peak": 0.024656653944670176,
+          "refined_h2_to_l2_peak_gain": 0.024656653944670176,
+          "refined_numerical_abscissa": 0.17485962377905437,
+          "refined_peak_time": 0.0,
+          "refined_peak_time_in_enhanced_dissipation_units": 0.0,
+          "refined_spectral_abscissa": -0.30844841089348424,
+          "refined_spectral_shift_relative_to_zero": 3.077244015159408e-11,
+          "spectral_abscissa_drift": 0.01160837826010741,
+          "spectral_shift_relative_to_zero": 5.2792936688916825e-11,
+          "validation": {
+            "base_adjoint_residual": 2.4946516220052293e-15,
+            "base_h2_input_norm_defect": 0.0,
+            "base_h2_overflow_fraction": 8.938377748238135e-05,
+            "base_leading_eigenvector_energy_budget": {
+              "base_shear_production": 1.3233091226133495e-16,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -0.29684003263341013,
+              "closure_defect": 0.0,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "pure",
+              "evaluated_operator_rate": -0.29684003263341013,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": 4.926934499998376e-16,
+              "viscous_dissipation": 0.29684003263341074,
+              "wall_normal_streak_shear_production": -8.907724820013672e-24
+            },
+            "base_leading_energy_rate_identity_defect": 3.3306690738754696e-14,
+            "base_numerical_abscissa_energy_budget": {
+              "base_shear_production": 0.46078736002867515,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": 0.17431169749070063,
+              "closure_defect": -7.216449660063518e-16,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "pure",
+              "evaluated_operator_rate": 0.17431169749070063,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": 3.197948765587291e-12,
+              "viscous_dissipation": 0.2864756546281043,
+              "wall_normal_streak_shear_production": -7.913067438973254e-09
+            },
+            "base_numerical_energy_rate_identity_defect": 4.85722573273506e-15,
+            "base_numerical_vector_tail_fraction": 4.385780445117307e-05,
+            "base_peak_on_final_boundary": true,
+            "base_peak_on_initial_boundary": true,
+            "base_primal_residual": 1.1213099138166646e-15,
+            "base_tail_fraction": 1.631367817287377e-05,
+            "discrete_screen": {
+              "checks": {
+                "profile": {
+                  "profile_source_relative_drift": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 2.688640967454284e-06
+                  },
+                  "projection_relative_drift": {
+                    "passed": true,
+                    "upper_bound": 1e-06,
+                    "value": 1.5073044106506579e-15
+                  }
+                },
+                "spectrum": {
+                  "discrete_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 4.0802160125131306e-13
+                  },
+                  "divergence_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 1.0391743230219938e-22
+                  },
+                  "eigenpair_lift_relative_residual": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.07855232787430735
+                  },
+                  "eigenvector_tail_fraction": {
+                    "passed": false,
+                    "upper_bound": 0.05,
+                    "value": 0.09171753979852022
+                  },
+                  "energy_rate_identity_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 3.3306690738754696e-14
+                  },
+                  "spectral_abscissa_relative_drift": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 0.03763474814631515
+                  }
+                },
+                "transient": {
+                  "adjoint_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 2.4946516220052293e-15
+                  },
+                  "direction_overlap_defect": {
+                    "passed": true,
+                    "upper_bound": 0.2,
+                    "value": 0.010438180289219612
+                  },
+                  "generator_lift_defect": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.00017403175963513203
+                  },
+                  "h2_input_norm_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 0.0
+                  },
+                  "h2_overflow_fraction": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 8.938377748238135e-05
+                  },
+                  "peak_on_final_boundary": {
+                    "passed": false,
+                    "required": false,
+                    "value": true
+                  },
+                  "primal_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 1.5433003734530392e-15
+                  },
+                  "tail_fraction": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 1.631367817287377e-05
+                  },
+                  "transfer_efficiency_defect": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.0006451515761020099
+                  },
+                  "transient_log_peak_gain_drift": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 0.0006453597759312757
+                  },
+                  "transient_peak_time_ed_drift": {
+                    "passed": true,
+                    "upper_bound": 0.25,
+                    "value": 0.0
+                  }
+                }
+              },
+              "classification": "raw_candidate",
+              "spectrum_converged": false,
+              "transient_converged": false
+            },
+            "eigenpair_transfer": {
+              "leading_eigenvector_overlap": 0.015177076711902146,
+              "lifted_divergence_defect": 1.0391743230219938e-22,
+              "lifted_eigen_relative_residual": 0.07855232787430735,
+              "lifted_eigen_residual": 2.2216508445785053,
+              "nearest_refined_eigenvalue_drift": 0.31336191263504853
+            },
+            "energy_budget_at_h2_peak_input": {
+              "base_shear_production": -0.0,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -0.0001201612744191426,
+              "closure_defect": 0.0,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "pure",
+              "evaluated_operator_rate": -0.0001201612744191426,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": -0.0,
+              "viscous_dissipation": 0.0001201612744191426,
+              "wall_normal_streak_shear_production": -0.0
+            },
+            "final_direction_overlap": 1.0000000000000002,
+            "generator_lift_defect": 0.00017403175963513203,
+            "input_direction_h2_overlap": 0.9895618197107804,
+            "log_gain_drift_at_base_peak_time": 0.0006453597759312757,
+            "log_peak_gain_drift": 0.0006453597759312757,
+            "nu": 0.005,
+            "operator_kind": "pure",
+            "refined_adjoint_residual": 2.3365096909449724e-15,
+            "refined_gain_at_base_peak_time": 0.024656653944670176,
+            "refined_h2_input_norm_defect": 0.0,
+            "refined_h2_overflow_fraction": 5.630820998531644e-05,
+            "refined_leading_eigenvector_energy_budget": {
+              "base_shear_production": 5.842383036080617e-17,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": -0.3084484108934683,
+              "closure_defect": -5.551115123125783e-17,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "pure",
+              "evaluated_operator_rate": -0.3084484108934683,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": 2.6332640357644664e-16,
+              "viscous_dissipation": 0.3084484108934686,
+              "wall_normal_streak_shear_production": -4.2477568838299956e-24
+            },
+            "refined_leading_energy_rate_identity_defect": 1.5931700403370996e-14,
+            "refined_numerical_abscissa_energy_budget": {
+              "base_shear_production": 0.46115935448855316,
+              "budget_closure_scope": "pure",
+              "budget_operator_rate": 0.17485962377905367,
+              "closure_defect": 5.551115123125783e-17,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "pure",
+              "evaluated_operator_rate": 0.17485962377905367,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": 2.75184667635645e-12,
+              "viscous_dissipation": 0.2862997256454847,
+              "wall_normal_streak_shear_production": -5.0667666580524585e-09
+            },
+            "refined_numerical_energy_rate_identity_defect": 6.938893903907228e-16,
+            "refined_numerical_vector_tail_fraction": 2.1960816462285157e-05,
+            "refined_peak_on_final_boundary": true,
+            "refined_peak_on_initial_boundary": true,
+            "refined_peak_time_drift_in_enhanced_dissipation_units": 0.0,
+            "refined_primal_residual": 1.5433003734530392e-15,
+            "refined_tail_fraction": 5.742789887375133e-06,
+            "transfer_efficiency": 0.999354848423898
+          }
+        },
+        "zero": {
+          "base_h2_to_l2_peak_gain": 0.024640746665516383,
+          "base_numerical_abscissa": 0.174311705405202,
+          "base_peak_time": 0.0,
+          "base_peak_time_in_enhanced_dissipation_units": 0.0,
+          "base_spectral_abscissa": -0.29684003268616976,
+          "discrete_screen": {
+            "checks": {
+              "profile": {},
+              "spectrum": {
+                "discrete_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 1.1392368111667227e-13
+                },
+                "divergence_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 0.0
+                },
+                "eigenpair_lift_relative_residual": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.07855232781999784
+                },
+                "eigenvector_tail_fraction": {
+                  "passed": false,
+                  "upper_bound": 0.05,
+                  "value": 0.09171754000610144
+                },
+                "energy_rate_identity_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 6.328271240363392e-15
+                },
+                "spectral_abscissa_relative_drift": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 0.03763474807116933
+                }
+              },
+              "transient": {
+                "adjoint_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 2.4946516220052293e-15
+                },
+                "direction_overlap_defect": {
+                  "passed": true,
+                  "upper_bound": 0.2,
+                  "value": 0.010438180289219612
+                },
+                "generator_lift_defect": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.00017403175534981942
+                },
+                "h2_input_norm_defect": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 0.0
+                },
+                "h2_overflow_fraction": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 8.938377748238135e-05
+                },
+                "peak_on_final_boundary": {
+                  "passed": false,
+                  "required": false,
+                  "value": true
+                },
+                "primal_residual": {
+                  "passed": true,
+                  "upper_bound": 1e-08,
+                  "value": 1.5433003734530392e-15
+                },
+                "tail_fraction": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 1.631367817287377e-05
+                },
+                "transfer_efficiency_defect": {
+                  "passed": true,
+                  "upper_bound": 0.1,
+                  "value": 0.0006451515761020099
+                },
+                "transient_log_peak_gain_drift": {
+                  "passed": true,
+                  "upper_bound": 0.05,
+                  "value": 0.0006453597759312757
+                },
+                "transient_peak_time_ed_drift": {
+                  "passed": true,
+                  "upper_bound": 0.25,
+                  "value": 0.0
+                }
+              }
+            },
+            "classification": "raw_candidate",
+            "spectrum_converged": false,
+            "transient_converged": false
+          },
+          "eigenpair_transfer": {
+            "leading_eigenvector_overlap": 0.0011968007377556934,
+            "lifted_divergence_defect": 0.0,
+            "lifted_eigen_relative_residual": 0.07855232781999784,
+            "lifted_eigen_residual": 2.221650843069968,
+            "nearest_refined_eigenvalue_drift": 0.31336191268676095
+          },
+          "h2_peak_on_final_boundary": true,
+          "h2_peak_on_initial_boundary": true,
+          "log_peak_gain_drift": 0.0006453597759312757,
+          "peak_time_drift_in_enhanced_dissipation_units": 0.0,
+          "refined_h2_peak_on_final_boundary": true,
+          "refined_h2_peak_on_initial_boundary": true,
+          "refined_h2_to_l2_gain_at_base_peak": 0.024656653944670176,
+          "refined_h2_to_l2_peak_gain": 0.024656653944670176,
+          "refined_numerical_abscissa": 0.1748596288470552,
+          "refined_peak_time": 0.0,
+          "refined_peak_time_in_enhanced_dissipation_units": 0.0,
+          "refined_spectral_abscissa": -0.3084484109242567,
+          "spectral_abscissa_drift": 0.011608378238086914,
+          "validation": {
+            "base_adjoint_residual": 2.4946516220052293e-15,
+            "base_h2_input_norm_defect": 0.0,
+            "base_h2_overflow_fraction": 8.938377748238135e-05,
+            "base_leading_eigenvector_energy_budget": {
+              "base_shear_production": -0.0,
+              "budget_closure_scope": "zero",
+              "budget_operator_rate": -0.2968400326861761,
+              "closure_defect": 0.0,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "zero",
+              "evaluated_operator_rate": -0.2968400326861761,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": -0.0,
+              "viscous_dissipation": 0.2968400326861761,
+              "wall_normal_streak_shear_production": -0.0
+            },
+            "base_leading_energy_rate_identity_defect": 6.328271240363392e-15,
+            "base_numerical_abscissa_energy_budget": {
+              "base_shear_production": 0.4607873619947971,
+              "budget_closure_scope": "zero",
+              "budget_operator_rate": 0.174311705405202,
+              "closure_defect": -9.159339953157541e-16,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "zero",
+              "evaluated_operator_rate": 0.174311705405202,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": -0.0,
+              "viscous_dissipation": 0.2864756565895942,
+              "wall_normal_streak_shear_production": -0.0
+            },
+            "base_numerical_energy_rate_identity_defect": 0.0,
+            "base_numerical_vector_tail_fraction": 4.385756068347114e-05,
+            "base_peak_on_final_boundary": true,
+            "base_peak_on_initial_boundary": true,
+            "base_primal_residual": 1.1213099138166646e-15,
+            "base_tail_fraction": 1.631367817287377e-05,
+            "discrete_screen": {
+              "checks": {
+                "profile": {},
+                "spectrum": {
+                  "discrete_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 1.1392368111667227e-13
+                  },
+                  "divergence_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 0.0
+                  },
+                  "eigenpair_lift_relative_residual": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.07855232781999784
+                  },
+                  "eigenvector_tail_fraction": {
+                    "passed": false,
+                    "upper_bound": 0.05,
+                    "value": 0.09171754000610144
+                  },
+                  "energy_rate_identity_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 6.328271240363392e-15
+                  },
+                  "spectral_abscissa_relative_drift": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 0.03763474807116933
+                  }
+                },
+                "transient": {
+                  "adjoint_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 2.4946516220052293e-15
+                  },
+                  "direction_overlap_defect": {
+                    "passed": true,
+                    "upper_bound": 0.2,
+                    "value": 0.010438180289219612
+                  },
+                  "generator_lift_defect": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.00017403175534981942
+                  },
+                  "h2_input_norm_defect": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 0.0
+                  },
+                  "h2_overflow_fraction": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 8.938377748238135e-05
+                  },
+                  "peak_on_final_boundary": {
+                    "passed": false,
+                    "required": false,
+                    "value": true
+                  },
+                  "primal_residual": {
+                    "passed": true,
+                    "upper_bound": 1e-08,
+                    "value": 1.5433003734530392e-15
+                  },
+                  "tail_fraction": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 1.631367817287377e-05
+                  },
+                  "transfer_efficiency_defect": {
+                    "passed": true,
+                    "upper_bound": 0.1,
+                    "value": 0.0006451515761020099
+                  },
+                  "transient_log_peak_gain_drift": {
+                    "passed": true,
+                    "upper_bound": 0.05,
+                    "value": 0.0006453597759312757
+                  },
+                  "transient_peak_time_ed_drift": {
+                    "passed": true,
+                    "upper_bound": 0.25,
+                    "value": 0.0
+                  }
+                }
+              },
+              "classification": "raw_candidate",
+              "spectrum_converged": false,
+              "transient_converged": false
+            },
+            "eigenpair_transfer": {
+              "leading_eigenvector_overlap": 0.0011968007377556934,
+              "lifted_divergence_defect": 0.0,
+              "lifted_eigen_relative_residual": 0.07855232781999784,
+              "lifted_eigen_residual": 2.221650843069968,
+              "nearest_refined_eigenvalue_drift": 0.31336191268676095
+            },
+            "energy_budget_at_h2_peak_input": {
+              "base_shear_production": -0.0,
+              "budget_closure_scope": "zero",
+              "budget_operator_rate": -0.0001201612744191426,
+              "closure_defect": 0.0,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "zero",
+              "evaluated_operator_rate": -0.0001201612744191426,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": -0.0,
+              "viscous_dissipation": 0.0001201612744191426,
+              "wall_normal_streak_shear_production": -0.0
+            },
+            "final_direction_overlap": 1.0000000000000002,
+            "generator_lift_defect": 0.00017403175534981942,
+            "input_direction_h2_overlap": 0.9895618197107804,
+            "log_gain_drift_at_base_peak_time": 0.0006453597759312757,
+            "log_peak_gain_drift": 0.0006453597759312757,
+            "nu": 0.005,
+            "operator_kind": "zero",
+            "refined_adjoint_residual": 2.3365096909449724e-15,
+            "refined_gain_at_base_peak_time": 0.024656653944670176,
+            "refined_h2_input_norm_defect": 0.0,
+            "refined_h2_overflow_fraction": 5.630820998531644e-05,
+            "refined_leading_eigenvector_energy_budget": {
+              "base_shear_production": -0.0,
+              "budget_closure_scope": "zero",
+              "budget_operator_rate": -0.3084484109242509,
+              "closure_defect": 0.0,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "zero",
+              "evaluated_operator_rate": -0.3084484109242509,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": -0.0,
+              "viscous_dissipation": 0.3084484109242509,
+              "wall_normal_streak_shear_production": -0.0
+            },
+            "refined_leading_energy_rate_identity_defect": 5.773159728050814e-15,
+            "refined_numerical_abscissa_energy_budget": {
+              "base_shear_production": 0.46115935557307797,
+              "budget_closure_scope": "zero",
+              "budget_operator_rate": 0.17485962884705547,
+              "closure_defect": 0.0,
+              "evaluated_minus_budget_operator_rate": 0.0,
+              "evaluated_operator_kind": "zero",
+              "evaluated_operator_rate": 0.17485962884705547,
+              "full_mean_roll_remainder": 0.0,
+              "spanwise_push_over_production": -0.0,
+              "viscous_dissipation": 0.2862997267260225,
+              "wall_normal_streak_shear_production": -0.0
+            },
+            "refined_numerical_energy_rate_identity_defect": 2.7755575615628914e-16,
+            "refined_numerical_vector_tail_fraction": 2.1960710499852362e-05,
+            "refined_peak_on_final_boundary": true,
+            "refined_peak_on_initial_boundary": true,
+            "refined_peak_time_drift_in_enhanced_dissipation_units": 0.0,
+            "refined_primal_residual": 1.5433003734530392e-15,
+            "refined_tail_fraction": 5.742789887375133e-06,
+            "transfer_efficiency": 0.999354848423898
+          }
+        }
+      },
+      "profile": {
+        "amplitude_factor": 30.0,
+        "base": {
+          "coordinate_system": "sheared",
+          "coordinate_system_source": "config",
+          "mean_divergence_defect": 1.6339241990902666e-15,
+          "mean_reality_defect": 0.0,
+          "mean_tail_fraction": 1.7176153936489424e-13,
+          "reconstructed_streak_l2": 2.3229571909489475e-06,
+          "reported_native_streak_l2": 2.3229571906674357e-06,
+          "roll_l2": 2.213476774538869e-06,
+          "sampled_peak_time": 2.2327157635614507,
+          "source": "replayed",
+          "source_config_digest": "04de2e8ffaa7",
+          "source_git_commit": "50386137ecfb2f6873f06442baa4787b44b77ab9",
+          "source_oblique_seed_sha256": "18357a2a03c92c761c54fe5e88e614b7564f7f6fd67953cfaec7384d20e38af4",
+          "source_tree_sha256": "b478d5dbc32b5df59eadf0b5dfb835c413f40adf72864bf27cfd695ff11b9d8d",
+          "streak_l2": 2.3229571909489475e-06,
+          "streak_linf_collocation": 5.130956294892063e-06,
+          "streak_y_linf_collocation": 1.751039496520454e-05,
+          "streak_z_linf_collocation": 5.322591771496174e-05
+        },
+        "base_native": {
+          "coordinate_system": "sheared",
+          "coordinate_system_source": "config",
+          "mean_divergence_defect": 1.776726855271293e-15,
+          "mean_reality_defect": 1.4447549042546331e-15,
+          "mean_tail_fraction": 4.669129263486846e-18,
+          "reconstructed_streak_l2": 2.3229571909490068e-06,
+          "reported_native_streak_l2": 2.3229571906674357e-06,
+          "roll_l2": 2.213476774538873e-06,
+          "sampled_peak_time": 2.2327157635614507,
+          "source": "replayed",
+          "source_config_digest": "04de2e8ffaa7",
+          "source_git_commit": "50386137ecfb2f6873f06442baa4787b44b77ab9",
+          "source_oblique_seed_sha256": "18357a2a03c92c761c54fe5e88e614b7564f7f6fd67953cfaec7384d20e38af4",
+          "source_tree_sha256": "b478d5dbc32b5df59eadf0b5dfb835c413f40adf72864bf27cfd695ff11b9d8d",
+          "streak_l2": 2.3229571909490068e-06,
+          "streak_linf_collocation": 5.168857145414611e-06,
+          "streak_y_linf_collocation": 1.744145530715546e-05,
+          "streak_z_linf_collocation": 5.30203348432511e-05
+        },
+        "base_projection_quadrature_drift": 1.1968612864296268e-15,
+        "base_refined_time_drift": 0.0,
+        "mean_source_drift_on_base_target": 2.6886401523566533e-06,
+        "mean_source_drift_on_refined_target": 2.688640967454284e-06,
+        "nu": 0.005,
+        "refined": {
+          "coordinate_system": "sheared",
+          "coordinate_system_source": "config",
+          "mean_divergence_defect": 1.7326691242568396e-15,
+          "mean_reality_defect": 0.0,
+          "mean_tail_fraction": 9.614714218917416e-18,
+          "reconstructed_streak_l2": 2.3229571914987278e-06,
+          "reported_native_streak_l2": 2.3229571918985904e-06,
+          "roll_l2": 2.2134767749017706e-06,
+          "sampled_peak_time": 2.2327157635614507,
+          "source": "replayed",
+          "source_config_digest": "634b30920a7d",
+          "source_git_commit": "50386137ecfb2f6873f06442baa4787b44b77ab9",
+          "source_oblique_seed_sha256": "18357a2a03c92c761c54fe5e88e614b7564f7f6fd67953cfaec7384d20e38af4",
+          "source_tree_sha256": "b478d5dbc32b5df59eadf0b5dfb835c413f40adf72864bf27cfd695ff11b9d8d",
+          "streak_l2": 2.3229571914987278e-06,
+          "streak_linf_collocation": 5.1688620219523445e-06,
+          "streak_y_linf_collocation": 1.7441472857393847e-05,
+          "streak_z_linf_collocation": 5.310965902022213e-05
+        },
+        "refined_native": {
+          "coordinate_system": "sheared",
+          "coordinate_system_source": "config",
+          "mean_divergence_defect": 1.363673973279164e-15,
+          "mean_reality_defect": 4.3001340108467673e-16,
+          "mean_tail_fraction": 7.228785414832818e-12,
+          "reconstructed_streak_l2": 2.3229571914987278e-06,
+          "reported_native_streak_l2": 2.3229571918985904e-06,
+          "roll_l2": 2.2134767749017706e-06,
+          "sampled_peak_time": 2.2327157635614507,
+          "source": "replayed",
+          "source_config_digest": "634b30920a7d",
+          "source_git_commit": "50386137ecfb2f6873f06442baa4787b44b77ab9",
+          "source_oblique_seed_sha256": "18357a2a03c92c761c54fe5e88e614b7564f7f6fd67953cfaec7384d20e38af4",
+          "source_tree_sha256": "b478d5dbc32b5df59eadf0b5dfb835c413f40adf72864bf27cfd695ff11b9d8d",
+          "streak_l2": 2.3229571914987278e-06,
+          "streak_linf_collocation": 5.2275663487510625e-06,
+          "streak_y_linf_collocation": 1.704489908030584e-05,
+          "streak_z_linf_collocation": 5.286284265161181e-05
+        },
+        "refined_projection_quadrature_drift": 1.5073044106506579e-15,
+        "roll_source_drift_on_refined_target": 3.797688477407046e-06,
+        "streak_source_drift_on_refined_target": 8.350053124646437e-07
+      }
+    }
+  ],
+  "evidence_level": "finite-dimensional sampled-RNL-peak screening",
+  "mechanism_thresholds": {
+    "relative_resolution_drift": 0.2,
+    "spectral_relative_materiality": 1e-05,
+    "transient_relative_materiality": 1e-05
+  },
+  "peak_selection": "maximum_over_configured_rnl_scout_time_samples",
+  "screen_classification": "converged_discrete_screen requires every declared profile, spectrum, and transient validation check to pass; it is not a PDE theorem",
+  "strict_pde_eigenvalue_validated": false,
+  "validated_dynamic_regrowth": false,
+  "validation_thresholds": {
+    "direction_overlap_defect": 0.2,
+    "discrete_residual": 1e-08,
+    "divergence_defect": 1e-08,
+    "eigenpair_lift_relative_residual": 0.1,
+    "eigenvector_tail_fraction": 0.05,
+    "generator_lift_defect": 0.1,
+    "h2_overflow_fraction": 0.05,
+    "profile_source_relative_drift": 0.05,
+    "projection_relative_drift": 1e-06,
+    "spectral_abscissa_relative_drift": 0.05,
+    "transfer_efficiency_defect": 0.1,
+    "transient_log_peak_gain_drift": 0.05,
+    "transient_peak_time_ed_drift": 0.25,
+    "transient_tail_fraction": 0.05
+  },
+  "warning": "Frozen finite-dimensional spectra and propagators are screening evidence, not an infinite-dimensional or nonlinear theorem."
+}
