@@ -28,9 +28,26 @@ class SecondOrderShearedRNL:
     neither mean self-advection nor mean-to-wave feedback is included.
     """
 
-    def __init__(self, model: ShearedSingleStreamwiseModeRNL) -> None:
+    def __init__(
+        self,
+        model: ShearedSingleStreamwiseModeRNL,
+        forcing_kind: str = "total",
+    ) -> None:
+        if forcing_kind not in {"total", "roll_only", "direct_only"}:
+            raise ValueError(
+                "forcing_kind must be total, roll_only, or direct_only"
+            )
         self.model = model
+        self.forcing_kind = forcing_kind
         self._zero_mean = np.zeros(model.tensor_shape, dtype=complex)
+
+    def _select_forcing(self, forcing: ComplexArray) -> ComplexArray:
+        selected = np.array(forcing, dtype=complex, copy=True)
+        if self.forcing_kind == "roll_only":
+            selected[:, 0, :] = 0.0
+        elif self.forcing_kind == "direct_only":
+            selected[:, 1:, :] = 0.0
+        return selected
 
     @property
     def packed_dimension(self) -> int:
@@ -52,23 +69,25 @@ class SecondOrderShearedRNL:
 
     def reynolds_forcing(self, wave: ComplexArray) -> ComplexArray:
         """Return the projected quadratic forcing of the second-order mean."""
-        return np.asarray(
+        forcing = np.asarray(
             self.model.mean_space.project(
                 -self.model.reynolds_stress_divergence(wave)
             ),
             dtype=complex,
         )
+        return self._select_forcing(forcing)
 
     def reynolds_forcing_tangent(
         self, wave: ComplexArray, tangent: ComplexArray
     ) -> ComplexArray:
         """Return the exact real-linear first variation of mean forcing."""
-        return np.asarray(
+        forcing = np.asarray(
             self.model.mean_space.project(
                 -self.model.reynolds_stress_divergence_tangent(wave, tangent)
             ),
             dtype=complex,
         )
+        return self._select_forcing(forcing)
 
     def wave_rhs_at(self, time: float, wave: ComplexArray) -> ComplexArray:
         """Return the first-order sheared wave rate about zero mean."""

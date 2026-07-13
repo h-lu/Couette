@@ -35,3 +35,39 @@ def test_cli_runs_lift_up_configuration(
     result_path = Path(capsys.readouterr().out.strip())
     assert result_path.is_dir()
     assert (result_path / "summary.json").is_file()
+
+
+def test_cli_runs_small_finite_time_seed_optimization(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    config = tmp_path / "finite_time.yaml"
+    config.write_text(
+        "\n".join(
+            [
+                "nu: 0.05",
+                "streamwise_mode: 1",
+                "spanwise_mode: 1",
+                "target_kind: roll_lift_up_streak",
+                "target_time_factor: 0.0005",
+                "random_seed: 81",
+                "gradient_audit_step: 1.0e-5",
+                "levels:",
+                "  - hermite_modes: 4",
+                "    fourier_modes: 3",
+                "    quadrature_order: 16",
+                "    z_points: 25",
+                "    random_restarts: 0",
+                "    max_iterations: 1",
+                f"output_root: {tmp_path / 'results'}",
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    assert (
+        main(["rnl-finite-time-optimize", "--config", str(config)]) == 0
+    )
+    result_path = Path(capsys.readouterr().out.strip())
+    assert result_path.is_dir()
+    assert (result_path / "seed.npz").is_file()
+    assert (result_path / "summary.json").is_file()

@@ -1,0 +1,41 @@
+nu: 0.01
+streamwise_mode: 1
+spanwise_mode: 1
+target_kind: roll_lift_up_streak
+target_time_factor: 1.0
+random_seed: 6417
+tail_modes: 4
+gradient_audit_step: 1.0e-5
+initial_seed_path: results/rnl_seed_optimization/cdea61fe282e/seed.npz
+levels:
+  - hermite_modes: 8
+    fourier_modes: 3
+    scale: 0.5
+    quadrature_order: 20
+    z_points: 25
+    random_restarts: 0
+    max_iterations: 50
+transfer_discretizations:
+  - hermite_modes: 12
+    fourier_modes: 3
+    scale: 0.5
+    quadrature_order: 28
+    z_points: 25
+  - hermite_modes: 16
+    fourier_modes: 3
+    scale: 0.5
+    quadrature_order: 36
+    z_points: 25
+  - hermite_modes: 24
+    fourier_modes: 3
+    scale: 0.5
+    quadrature_order: 52
+    z_points: 25
+  - hermite_modes: 32
+    fourier_modes: 3
+    scale: 0.5
+    quadrature_order: 68
+    z_points: 25
+ode_relative_tolerance: 1.0e-9
+ode_absolute_tolerance: 1.0e-12
+output_root: results
