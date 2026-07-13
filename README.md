@@ -10,21 +10,25 @@ $$
 \Omega_\infty=\mathbb T_x\times\mathbb R_y\times\mathbb T_z,
 $$
 
-完成问题定义、证据分级、研究路线以及 lift-up/增强耗散的解析基准。它不是完整三维
-Navier–Stokes DNS，也没有宣称解决条带破裂猜想。
+完成问题定义、证据分级、研究路线以及 lift-up/增强耗散的解析基准。历史字面版本 1 已因
+$\eta_\nu\equiv0$ 使 breakdown 事件为空而被证否；完整论证见
+[量词审计](docs/research-log/2026-07-13-conjecture-quantifier-audit.md)。当前研究目标是另行闭合
+量词的固定相对衰减版本 2；其下界已知，匹配上界仍开放。本仓库不是完整三维
+Navier–Stokes DNS，也没有宣称解决版本 2 条带破裂猜想。
 
-## 核心猜想
+## 版本 2 核心猜想
 
 记 $P_0$ 为流向平均，$P_{\ne0}=I-P_0$。对固定的破裂判据，定义
-$r_{\mathrm{br}}^{H^2}(\nu)$ 为能够使非零流向部分先衰减、随后在动态生成的强 streak 上重新增长到
-固定尺度的初值 $H^2$ 范数下确界。目标是证明
+$r_{\mathrm{br},\theta}^{H^2}(\nu;a_0,\delta_0)$ 为能够使非零流向部分先严格相对衰减、随后在
+动态生成的强 streak 上重新增长到固定尺度的初值 $H^2$ 范数下确界。对预先固定的
+$a_0,\delta_0>0$ 与 $0<\theta<1$，版本 2 的目标是证明
 
 $$
-c\nu\le r_{\mathrm{br}}^{H^2}(\nu)\le C\nu,
+c\nu\le r_{\mathrm{br},\theta}^{H^2}(\nu;a_0,\delta_0)\le C\nu,
 \qquad \nu\to0.
 $$
 
-严格版本见 [问题定义](docs/problem/conjecture.md)。
+版本 1 的证否状态和版本 2 的精确量词见 [问题定义](docs/problem/conjecture.md)。
 
 ## 证据标签
 
@@ -169,7 +173,8 @@ eigenpair、residual、convergence、tail-bound 和 uniformity 产物。
 ## 当前没有证明什么
 
 本仓库目前没有证明：可达 streak 的三维谱失稳、慢变非自治 wave regrowth、非线性退出、
-$r_{\mathrm{br}}^{H^2}(\nu)\lesssim\nu$、有限 no-slip 通道中的匹配阈值，或完整自维持循环。
+$r_{\mathrm{br},\theta}^{H^2}(\nu;a_0,\delta_0)\lesssim\nu$、有限 no-slip 通道中的匹配阈值，
+或完整自维持循环。
 这些边界是研究结果的一部分，不应在汇报中省略。
 
 ## 引用与许可证

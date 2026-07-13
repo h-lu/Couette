@@ -2,7 +2,7 @@
 
 ## 结论
 
-截至 2026-07-13，没有找到能直接给出本仓库主问题上界的论文：区域必须是
+截至 2026-07-13，没有找到能直接给出本仓库修复版本 2 上界的论文：区域必须是
 \(\mathbb T_x\times\mathbb R_y\times\mathbb T_z\)，输入必须用非齐次 \(H^2\)，演化必须
 无外力，并且要从 \(O(\nu)\) 初值构造固定 \(L^2\) wave regrowth。Wei--Zhang 只闭合稳定
 下界；BGM above-threshold 只把解跟踪到与 \(\nu\) 无关的固定小幅 streak；二维动态失稳和
@@ -17,7 +17,7 @@ wave 对 mean roll--streak 的 Reynolds-stress 反馈。
 
 | 来源 | 原文结果 | 对当前问题的作用 | 复用置信度 |
 |---|---|---|---|
-| Wei--Zhang (2021), Thm. 1.1, Remark 1, Prop. 2.1 | 同域、非齐次 \(H^2\) 的 \(O(\nu)\) 全局稳定 | 给出 \(r_{\rm br}^{H^2}\gtrsim\nu\) | C4：本仓库已完成假设匹配 |
+| Wei--Zhang (2021), Thm. 1.1, Remark 1, Prop. 2.1 | 同域、非齐次 \(H^2\) 的 \(O(\nu)\) 全局稳定 | 给出版本 2 的 \(r_{\mathrm{br},\theta}^{H^2}\gtrsim\nu\) | C4：本仓库已完成假设匹配 |
 | BGM II (2022), Thm. 1 | Gevrey 数据在 \(T_F\sim\epsilon^{-1}\) 前产生与 \(\nu\) 无关的固定小幅 \(O(c_0)\) streak；二次失稳仍是预期步骤 | 可达固定小幅 streak 的严格背景，不是 breakdown | C3：定理块和边界已核 |
 | Li--Masmoudi--Zhao (2024), Thm. 1.1 | 二维临界涡度空间中，在动态 Couette 邻域构造非线性瞬态增长 | 提供 time-dependent propagator 下界与 bootstrap 模板 | C3：模型不同，不能直接复用结论 |
 | Li--Zhao (2025), Thm. 1.1 | 二维无边界热演化 shear 穿过 embedded mode 并进入 Rayleigh 不稳定 | 两尺度 profile 与临界波数 continuation 可用于 shape design | C3：论文没有所需 nonlinear wave growth |
@@ -111,7 +111,7 @@ J(\widehat q_0)=E_{\rm mean}(T)+e_{\rm wave}(T)
 - 论文区域是 \(y\in[-1,1]\) 的 no-slip 通道；本仓库是 \(y\in\mathbb R\)。
 - 论文约束是动能 \(L^2\)，本仓库阈值输入是
   \(\|q_0\|_{H^2}=\|(I-\Delta)q_0\|_2\)。随 \(Re\) 局域化的 seed 可能有增长的
-  \(H^2/L^2\) 比，因此 \(E_c\sim Re^{-2.654}\) 不能换算成本猜想的指数。
+  \(H^2/L^2\) 比，因此 \(E_c\sim Re^{-2.654}\) 不能换算成版本 2 工作猜想的指数。
 - 论文的 transition 判据是有壁有限盒中的湍流/不再层流；本仓库要求先出现
   \(P_{\ne0}\) 小窗口，再出现固定 streak 和 fixed-\(L^2\) wave。
 - 单模 RNL 是 Galerkin 模型；即使成功，也还需补 \(\pm2\alpha\) 及更高谐波误差和无限维尾界。

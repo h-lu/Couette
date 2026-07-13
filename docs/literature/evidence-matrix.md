@@ -1,8 +1,10 @@
 # 文献证据矩阵
 
-下表只记录与本仓库主线直接相关的结论。书目字段已对照出版方或 arXiv 页面；更细定理假设仍需阅读原文。
+下表只记录与本仓库主线直接相关的结论。这里的工作猜想统一指固定相对衰减的版本 2；历史版本 1
+已由[零序列量词审计](../research-log/2026-07-13-conjecture-quantifier-audit.md)证否。书目字段已对照
+出版方或 arXiv 页面；更细定理假设仍需阅读原文。
 
-| 文献 | 区域/框架 | 论文明确给出的结果 | 对本猜想的作用 | 限制 |
+| 文献 | 区域/框架 | 论文明确给出的结果 | 对版本 2 工作猜想的作用 | 限制 |
 |---|---|---|---|---|
 | Romanov (1973) | 有壁 plane Couette 线性理论 | 任意 Reynolds 数的经典线性稳定结果 | 排除普通谱线性不稳定作为转捩解释 | 不给有限扰动阈值 |
 | Trefethen et al. (1993) | 非正规线性算子 | 强调无不稳定特征值仍可有大瞬态增长 | 非模态机制背景 | 非线性匹配阈值未证明 |
@@ -13,7 +15,7 @@
 | Bedrossian–Germain–Masmoudi (2017) | 周期三维 Couette，$H^\sigma$ | $\mathrm{Re}^{-3/2}$ 数据全局、$t\gtrsim\mathrm{Re}^{1/3}$ 后趋于 streak | 严格控制混合、lift-up 与增强耗散 | 指数未到 $\mathrm{Re}^{-1}$ |
 | BGM Below threshold (arXiv 2015；Memoirs 2020) | 高正则/Gevrey | $O(\mathrm{Re}^{-1})$ 数据全局并最终返回 Couette | 展示大瞬态增长仍可稳定 | 不是 breakdown 构造 |
 | BGM Above threshold (arXiv 2015；Memoirs 2022) | 高正则 | 跟踪较大数据至与 $\nu$ 无关的固定小幅 $O(c_0)$ streak；论文将二次失稳称为预期阶段 | 最接近严格“到达 streak” | 没有穿过 breakdown |
-| Wei--Zhang (2021) | 单位周期无壁三维 Couette，非齐次 $H^2$ | Theorem 1.1、Remark 1 与 Proposition 2.1 给出 $O(\nu)$ 全局稳定及全时段定量控制 | 已推出 $r_{\mathrm{exc}},r_{\mathrm{br}}\gtrsim\nu$ | 不提供同范数失稳上界；公式核对基于 arXiv v1 |
+| Wei--Zhang (2021) | 单位周期无壁三维 Couette，非齐次 $H^2$ | Theorem 1.1、Remark 1 与 Proposition 2.1 给出 $O(\nu)$ 全局稳定及全时段定量控制 | 已推出 $r_{\mathrm{exc}},r_{\mathrm{br},\theta}^{H^2}\gtrsim\nu$ | 不提供同范数失稳上界；公式核对基于 arXiv v1 |
 | Chen–Wei–Zhang (2024) | 有限 no-slip 通道，$H^2$ | 同尺度全局稳定并在 $t\gg\mathrm{Re}^{1/3}$ 趋于 streak | 有壁稳定端 | 边界使失稳端更困难 |
 | Li–Masmoudi–Zhao (arXiv 2022；CPAM 2024) | 二维临界空间 | 构造动态背景上的瞬态指数增长并得尖锐 $\nu^{1/2}$ 阈值 | 非自治动态失稳方法类比 | 维数、范数和机制不同 |
 | Li–Zhao (2025) | 二维无边界热演化 shear | 在 $t\asymp\nu^{-1}$ 从 Rayleigh 谱稳定经过 embedded mode 进入谱不稳定 | 动态背景先形成、再失稳的严格模板 | 非三维可达 streak；论文未证明无外力非线性增长 |
@@ -35,11 +37,12 @@
 $O(\nu)$ 稳定端；定理复用资产见
 [`assets/math_papers/wei_zhang_2021/`](../../assets/math_papers/wei_zhang_2021/)。
 
-**工作猜想。** 尚缺从 $O(\nu)$ 的三维 $H^2$ 初值出发，经过早期 wave 衰减后，在动态 streak 上
-重新产生固定大小 wave 的无外力构造。
+**版本 2 工作猜想。** 尚缺从 $O(\nu)$ 的三维 $H^2$ 初值出发，经过早期 wave 严格相对衰减后，
+在动态 streak 上重新产生固定大小 wave 的无外力构造。
 
 截至 2026-07-13 的理论、机制与数值检索仍未找到同域、同范数、同 breakdown 事件的
-$r_{\mathrm{br}}^{H^2}(\nu)\lesssim\nu$ 定理。新增结果把决定性接口进一步缩小为：早期残余
+$r_{\mathrm{br},\theta}^{H^2}(\nu;a_0,\delta_0)\lesssim\nu$ 定理。新增结果把决定性接口进一步
+缩小为：早期残余
 wave 到后期增长子空间的交接系数，乘以动态 streak 上的 time-ordered 增益，必须足以克服
 $O(\nu)$ 初值成本。完整核查见
 [2026-07-13 理论与数值文献更新](2026-07-13-theory-numerics-update.md)。

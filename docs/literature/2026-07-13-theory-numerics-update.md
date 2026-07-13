@@ -1,5 +1,11 @@
 # 2026-07-13 理论与数值文献更新
 
+> **量词审计后勘误。** 本文的论文检索、来源等级、机制比较和数值结论仍然有效；下文原先未版本化
+> 的 breakdown 阈值现统一写作修复后的版本 2 阈值
+> \(r_{\mathrm{br},\theta}^{H^2}(\nu;a_0,\delta_0)\)。历史版本 1 已由独立的
+> [零序列量词审计](../research-log/2026-07-13-conjecture-quantifier-audit.md)证否，不能与版本 2 的
+> 开放匹配上界混用。
+
 ## 检索对象与证据纪律
 
 本轮只追踪与下列命题接口直接相关的理论、渐近、数值和实验研究：
@@ -24,7 +30,7 @@ C5 独立重构或 C6 形式化验证。
 完全相同的单位周期无壁区域与非齐次 \(H^2\) 约定下闭合稳定端，因此
 
 \[
-r_{\mathrm{br}}^{H^2}(\nu)\ge c\nu.
+r_{\mathrm{br},\theta}^{H^2}(\nu;a_0,\delta_0)\ge c\nu.
 \]
 
 论文摘要中“确认 transition threshold conjecture”的表述采用的是物理文献中的稳定阈值
@@ -34,21 +40,22 @@ r_{\mathrm{br}}^{H^2}(\nu)\ge c\nu.
 同一 breakdown 事件下构造 \(O(\nu)\) 初值并证明
 
 \[
-r_{\mathrm{br}}^{H^2}(\nu)\le C\nu
+r_{\mathrm{br},\theta}^{H^2}(\nu;a_0,\delta_0)\le C\nu
 \]
 
 的论文。这个“没有找到”是对下列主来源和引用链的检索结论，不是对全部数学文献的形式完备性
 证明。
 
-**工作猜想。** 当前证据没有否定匹配尺度 \(r_{\mathrm{br}}^{H^2}(\nu)\asymp\nu\)，但也不足以
-宣布 sharpness。严格缺口已经缩小为：可达且非自治的 streak 必须把增强耗散后的同一残余 wave
-对齐到后期增长子空间，并在非线性误差失控前恢复固定 \(L^2\) 大小。
+**版本 2 工作猜想。** 当前证据没有判定匹配尺度
+\(r_{\mathrm{br},\theta}^{H^2}(\nu;a_0,\delta_0)\asymp\nu\)，但也不足以宣布 sharpness。严格
+缺口已经缩小为：可达且非自治的 streak 必须把增强耗散后的同一残余 wave 对齐到后期增长子空间，
+并在非线性误差失控前恢复固定 \(L^2\) 大小。
 
 ## 严格理论主线
 
 | 来源 | 论文明确给出的结果 | 可复用部分 | 不能迁移的部分 | 等级 |
 |---|---|---|---|---|
-| [Wei--Zhang (2021)](https://doi.org/10.1002/cpa.21948), Theorem 1.1、Remark 1、Proposition 2.1 | \(\mathbb T\times\mathbb R\times\mathbb T\) 上非齐次 \(H^2\) 的 \(O(\nu)\) 全局稳定、增强耗散和 lift-up 控制 | 本仓库的 \(r_{\mathrm{br}}^{H^2}\gtrsim\nu\) 常数链 | 不构造 wave 再增长或 basin 上界 | C4：目标假设已核 |
+| [Wei--Zhang (2021)](https://doi.org/10.1002/cpa.21948), Theorem 1.1、Remark 1、Proposition 2.1 | \(\mathbb T\times\mathbb R\times\mathbb T\) 上非齐次 \(H^2\) 的 \(O(\nu)\) 全局稳定、增强耗散和 lift-up 控制 | 本仓库版本 2 的 \(r_{\mathrm{br},\theta}^{H^2}\gtrsim\nu\) 常数链 | 不构造 wave 再增长或 basin 上界 | C4：目标假设已核 |
 | [BGM II](https://arxiv.org/abs/1506.03721), Theorem 1 | 在精确区域中把充分光滑/Gevrey 数据追踪到 \(T_F\sim\epsilon^{-1}\)，非零模先减弱，lift-up 对适当数据可产生与 \(\nu\) 无关的固定小幅 \(O(c_0)\) streak | “早期 wave 衰减 + 可达固定小幅 streak”的严格背景；\(\epsilon=C\nu\) 落在其参数范围 | 不能继续跟踪到与 Couette 同阶的 streak；二次失稳只被列为预期阶段 | C3：定理块与边界已核 |
 | [Li--Masmoudi--Zhao (2024)](https://doi.org/10.1002/cpa.22183), Theorem 1.1 | 二维临界 \(H_x^1L_y^2\) 中证明尖锐 \(\nu^{1/2}\) 失稳和瞬态指数增长，不依赖特征值或伪谱 | 动态背景上的传播子下界与非线性 bootstrap 模板 | 二维、临界涡度拓扑；没有三维 lift-up/streak 回路 | C3：方法依赖已理解 |
 | [Li--Zhao (2025)](https://doi.org/10.1016/j.matpur.2025.103724), Theorem 1.1、Remarks 1.4--1.5 | 构造二维无边界热演化 shear，在 \(t\asymp\nu^{-1}\) 从 Rayleigh 谱稳定经过 embedded mode 进入谱不稳定 | “背景先演化、随后失稳”的无壁构造模板；临界波数 continuation 可用于 shape design | 背景不是三维 lift-up 可达 streak；无外力非线性增长仍被列为未来工作 | C3：定理与构造主线已核 |
@@ -100,9 +107,9 @@ O(\nu)\text{ 光滑初值}
   定量支持 lift-up、streak waviness 与 roll 反馈；后者在 \(Re=500\)--940 报告足够大时
   waviness 与 roll 的二次关系。这些结果验证 SSP 机制，但区域、基流、判据和渐近范围均不同。
 
-有限盒能量拟合不与 \(r_{\mathrm{br}}^{H^2}\gtrsim\nu\) 矛盾。随 \(Re\) 局域化的 minimal seed
-可以具有增长的 \(H^2/L^2\) 比；要比较指数，必须在同一物理域上直接记录非齐次 \(H^2\) 成本、
-局域尺度和 wave/streak 输出。
+有限盒能量拟合不与版本 2 下界 \(r_{\mathrm{br},\theta}^{H^2}\gtrsim\nu\) 矛盾。随 \(Re\)
+局域化的 minimal seed 可以具有增长的 \(H^2/L^2\) 比；要比较指数，必须在同一物理域上直接记录
+非齐次 \(H^2\) 成本、局域尺度和 wave/streak 输出。
 
 ## 决定性的净增益接口
 
@@ -169,5 +176,6 @@ Oxley--Kerswell 的受限波数能量增益换算成速度范数后仍只有
 - 没有早期残余 wave 到后期增长子空间的统一投影下界。
 - 没有把线性净增益闭合成原 Navier--Stokes 的固定尺度非线性退出。
 - 数值证据仍未覆盖无壁 \(H^2\)、多 \(\nu\)、多 wave 与 full-orbit 的联合极限。
-- \(\eta_\nu\to0\) 的序列必须作为 breakdown 定义的固定外部数据；若要求对一类
-  \(\eta_\nu\) 一致，需另行写明量词和常数依赖。
+- **版本 1 问题：**原条件只写 \(\eta_\nu\to0\)，因而允许零序列并使事件为空；这已由
+  [量词审计](../research-log/2026-07-13-conjecture-quantifier-audit.md)证否。版本 2 改用固定
+  \(0<\theta<1\) 的相对衰减事件，不再把 \(\eta_\nu\) 作为外部数据。
