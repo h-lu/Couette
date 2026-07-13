@@ -5,6 +5,7 @@ from couette.models.enhanced_dissipation import (
     ShearingWaveParameters,
 )
 from couette.models.frozen_streak import (
+    FrozenStreakEnergyBudget,
     FrozenStreakOperator,
     FrozenStreakParameters,
     MeanWaveOperator,
@@ -33,6 +34,7 @@ from couette.models.sheared_rnl import (
 )
 
 __all__ = [
+    "FrozenStreakEnergyBudget",
     "FrozenStreakOperator",
     "FrozenStreakParameters",
     "LiftUpModel",

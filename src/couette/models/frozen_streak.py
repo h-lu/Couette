@@ -37,6 +37,32 @@ class SpectrumCandidate:
     nearest_gap: float
 
 
+@dataclass(frozen=True)
+class FrozenStreakEnergyBudget:
+    r"""Discrete budget for ``d ||q||_2^2 / (2 dt)``.
+
+    ``viscous_dissipation`` is positive, so it is subtracted when the rate is
+    reconstructed from the three production terms.
+    """
+
+    base_shear_production: float
+    wall_normal_streak_shear_production: float
+    spanwise_push_over_production: float
+    viscous_dissipation: float
+    operator_rate: float
+    closure_defect: float
+
+    @property
+    def reconstructed_rate(self) -> float:
+        """Return production minus positive viscous dissipation."""
+        return (
+            self.base_shear_production
+            + self.wall_normal_streak_shear_production
+            + self.spanwise_push_over_production
+            - self.viscous_dissipation
+        )
+
+
 class FrozenStreakOperator:
     r"""Galerkin operator P_k F about ``(y + S(y,z)) e_1``.
 
@@ -135,6 +161,70 @@ class FrozenStreakOperator:
         )
         unprojected[:, 0, :] -= shear_coupling
         return self.project(unprojected)
+
+    def energy_budget(self, coefficients: ComplexArray) -> FrozenStreakEnergyBudget:
+        r"""Return the auditable discrete ``L^2`` budget for a pure streak.
+
+        For a discrete-solenoidal wave ``q=(u,v,w)``, the three production
+        terms are ``-Re<u,v>``, ``-Re<u,S_y v>``, and ``-Re<u,S_z w>``.
+        The positive dissipation is ``nu (||q_y||^2 + alpha^2 ||q||^2
+        + ||q_z||^2)``.  The closure defect is measured against
+        ``Re<q,Aq>`` and therefore also exposes a non-solenoidal input or a
+        streak whose physical-space coefficients are not real.
+
+        Products are the configured dealiased Galerkin products.  Thus small
+        closure certifies the retained discrete system, not unresolved tails.
+        """
+        expected = (
+            self.discretization.mode_count,
+            3,
+            self.discretization.hermite_modes,
+        )
+        if coefficients.shape != expected:
+            raise ValueError(f"coefficients must have shape {expected}")
+
+        velocity_x = coefficients[:, 0, :]
+        velocity_y = coefficients[:, 1, :]
+        velocity_z = coefficients[:, 2, :]
+        base_shear = -float(np.vdot(velocity_x, velocity_y).real)
+        wall_normal_shear = -float(
+            np.vdot(
+                velocity_x,
+                self._multiply_gradient(self.streak_y, velocity_y),
+            ).real
+        )
+        spanwise_push_over = -float(
+            np.vdot(
+                velocity_x,
+                self._multiply_gradient(self.streak_z, velocity_z),
+            ).real
+        )
+
+        derivative = self.discretization.first_derivative_matrix(
+            self.discretization.hermite_modes + 1
+        )
+        dissipation = 0.0
+        for index, wavenumber in enumerate(self.wavenumbers):
+            horizontal_squared = self.alpha**2 + float(wavenumber) ** 2
+            for component in range(3):
+                field = coefficients[index, component]
+                dissipation += self.parameters.nu * (
+                    float(np.linalg.norm(derivative @ field) ** 2)
+                    + horizontal_squared * float(np.linalg.norm(field) ** 2)
+                )
+
+        operator_rate = float(np.vdot(coefficients, self.apply(coefficients)).real)
+        reconstructed = (
+            base_shear + wall_normal_shear + spanwise_push_over - dissipation
+        )
+        return FrozenStreakEnergyBudget(
+            base_shear_production=base_shear,
+            wall_normal_streak_shear_production=wall_normal_shear,
+            spanwise_push_over_production=spanwise_push_over,
+            viscous_dissipation=dissipation,
+            operator_rate=operator_rate,
+            closure_defect=operator_rate - reconstructed,
+        )
 
     def null_basis(self) -> ComplexArray:
         """Return an orthonormal basis for the discrete solenoidal space."""

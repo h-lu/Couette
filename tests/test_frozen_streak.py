@@ -61,6 +61,63 @@ def test_reduced_h2_factor_matches_gram() -> None:
     )
 
 
+def test_pure_streak_energy_budget_closes_on_projected_random_state() -> None:
+    discretization = HermiteFourierDiscretization(
+        6, 2, quadrature_order=20, z_points=17
+    )
+    rng = np.random.default_rng(19)
+    streak = rng.normal(size=(6, 5)) + 1j * rng.normal(size=(6, 5))
+    streak[:, 2] = streak[:, 2].real
+    streak[:, :2] = streak[:, 4:2:-1].conj()
+    operator = FrozenStreakOperator(
+        FrozenStreakParameters(0.03, 1), discretization, streak
+    )
+    coefficients = operator.project(
+        rng.normal(size=(5, 3, 6)) + 1j * rng.normal(size=(5, 3, 6))
+    )
+
+    budget = operator.energy_budget(coefficients)
+    scale = max(abs(budget.operator_rate), budget.viscous_dissipation, 1.0)
+    assert np.linalg.norm(operator.divergence(coefficients)) < 1e-11
+    assert np.isclose(
+        budget.base_shear_production,
+        -np.vdot(coefficients[:, 0, :], coefficients[:, 1, :]).real,
+    )
+    assert budget.viscous_dissipation > 0.0
+    assert np.isclose(
+        budget.operator_rate,
+        np.vdot(coefficients, operator.apply(coefficients)).real,
+    )
+    assert np.isclose(budget.operator_rate, budget.reconstructed_rate)
+    assert abs(budget.closure_defect) < 1e-12 * scale
+
+
+def test_zero_streak_energy_budget_has_only_couette_and_viscous_terms() -> None:
+    discretization = HermiteFourierDiscretization(
+        5, 1, quadrature_order=16, z_points=9
+    )
+    operator = FrozenStreakOperator(
+        FrozenStreakParameters(0.04, 1),
+        discretization,
+        np.zeros((5, 3), dtype=complex),
+    )
+    rng = np.random.default_rng(23)
+    coefficients = operator.project(
+        rng.normal(size=(3, 3, 5)) + 1j * rng.normal(size=(3, 3, 5))
+    )
+
+    budget = operator.energy_budget(coefficients)
+    assert budget.wall_normal_streak_shear_production == 0.0
+    assert budget.spanwise_push_over_production == 0.0
+    assert np.isclose(
+        budget.operator_rate,
+        budget.base_shear_production - budget.viscous_dissipation,
+    )
+    assert abs(budget.closure_defect) < 1e-12 * max(
+        abs(budget.operator_rate), budget.viscous_dissipation, 1.0
+    )
+
+
 def test_full_orbit_operator_reduces_to_frozen_operator_for_zero_roll() -> None:
     discretization = HermiteFourierDiscretization(
         4, 1, quadrature_order=16, z_points=9
