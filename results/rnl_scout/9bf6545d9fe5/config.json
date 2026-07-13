@@ -1,0 +1,35 @@
+{
+  "amplitude_factors": [
+    1.0,
+    3.0,
+    10.0,
+    30.0
+  ],
+  "candidate_initial_fraction": 0.1,
+  "candidate_regrowth_ratio": 2.0,
+  "coordinate_system": "sheared",
+  "discretization": {
+    "fourier_modes": 3,
+    "hermite_modes": 64,
+    "quadrature_order": 132,
+    "scale": 0.5,
+    "z_points": 25
+  },
+  "final_time_factor": 4.0,
+  "nonmonotonicity_ratio": 1.05,
+  "nus": [
+    0.02,
+    0.01,
+    0.005
+  ],
+  "ode_absolute_tolerance": 1e-14,
+  "ode_relative_tolerance": 1e-09,
+  "resolution_amplitude_fraction": 1e-06,
+  "seed_file_sha256": "e7a25b1dc45e21295d3006780957056a1fa5b7da40ef41deeca431e7dceb47ea",
+  "seed_kind": "saved_oblique_pair",
+  "seed_path": "results/rnl_seed_optimization/cdea61fe282e/seed.npz",
+  "seed_spanwise_mode": 1,
+  "streamwise_mode": 1,
+  "tail_fraction_tolerance": 0.05,
+  "time_points": 41
+}
