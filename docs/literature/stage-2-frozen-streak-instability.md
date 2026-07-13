@@ -29,6 +29,28 @@ shearing 和黏性后，长期行为可以只有瞬态增长而没有普通冻�
 这里的方法复用置信度为 C3：已经核对论文对象、主要数值结论和适用边界，但没有形成可直接
 复用的定理或常数链。
 
+## dangerous-snapshot selectors 的证据等级
+
+下一轮沿可达 RNL 轨道做多样化选时，而不是宣称已经定义了“最危险 streak”。四个 selector
+的证据等级不同：
+
+| selector | 文献依据 | 本仓库中的严格名称与边界 |
+|---|---|---|
+| \(\max\lvert S_y\rvert\) | [Karp--Cohen (2017)](https://doi.org/10.1017/jfm.2016.874) 报告最危险二级扰动更对应强 wall-normal shear/inflection，而非最大 streak 能量；[Hœpffner et al. (2005)](https://doi.org/10.1017/S0022112005005203) 的二级最优也局域于高剪切区 | `literature-motivated shear selector`；有壁定性依据，不迁移阈值 |
+| \(\max\lvert S_z\rvert\) | [Oxley--Kerswell (2025)](https://doi.org/10.1017/jfm.2025.10571) 的无界 streaky shear 把 push-over 与 spanwise shear、spanwise inflection 联系起来 | 当前区域最接近的机制依据；其 profile 无 \(y\) 局域结构，不能覆盖一般 \(S(y,z)\) |
+| 同轴曲率变号强度 | [Ricco--Luo--Wu (2011)](https://doi.org/10.1017/jfm.2011.41) 把瞬时 inflection 作为非定常 streak 失稳的 precursor，同时强调稳态一维判据不能直接套用 | `same-axis curvature-sign-change proxy`；\(\sqrt{[\max K]_+[-\min K]_+}\) 是本仓库排序代理，不是 Rayleigh/Fjørtoft 判据，也不证明连续符号变化 |
+| \(\|S\|_2\|q\|_2\) | [Cossu et al. (2011)](https://doi.org/10.1063/1.3614480) 支持在 streak 与二级扰动的二维幅值平面联合筛选；[Rabin--Caulfield--Kerswell (2012)](https://doi.org/10.1017/jfm.2012.417) 支持用完整非线性状态和目标时间筛选 | `coexistence/diversity heuristic`；没有文献支持特定乘积形式，不能称 instability score 或 threshold |
+
+[Wang--Mao--Zaki (2019)](https://doi.org/10.1017/jfm.2019.91) 中 streak 幅值峰与下游增强的
+失稳并不重合，直接支持扫描 profile 形状而非只取能量峰。反过来，这些结果也不证明最大能量
+时刻必然不危险；因此保留 peak-streak 作为对照，而不是预设排序答案。
+
+冻结解释还必须比较波增长时间与 profile 演化时间。[Vaughan--Zaki
+(2011)](https://doi.org/10.1017/jfm.2011.177) 和 [Cossu--Chevalier--Henningson
+(2007)](https://doi.org/10.1063/1.2736678) 都说明非定常性可改变二级增长/临界行为。工件应记录
+\(t_{\rm gain}/t_{\rm profile}\)；若该比值不够小，只能升级到 time-ordered propagator，不能
+把冻结结果当作准稳态轨道结论。
+
 ## 对当前 total-target RNL profile 的直接含义
 
 total-target seed 的首个 Reynolds-stress streak 位于 spanwise mode \(2\)，而首个待检 wave
