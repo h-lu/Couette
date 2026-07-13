@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Prove a rigorous abstract implication from one reachable nonautonomous wave handoff and one viscosity-uniform bilinear Duhamel bound to a full Navier--Stokes version-2 witness of (H^2) size (O(\nu)).
+**Goal:** Prove a rigorous abstract implication from one reachable nonautonomous wave handoff and one viscosity-uniform bilinear Duhamel bound to a full Navier--Stokes version-2 witness of $H^2$ size $O(\nu)$.
 
-**Architecture:** Work around one exact scaled 2D3C base and one real (\pm k) wave pair.  State the propagator and path-space hypotheses as a mathematical API, derive the full mean/fundamental/higher-harmonic Duhamel ledger, and close a small-(\kappa) fixed point whose endpoint traces imply membership in (\mathcal B_\theta).  Keep the concrete construction of a path satisfying the propagator hypotheses, and the proof of the long-time bilinear path-space estimate, as explicitly named gates under GitHub issue #1.
+**Architecture:** Work around one exact scaled 2D3C base and one real $\pm k$ wave pair.  State the propagator and path-space hypotheses as a mathematical API, derive the full mean/fundamental/higher-harmonic Duhamel ledger, and close a small-$\kappa$ fixed point whose endpoint traces imply membership in $\mathcal B_\theta$.  Keep the concrete construction of a path satisfying the propagator hypotheses, and the proof of the long-time bilinear path-space estimate, as explicitly named gates under GitHub issue #1.
 
 **Tech Stack:** Markdown, YAML proof assets, Leray-projected Navier--Stokes equations, streamwise Fourier projections, Banach fixed-point estimates, pytest, Ruff, Python build tooling, Git.
 
@@ -78,7 +78,7 @@ Theorem ID: couette_breakdown_v2.Thm.conditional_nonlinear_closure.
 H1: fixed domain, norm, outputs, theta, and sufficiently small fixed-output range.
 H2: exact base b_nu(t)=(S(nu t),nu V(nu t),nu W(nu t)),
     ||b_nu(0)||_H2 <= C_b nu.
-H3: one real +/-k seed phi_nu with ||phi_nu||_H2=1 and
+H3: one real $\pm k$ seed phi_nu with ||phi_nu||_H2=1 and
     ||phi_nu||_2 >= c_phi.
 H4: t1 in [c1 nu^(-1/3),c2 nu^(-1/3)] and
     t2=tau_2/nu with tau_2 in [tau_-,tau_+].
@@ -86,12 +86,17 @@ H5: ||U_nu(t1,0)phi_nu||_2 <= (theta-2 sigma)||phi_nu||_2.
 H6: ||S(nu t2)||_2 >= a0+mu_s and
     nu||U_nu(t2,0)phi_nu||_2 >= g_*.
 H7: a mode-weighted Z_nu path space embeds into
-    C([0,t2];H2_sigma) intersect L2(0,t2;H3_sigma), includes the
-    stated early/late traces, and has constants M_z,B independent of nu:
+    C([0,t2];H2_sigma) intersect L2(0,t2;H3_sigma), and has constants
+    M_z,B,T_early,T_mean,T_fund independent of nu:
     ||nu U_nu(.,0)phi_nu||_Z <= M_z,
-    ||D_nu(f,g)||_Z <= B||f||_Z||g||_Z.
+    ||D_nu(f,g)||_Z <= B||f||_Z||g||_Z,
+    nu^(-1)||P_ne0 f(t1)||_2 <= T_early||f||_Z,
+    ||P_0 f^1(t2)||_2 <= T_mean||f||_Z,
+    ||P_{+/-k}f(t2)||_2 <= T_fund||f||_Z.
 H8: one fixed kappa satisfies the contraction and margin inequalities
     listed below.
+
+Unresolved analytic gate: verify H6 and H7 for one concrete reachable path.
 
 Conclusion: for all sufficiently small nu,
 u_0^nu=b_nu(0)+kappa nu phi_nu belongs to
@@ -115,6 +120,17 @@ C_E^{\mathrm{late}}\kappa^3
 \le\kappa g_*-\delta_0,
 \qquad
 \kappa g_*>\delta_0.
+$$
+
+Define the margin constants from the uniform trace maps rather than leaving
+them implicit:
+
+$$
+C_{\mathrm{early}}=4BM_z^2T_{\mathrm{early}},
+\qquad
+C_M=4BM_z^2T_{\mathrm{mean}},
+\qquad
+C_E^{\mathrm{late}}=12B^2M_z^3T_{\mathrm{fund}}.
 $$
 
 Classify every constant as fixed-output dependent, profile dependent, uniform in (\nu), or explicitly viscosity dependent.  State that the direct endpoint bound in `H6` already includes all projected/complement cancellation; if it is replaced by a growing projection, require a strict leakage estimate.
@@ -472,7 +488,7 @@ git commit -m "docs: prove conditional v2 nonlinear closure"
 
 ---
 
-### Task 4: Align the analytic roadmap and review the proof package
+### Task 4: Link the completed conditional theorem and review the proof package
 
 **Files:**
 - Modify: `README.md`
@@ -481,53 +497,45 @@ git commit -m "docs: prove conditional v2 nonlinear closure"
 
 **Interfaces:**
 - Consumes: the C4 conditional theorem from Task 3 and the still-open concrete `H6`/`H7` gates.
-- Produces: project status that makes analytic closure primary and triggers numerical work only from theorem-derived gates.
+- Produces: project status that preserves the existing analytic-first priority and links the newly completed conditional theorem, equation ledger, and proof asset.
 
-- [ ] **Step 1: Write a failing roadmap-status test**
+- [ ] **Step 1: Write a failing theorem-link test**
 
 Add:
 
 ```python
-def test_active_roadmap_prioritizes_theory_gates() -> None:
+def test_active_roadmap_links_v2_closure_proof_package() -> None:
     roadmap = Path("docs/roadmap/research-stages.md").read_text(
         encoding="utf-8"
     )
     for token in (
-        "conditional nonlinear closure",
-        "viscosity-uniform mode-weighted Duhamel",
-        "theorem-derived targeted gate",
-        "GitHub issue #1",
+        "../theory/v2-conditional-closure.md",
+        "../theory/v2-closure-equations.md",
+        "../theory/proof-assets/v2-conditional-closure-audit.yaml",
     ):
         assert token in roadmap
 ```
 
-- [ ] **Step 2: Run the test and verify the old numerical-first roadmap fails**
+- [ ] **Step 2: Run the test and verify the new proof-package links are absent**
 
 Run:
 
 ```bash
-python3 -m pytest tests/test_repository_docs.py::test_active_roadmap_prioritizes_theory_gates -q
+python3 -m pytest tests/test_repository_docs.py::test_active_roadmap_links_v2_closure_proof_package -q
 ```
 
-Expected: failure because the current roadmap still places broad dangerous-
-snapshot and unrestricted-mode searches ahead of analytic closure.
+Expected: failure because the current analytic-first roadmap links the design
+and plan but not the theorem, equation ledger, or proof asset created by Tasks
+1--3.
 
 - [ ] **Step 3: Update README and roadmap without changing historical logs**
 
-Replace the current numerical-first priority list by:
-
-1. the C4 conditional nonlinear-closure theorem;
-2. constructive and no-go estimates against the same direct endpoint and
-   mode-weighted Duhamel interface;
-3. targeted use of the eight base/refined RNL candidates only after a
-   theorem-derived gate specifies a profile statistic, mode, phase, or time;
-4. nonlinear full-orbit computation only after a (\nu^{-1})-scale net gain
-   and transfer gate are present.
-
-Link `README.md` and the roadmap to the theorem page, equation ledger, proof
-asset, design, plan, and GitHub issue #1.  State explicitly that the theorem
-is a conditional implication and that the concrete path-space estimate and
-reachable propagator lower bound remain open.
+Preserve the current analytic-first priority list.  Add links from `README.md`
+and the roadmap to the theorem page, equation ledger, proof asset, design,
+plan, and GitHub issue #1.  State explicitly that the C4 result proves only
+the conditional implication and that the concrete path-space estimate and
+reachable propagator lower bound remain open.  Keep targeted use of the eight
+base/refined RNL candidates behind the existing theorem-derived gate.
 
 - [ ] **Step 4: Run full verification**
 
@@ -537,7 +545,7 @@ Run each command from the repository root:
 python3 -m pytest tests/test_repository_docs.py -q
 python3 -m pytest -q
 ruff check . --no-cache
-python3 -m build
+python3 -m build --no-isolation
 git diff --check master...HEAD
 ```
 

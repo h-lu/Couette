@@ -143,10 +143,24 @@ L_\nu(q_0;t_2,t_*)
 \nu\,A_\nu(q_0,t_*)L_\nu(q_0;t_2,t_*)\gtrsim\delta_0,
 \]
 
-随后还要证明非线性轨道保持该下界。文献中的 frozen streak、峰值时刻重新注波和已建立的
-RNL 湍流都没有核查这个方向匹配后的完整乘积；这是当前计算应直接输出的量。算子范数
+但这只是投影分支的必要诊断量，不是完整终态下界。事实上
+
+\[
+\begin{aligned}
+\mathcal U_\nu(t_2,0)q_0
+={}&\mathcal U_\nu(t_2,t_*)\Pi_{\mathrm{grow}}(t_*)
+     \mathcal U_\nu(t_*,0)q_0\\
+&+\mathcal U_\nu(t_2,t_*)\bigl(I-\Pi_{\mathrm{grow}}(t_*)\bigr)
+     \mathcal U_\nu(t_*,0)q_0,
+\end{aligned}
+\]
+
+第二项可能与第一项抵消。因此可用证书必须直接控制
+\(\nu\|\mathcal U_\nu(t_2,0)q_0\|_2\)，或者用投影贡献减去一个严格更小的
+complement/leakage 上界。随后还要证明非线性轨道保持这一完整下界。文献中的 frozen streak、
+峰值时刻重新注波和已建立的 RNL 湍流都没有核查这个条件。算子范数
 \(\|\mathcal U_\nu(t_2,t_*)\Pi_{\mathrm{grow}}(t_*)\|_{L^2\to L^2}\) 只能作为后期增益的
-上包络，不能替代实际交接方向。
+上包络，不能替代同一实际初值方向的完整终态。
 
 还有一个条件性量级压力测试：若某个候选 wave 从增强耗散阶段到 \(t\sim\nu^{-1}\) 确实承受
 \(e^{-c\nu^{1/3}t}\) 量级的持续损失，则其交接量可小至 \(e^{-c\nu^{-2/3}}\)。在这种前提下，
@@ -161,10 +175,10 @@ Oxley--Kerswell 的受限波数能量增益换算成速度范数后仍只有
    finite-time SVD 并列，不把正特征值作为唯一判据。
 2. 对同一条可达轨道比较 frozen 与 time-ordered propagator，并分别记录 Couette--Orr、
    streak wall-normal shear 和 spanwise push-over 能量生产。
-3. 把交接系数 \(A_\nu\) 和方向匹配后的净乘积 \(\nu A_\nu L_\nu(q_0)\) 作为下一轮候选
-   排序量；只报告后期最优增益不足以支持 wave regrowth。
-4. peak-streak wave-only 分支保持退出；下一候选是 dangerous snapshots、roll+wave 联合
-   \(O(\nu)\) 初值和 full-orbit regrowth。
+3. \(A_\nu L_\nu\) 只保留为诊断分解；候选 gate 必须使用同一初值的完整终态
+   \(\nu\|\mathcal U_\nu(t_2,0)q_0\|_2\)，或投影贡献减严格 complement/leakage 界。
+4. peak-streak wave-only 分支保持退出；只有解析条件给出 profile、模态、相位或时间窗后，
+   才定向复核 dangerous snapshots 或 roll+wave full-orbit regrowth。
 5. 单流向模筛选阴性后扩展到两个或三个反向传播 wave 扇区；多 wave 只作为候选生成机制，
    仍须回到 full Navier--Stokes 与非齐次 \(H^2\) 判据验证。
 6. 若扩展候选族的净增益仍不能形成随 \(\nu\) 增长的下界，应重新检验

@@ -81,8 +81,9 @@ The constants fall into four classes:
 | Uniform margins | $b_*,g_*,m_{\mathrm{dec}},m_{\mathrm{cap}},m_{\mathrm{str}},m_{\mathrm{wav}}$ | fixed outputs and chosen profile, never hidden functions of $\nu$ |
 | Displayed scale functions | $t_{1,\nu},t_{2,\nu},K_\nu$ and propagation/smoothing bounds | may depend on $\nu$, with the dependence written explicitly |
 
-Let $(R,S)=(V,W,S)$ be a smooth slow-time 2D3C solution of the cross-plane
-two-dimensional Navier--Stokes/streak system, and use the exact physical base
+Let $R=(V,W)$, and let $(R,S)$ be a smooth slow-time 2D3C solution of the
+cross-plane two-dimensional Navier--Stokes/streak system.  Use the exact
+physical base
 
 $$
 \bar u^\nu(t)=\bigl(S(\nu t),\nu V(\nu t),\nu W(\nu t)\bigr)
