@@ -29,10 +29,17 @@ def _divergence_matrix(
 
 @cache
 def _cached_block_bases(
-    discretization: HermiteFourierDiscretization,
+    hermite_modes: int,
+    fourier_modes: int,
+    scale: float,
     streamwise_wavenumber: float,
 ) -> tuple[ComplexArray, ...]:
     """Return immutable null bases shared by identical solenoidal spaces."""
+    discretization = HermiteFourierDiscretization(
+        hermite_modes=hermite_modes,
+        fourier_modes=fourier_modes,
+        scale=scale,
+    )
     bases: list[ComplexArray] = []
     for beta in discretization.z_wavenumbers:
         basis = np.asarray(
@@ -52,12 +59,21 @@ def _cached_block_bases(
 
 @cache
 def _cached_null_basis(
-    discretization: HermiteFourierDiscretization,
+    hermite_modes: int,
+    fourier_modes: int,
+    scale: float,
     streamwise_wavenumber: float,
 ) -> ComplexArray:
     """Return the immutable block-diagonal basis for one discrete space."""
     basis = np.asarray(
-        block_diag(*_cached_block_bases(discretization, streamwise_wavenumber)),
+        block_diag(
+            *_cached_block_bases(
+                hermite_modes,
+                fourier_modes,
+                scale,
+                streamwise_wavenumber,
+            )
+        ),
         dtype=complex,
     )
     basis.setflags(write=False)
@@ -77,7 +93,10 @@ class HermiteFourierSolenoidalSpace:
         if not np.isfinite(self.streamwise_wavenumber):
             raise ValueError("streamwise_wavenumber must be finite")
         self._block_bases = _cached_block_bases(
-            self.discretization, float(self.streamwise_wavenumber)
+            self.discretization.hermite_modes,
+            self.discretization.fourier_modes,
+            float(self.discretization.scale),
+            float(self.streamwise_wavenumber),
         )
 
     @property
@@ -153,7 +172,10 @@ class HermiteFourierSolenoidalSpace:
         """Return a block-diagonal orthonormal basis."""
         if self._basis is None:
             self._basis = _cached_null_basis(
-                self.discretization, float(self.streamwise_wavenumber)
+                self.discretization.hermite_modes,
+                self.discretization.fourier_modes,
+                float(self.discretization.scale),
+                float(self.streamwise_wavenumber),
             )
         return self._basis
 

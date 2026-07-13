@@ -58,7 +58,12 @@ def test_block_basis_is_orthonormal_and_returned_by_copy() -> None:
 def test_identical_spaces_share_immutable_cached_bases() -> None:
     discretization = HermiteFourierDiscretization(4, 1)
     first = HermiteFourierSolenoidalSpace(discretization, 2.0 * np.pi)
-    second = HermiteFourierSolenoidalSpace(discretization, 2.0 * np.pi)
+    quadrature_variant = HermiteFourierDiscretization(
+        4, 1, quadrature_order=12, z_points=9
+    )
+    second = HermiteFourierSolenoidalSpace(
+        quadrature_variant, 2.0 * np.pi
+    )
 
     assert first._block_bases is second._block_bases
     assert first.null_basis() is second.null_basis()
