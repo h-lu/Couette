@@ -23,12 +23,21 @@ class RNLParameters:
     def __post_init__(self) -> None:
         if not np.isfinite(self.nu) or self.nu <= 0.0:
             raise ValueError("nu must be finite and positive")
-        if self.streamwise_mode == 0:
-            raise ValueError("streamwise_mode must be nonzero")
+        if (
+            isinstance(self.streamwise_mode, bool)
+            or not isinstance(self.streamwise_mode, (int, np.integer))
+            or self.streamwise_mode == 0
+        ):
+            raise ValueError("streamwise_mode must be a nonzero integer")
         if not np.isfinite(self.final_time) or self.final_time <= 0.0:
             raise ValueError("final_time must be finite and positive")
-        if self.relative_tolerance <= 0.0 or self.absolute_tolerance <= 0.0:
-            raise ValueError("ODE tolerances must be positive")
+        if (
+            not np.isfinite(self.relative_tolerance)
+            or not np.isfinite(self.absolute_tolerance)
+            or self.relative_tolerance <= 0.0
+            or self.absolute_tolerance <= 0.0
+        ):
+            raise ValueError("ODE tolerances must be finite and positive")
 
 
 @dataclass(frozen=True)

@@ -1,5 +1,10 @@
 import numpy as np
+import pytest
 
+from couette.models.frozen_streak import (
+    FrozenStreakOperator,
+    FrozenStreakParameters,
+)
 from couette.models.rnl import (
     RNLParameters,
     RNLState,
@@ -43,6 +48,18 @@ def test_sharp_and_realify_preserve_nontrivial_spanwise_phase() -> None:
     assert not np.allclose(realified, np.real(coefficients))
 
 
+@pytest.mark.parametrize("mode", [0, 0.5, True])
+def test_parameters_reject_invalid_streamwise_modes(mode: object) -> None:
+    with pytest.raises(ValueError, match="nonzero integer"):
+        RNLParameters(0.05, mode, 0.1)  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize("tolerance", [0.0, np.inf, np.nan])
+def test_parameters_reject_invalid_tolerances(tolerance: float) -> None:
+    with pytest.raises(ValueError, match="finite and positive"):
+        RNLParameters(0.05, 1, 0.1, relative_tolerance=tolerance)
+
+
 def test_reynolds_stress_is_real_phase_invariant_and_quadratic() -> None:
     model = _model()
     state = _random_state(model)
@@ -79,6 +96,31 @@ def test_rhs_is_solenoidal_and_wave_generates_mean() -> None:
     assert np.linalg.norm(mean_rate) > 1e-6
 
 
+def test_streak_only_wave_rhs_matches_legacy_frozen_operator() -> None:
+    model = _model()
+    state = _random_state(model, seed=24)
+    rng = np.random.default_rng(25)
+    streak = model.realify_scalar(
+        rng.normal(
+            size=(model.discretization.hermite_modes, model.discretization.mode_count)
+        )
+        + 1j
+        * rng.normal(
+            size=(model.discretization.hermite_modes, model.discretization.mode_count)
+        )
+    )
+    mean = np.zeros(model.tensor_shape, dtype=complex)
+    mean[:, 0, :] = streak.T
+    frozen = FrozenStreakOperator(
+        FrozenStreakParameters(
+            model.parameters.nu, model.parameters.streamwise_mode
+        ),
+        model.discretization,
+        streak,
+    )
+    assert np.allclose(model.wave_rhs(mean, state.wave), frozen.apply(state.wave))
+
+
 def test_discrete_mean_wave_energy_exchange_cancels() -> None:
     model = _model()
     state = _random_state(model, seed=21)
@@ -105,6 +147,23 @@ def test_joint_h2_normalization_and_pythagoras() -> None:
     assert np.isclose(l2.total**2, l2.mean**2 + l2.wave**2)
 
 
+def test_normalized_real_pair_matches_independent_x_parseval_h2() -> None:
+    model = _model()
+    state = _random_state(model, seed=26)
+    x = np.arange(32, dtype=float) / 32.0
+    phase = np.exp(1j * model.alpha * x)
+    reconstructed_squared = 0.0
+    factor_squared = 0.0
+    factors = model.discretization.scalar_h2_factors(model.alpha)
+    for index, factor in enumerate(factors):
+        for component in range(3):
+            transformed = factor @ state.wave[index, component]
+            physical = np.sqrt(2.0) * np.real(transformed[:, None] * phase[None, :])
+            reconstructed_squared += float(np.mean(np.abs(physical) ** 2, axis=1).sum())
+            factor_squared += float(np.vdot(transformed, transformed).real)
+    assert np.isclose(reconstructed_squared, factor_squared, rtol=1e-12)
+
+
 def test_zero_trajectory_is_zero_and_wave_only_trajectory_generates_mean() -> None:
     model = _model(final_time=0.002)
     zero = RNLState(
@@ -121,5 +180,6 @@ def test_zero_trajectory_is_zero_and_wave_only_trajectory_generates_mean() -> No
     trajectory = integrate_rnl(model, wave_only)
     final = trajectory.evaluate(model.parameters.final_time)
     assert np.linalg.norm(final.mean) > 0.0
+    assert model.real_symmetry_defect(final.mean) < 1e-10
     assert np.linalg.norm(model.mean_space.divergence(final.mean)) < 1e-10
     assert np.linalg.norm(model.wave_space.divergence(final.wave)) < 1e-10
