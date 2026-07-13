@@ -11,8 +11,14 @@ def test_required_research_documents_exist() -> None:
         "docs/theory/weak-excursion-threshold.md",
         "docs/roadmap/research-stages.md",
         "docs/roadmap/stage-2-frozen-streak-interface.md",
+        "docs/roadmap/stage-2-nonmodal-interface.md",
+        "docs/roadmap/stage-3-time-ordered-interface.md",
         "docs/literature/evidence-matrix.md",
         "docs/research-log/README.md",
+        "assets/math_papers/wei_zhang_2021/paper_asset_pack.yaml",
+        "assets/math_papers/wei_zhang_2021/theorem_assets/theorem_1_1.yaml",
+        "configs/nonmodal_streak.yaml",
+        "configs/time_ordered_streak.yaml",
         "references/references.bib",
         "CITATION.cff",
         "LICENSE",
@@ -35,6 +41,9 @@ def test_readme_documents_reproduction_commands() -> None:
     for command in (
         "couette lift-up",
         "couette enhanced-dissipation",
+        "couette frozen-streak",
+        "couette nonmodal-streak",
+        "couette time-ordered-streak",
         "couette reproduce --all",
     ):
         assert command in readme

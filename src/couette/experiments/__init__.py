@@ -1,6 +1,15 @@
 """Reproducible experiment workflows."""
 
 from couette.experiments.enhanced_dissipation import run_enhanced_dissipation
+from couette.experiments.frozen_streak import run_frozen_streak
 from couette.experiments.lift_up import run_lift_up
+from couette.experiments.nonmodal_streak import run_nonmodal_streak
+from couette.experiments.time_ordered_streak import run_time_ordered_streak
 
-__all__ = ["run_enhanced_dissipation", "run_lift_up"]
+__all__ = [
+    "run_enhanced_dissipation",
+    "run_frozen_streak",
+    "run_lift_up",
+    "run_nonmodal_streak",
+    "run_time_ordered_streak",
+]

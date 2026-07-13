@@ -1,0 +1,35 @@
+slow_time: 0.025
+roll_mode: 1
+amplitude: 40.0
+initial_width: 1.5
+streamwise_mode: 1
+nus:
+  - 0.02
+  - 0.01
+  - 0.005
+base_discretization:
+  hermite_modes: 8
+  fourier_modes: 3
+  scale: 1.5
+  quadrature_order: 28
+  z_points: 25
+refined_discretization:
+  hermite_modes: 12
+  fourier_modes: 4
+  scale: 1.5
+  quadrature_order: 36
+  z_points: 33
+scale_scan:
+  - 1.0
+  - 1.5
+  - 2.0
+ode_relative_tolerance: 1.0e-9
+ode_absolute_tolerance: 1.0e-11
+discrete_residual_tolerance: 1.0e-9
+lifted_residual_tolerance: 0.2
+eigenvalue_drift_tolerance: 0.1
+profile_refinement_tolerance: 0.05
+scale_drift_tolerance: 0.25
+scale_overlap_tolerance: 0.5
+symmetry_tolerance: 1.0e-8
+output_root: results

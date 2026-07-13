@@ -1,0 +1,55 @@
+slow_time: 0.015
+roll_mode: 1
+amplitude: 40.0
+initial_width: 1.5
+streamwise_mode: 1
+nus:
+  - 0.005
+base_discretization:
+  hermite_modes: 12
+  fourier_modes: 5
+  scale: 1.5
+  quadrature_order: 44
+  z_points: 41
+refined_discretization:
+  hermite_modes: 14
+  fourier_modes: 6
+  scale: 1.5
+  quadrature_order: 52
+  z_points: 49
+scale_scan:
+  - 1.25
+  - 1.5
+  - 1.75
+ode_relative_tolerance: 1.0e-9
+ode_absolute_tolerance: 1.0e-11
+resolvent_eta_factors:
+  - 0.1
+  - 0.25
+  - 0.5
+  - 1.0
+resolvent_frequency_max: 35.0
+resolvent_frequency_points: 41
+resolvent_frequency_refinement_points: 9
+transient_time_factors:
+  - 0.0
+  - 0.25
+  - 0.5
+  - 1.0
+  - 2.0
+  - 4.0
+transient_time_refinement_points: 9
+early_entry_time_factor: 1.0
+frozen_slow_window: 0.1
+gain_log_drift_tolerance: 0.25
+frequency_grid_log_drift_tolerance: 0.05
+time_grid_log_drift_tolerance: 0.05
+peak_time_factor_drift_tolerance: 0.25
+vector_overlap_tolerance: 0.5
+scale_log_drift_tolerance: 0.25
+scale_transfer_efficiency_tolerance: 0.5
+generator_lift_defect_tolerance: 0.5
+singular_separation_tolerance: 1.1
+symmetry_tolerance: 1.0e-8
+profile_refinement_tolerance: 0.05
+output_root: results

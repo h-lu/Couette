@@ -49,8 +49,15 @@ python -m venv .venv
 ```bash
 .venv/bin/couette lift-up --config configs/lift_up.yaml
 .venv/bin/couette enhanced-dissipation --config configs/enhanced_dissipation.yaml
+.venv/bin/couette frozen-streak --config configs/frozen_streak.yaml
+.venv/bin/couette nonmodal-streak --config configs/nonmodal_streak.yaml
+.venv/bin/couette time-ordered-streak --config configs/time_ordered_streak.yaml
 .venv/bin/couette reproduce --all
 ```
+
+高分辨率定点复核可使用 `configs/nonmodal_streak_refined.yaml` 和
+`configs/nonmodal_streak_highres.yaml`；参数并行入口是
+`scripts/run_nonmodal_scan.py`，聚合入口是 `scripts/summarize_nonmodal_scan.py`。
 
 验证仓库：
 
@@ -91,6 +98,27 @@ $$
 
 使用独立数值求积交叉验证，并检验 $t_{\mathrm{ED}}\sim\nu^{-1/3}$。
 
+### 可达 streak 的冻结谱筛选
+
+阶段 1 已在单位周期无壁区域中闭合 $r_{\mathrm{exc}}(\nu,\delta)\asymp\nu$，并构造
+无外力、流向无关的精确 roll--streak 轨道。阶段 2 工作流生成该精确轨道快照的 Galerkin
+数值近似（候选可达 profile），使用
+Hermite$(y)$--Fourier$(z)$ 离散筛选冻结三维谱点，并输出过分辨 residual、散度缺陷、左右
+特征向量条件数和截断漂移。没有无限维尾项闭合时，结果只标为候选谱点。
+
+### 可达 streak 的非模态增长
+
+冻结谱点不收敛时，`nonmodal-streak` 直接计算 resolvent 最小奇异值和冻结传播算子
+\(e^{TA_N}\) 的最大奇异值，并与零 streak、refined 截断及多个 Hermite scale 比较。
+有限维增益即使收敛，也不等于真实慢变轨道上的动态 wave regrowth。
+
+### 可达轨道的 time-ordered 增长
+
+`time-ordered-streak` 在慢时间上用 Gauss--Magnus 传播子同时比较 pure-streak 与包含
+reachable roll 的完整线性化轨道。输入范数直接使用
+\(\|(I-\Delta)q\|_2\)，并保留 Hermite 导数外溢模和连续无散约束；输出使用 \(L^2\)。
+该工作流仍是有限维线性筛选，不包含非线性反馈或无限维尾界。
+
 ## 结果格式
 
 每组配置对应
@@ -99,12 +127,12 @@ $$
 results/<experiment>/<config-digest>/
 ├── config.json
 ├── metadata.json
-├── series.csv
-├── scaling.csv
 ├── summary.json
-├── figure.png
-└── figure.pdf
+└── <experiment-specific artifacts>
 ```
+
+解析基准写入 `series.csv`、`scaling.csv` 和同名 PNG/PDF；冻结谱工作流写入 profile、
+eigenpair、residual、convergence、tail-bound 和 uniformity 产物。
 
 配置摘要使用规范化 JSON 的 SHA-256 前 12 位。不同配置不会写入同一目录。
 
@@ -114,9 +142,13 @@ results/<experiment>/<config-digest>/
 - [严格猜想与诊断量](docs/problem/conjecture.md)
 - [Lift-up 推导](docs/theory/lift-up.md)
 - [增强耗散推导](docs/theory/enhanced-dissipation.md)
-- [弱偏离阈值证明路线](docs/theory/weak-excursion-threshold.md)
+- [阶段 1 完整定理与兼容性核查](docs/theory/weak-excursion-threshold.md)
 - [阶段 0–9 路线图](docs/roadmap/research-stages.md)
 - [阶段 2 冻结谱接口](docs/roadmap/stage-2-frozen-streak-interface.md)
+- [阶段 2 非模态增长接口](docs/roadmap/stage-2-nonmodal-interface.md)
+- [阶段 3 time-ordered 接口](docs/roadmap/stage-3-time-ordered-interface.md)
+- [阶段 2 非模态 HPC 筛选日志](docs/research-log/2026-07-13-stage-2-nonmodal-hpc.md)
+- [阶段 3 共形 H2 与 whole-path 日志](docs/research-log/2026-07-13-stage-3-h2-time-ordered.md)
 - [文献证据矩阵](docs/literature/evidence-matrix.md)
 - [研究日志规范](docs/research-log/README.md)
 

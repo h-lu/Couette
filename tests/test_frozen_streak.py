@@ -1,0 +1,136 @@
+import json
+from pathlib import Path
+
+import numpy as np
+
+from couette.experiments.frozen_streak import run_frozen_streak
+from couette.models.frozen_streak import (
+    FrozenStreakOperator,
+    FrozenStreakParameters,
+    ReachableOrbitWaveOperator,
+    reproject_coefficients,
+)
+from couette.numerics.hermite import HermiteFourierDiscretization
+
+
+def test_frozen_operator_projection_and_candidate_residual() -> None:
+    discretization = HermiteFourierDiscretization(
+        4, 1, quadrature_order=16, z_points=9
+    )
+    streak = np.zeros((4, 3), dtype=complex)
+    operator = FrozenStreakOperator(
+        FrozenStreakParameters(0.05, 1), discretization, streak
+    )
+    rng = np.random.default_rng(7)
+    coefficients = rng.normal(size=(3, 3, 4)) + 1j * rng.normal(
+        size=(3, 3, 4)
+    )
+    projected = operator.project(coefficients)
+    assert np.linalg.norm(operator.divergence(projected)) < 1e-11
+    assert np.allclose(operator.project(projected), projected, atol=1e-11)
+    candidate = operator.leading_candidate()
+    assert candidate.discrete_residual < 1e-10
+    assert candidate.divergence_defect < 1e-10
+    assert operator.null_basis().shape[1] == operator.reduced_dimension
+
+
+def test_reduced_h2_factor_matches_gram() -> None:
+    discretization = HermiteFourierDiscretization(
+        4, 1, quadrature_order=16, z_points=9
+    )
+    operator = FrozenStreakOperator(
+        FrozenStreakParameters(0.05, 1),
+        discretization,
+        np.zeros((4, 3), dtype=complex),
+    )
+    factor = operator.reduced_h2_factor()
+    gram = operator.reduced_h2_gram()
+    assert factor.shape[1] == operator.reduced_dimension
+    assert np.allclose(gram, factor.conj().T @ factor)
+    assert np.linalg.eigvalsh(gram)[0] > 0.0
+    rng = np.random.default_rng(11)
+    vector = rng.normal(size=operator.reduced_dimension) + 1j * rng.normal(
+        size=operator.reduced_dimension
+    )
+    full = operator.null_basis() @ vector
+    assert np.linalg.norm(operator.divergence(full.reshape(3, 3, 4))) < 1e-11
+    assert np.isclose(
+        np.vdot(vector, gram @ vector).real,
+        np.linalg.norm(operator.h2_factor() @ full) ** 2,
+    )
+
+
+def test_full_orbit_operator_reduces_to_frozen_operator_for_zero_roll() -> None:
+    discretization = HermiteFourierDiscretization(
+        4, 1, quadrature_order=16, z_points=9
+    )
+    parameters = FrozenStreakParameters(0.05, 1)
+    streak = np.zeros((4, 3), dtype=complex)
+    frozen = FrozenStreakOperator(parameters, discretization, streak)
+    full = ReachableOrbitWaveOperator(
+        parameters,
+        discretization,
+        streak,
+        np.zeros_like(streak),
+        np.zeros_like(streak),
+    )
+    assert np.allclose(full.reduced_matrix(), frozen.reduced_matrix())
+
+
+def test_reprojection_preserves_coefficients_at_identical_scale() -> None:
+    discretization = HermiteFourierDiscretization(
+        4, 1, quadrature_order=16, z_points=9
+    )
+    coefficients = np.zeros((3, 3, 4), dtype=complex)
+    coefficients[1, 0, 0] = 1.0
+    coefficients[0, 2, 1] = 0.25j
+    reprojected = reproject_coefficients(
+        coefficients, discretization, discretization, 3
+    )
+    assert np.allclose(reprojected, coefficients, atol=1e-12)
+
+
+def test_frozen_streak_workflow_writes_validation_contract(tmp_path: Path) -> None:
+    config = {
+        "slow_time": 0.02,
+        "roll_mode": 1,
+        "amplitude": 1.0,
+        "streamwise_mode": 1,
+        "nus": [0.05],
+        "base_discretization": {
+            "hermite_modes": 4,
+            "fourier_modes": 1,
+            "quadrature_order": 16,
+            "z_points": 9,
+        },
+        "refined_discretization": {
+            "hermite_modes": 6,
+            "fourier_modes": 2,
+            "quadrature_order": 20,
+            "z_points": 17,
+        },
+        "output_root": str(tmp_path),
+    }
+    result = run_frozen_streak(config, Path.cwd())
+    expected = {
+        "config.json",
+        "convergence.csv",
+        "discretization.json",
+        "eigenpair.npz",
+        "metadata.json",
+        "profile.json",
+        "profile.npz",
+        "residual.json",
+        "scale_scan.csv",
+        "spectral_isolation.json",
+        "summary.json",
+        "tail_bound.json",
+        "uniformity.json",
+    }
+    assert expected <= {path.name for path in result.iterdir()}
+    summary = json.loads((result / "summary.json").read_text(encoding="utf-8"))
+    assert summary["strict_pde_eigenvalue_validated"] is False
+    assert summary["stage_2_status"] in {
+        "raw_candidate",
+        "converged_discrete_candidate",
+    }

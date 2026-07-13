@@ -52,6 +52,7 @@ def run_enhanced_dissipation(
         raise ValueError("time_max_factor must be greater than one")
 
     run_config = {key: value for key, value in config.items() if key != "output_root"}
+    metadata = build_metadata(repository_root, run_config)
     output_root = Path(config.get("output_root", "results"))
     if not output_root.is_absolute():
         output_root = repository_root / output_root
@@ -125,6 +126,6 @@ def run_enhanced_dissipation(
             ),
         },
     )
-    write_json(directory / "metadata.json", build_metadata(repository_root, run_config))
+    write_json(directory / "metadata.json", metadata)
     plot_enhanced_dissipation(runs, nus, dissipation_times, directory)
     return directory.resolve()

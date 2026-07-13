@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from couette.io import config_digest, load_yaml, prepare_run_directory
+from couette.io import build_metadata, config_digest, load_yaml, prepare_run_directory
 
 
 def test_config_digest_is_order_independent() -> None:
@@ -26,3 +26,9 @@ def test_load_yaml_requires_a_mapping(tmp_path: Path) -> None:
         assert "mapping" in str(error)
     else:
         raise AssertionError("list-valued YAML should be rejected")
+
+
+def test_metadata_records_source_and_worktree_state() -> None:
+    metadata = build_metadata(Path.cwd(), {"nu": 0.1}, invocation=["test"])
+    assert len(metadata["source_tree_sha256"]) == 64
+    assert isinstance(metadata["git_worktree_dirty"], bool)

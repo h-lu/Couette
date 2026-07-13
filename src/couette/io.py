@@ -91,6 +91,33 @@ def _git_commit(repository_root: Path) -> str:
     return completed.stdout.strip() or "unknown"
 
 
+def _git_dirty(repository_root: Path) -> bool | None:
+    try:
+        completed = subprocess.run(
+            ["git", "status", "--porcelain"],
+            cwd=repository_root,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return bool(completed.stdout.strip())
+
+
+def _source_tree_digest(repository_root: Path) -> str:
+    source_root = repository_root / "src" / "couette"
+    if not source_root.is_dir():
+        return "unknown"
+    digest = hashlib.sha256()
+    for path in sorted(source_root.rglob("*.py")):
+        digest.update(path.relative_to(repository_root).as_posix().encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(path.read_bytes())
+        digest.update(b"\0")
+    return digest.hexdigest()
+
+
 def build_metadata(
     repository_root: Path,
     config: Mapping[str, Any],
@@ -106,9 +133,11 @@ def build_metadata(
     return {
         "config_digest": config_digest(config),
         "git_commit": _git_commit(repository_root),
+        "git_worktree_dirty": _git_dirty(repository_root),
         "invocation": list(invocation if invocation is not None else sys.argv),
         "packages": packages,
         "platform": platform.platform(),
         "python": platform.python_version(),
+        "source_tree_sha256": _source_tree_digest(repository_root),
         "timestamp_utc": datetime.now(UTC).isoformat(),
     }

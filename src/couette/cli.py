@@ -6,14 +6,23 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from couette.experiments.enhanced_dissipation import run_enhanced_dissipation
+from couette.experiments.frozen_streak import run_frozen_streak
 from couette.experiments.lift_up import run_lift_up
+from couette.experiments.nonmodal_streak import run_nonmodal_streak
+from couette.experiments.time_ordered_streak import run_time_ordered_streak
 from couette.io import load_yaml
 
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="couette")
     subparsers = parser.add_subparsers(dest="command", required=True)
-    for name in ("lift-up", "enhanced-dissipation"):
+    for name in (
+        "lift-up",
+        "enhanced-dissipation",
+        "frozen-streak",
+        "nonmodal-streak",
+        "time-ordered-streak",
+    ):
         command = subparsers.add_parser(name)
         command.add_argument("--config", type=Path, required=True)
     reproduce = subparsers.add_parser("reproduce")
@@ -34,12 +43,29 @@ def main(argv: Sequence[str] | None = None) -> int:
                 load_yaml(arguments.config), repository_root
             )
             print(result)
+        elif arguments.command == "frozen-streak":
+            result = run_frozen_streak(load_yaml(arguments.config), repository_root)
+            print(result)
+        elif arguments.command == "nonmodal-streak":
+            result = run_nonmodal_streak(load_yaml(arguments.config), repository_root)
+            print(result)
+        elif arguments.command == "time-ordered-streak":
+            result = run_time_ordered_streak(
+                load_yaml(arguments.config), repository_root
+            )
+            print(result)
         else:
             for config_path, runner in (
                 (Path("configs/lift_up.yaml"), run_lift_up),
                 (
                     Path("configs/enhanced_dissipation.yaml"),
                     run_enhanced_dissipation,
+                ),
+                (Path("configs/frozen_streak.yaml"), run_frozen_streak),
+                (Path("configs/nonmodal_streak.yaml"), run_nonmodal_streak),
+                (
+                    Path("configs/time_ordered_streak.yaml"),
+                    run_time_ordered_streak,
                 ),
             ):
                 print(runner(load_yaml(config_path), repository_root))
