@@ -1,0 +1,10 @@
+{
+  "fourier_modes": 3,
+  "hermite_modes": 8,
+  "mean_reduced_dimension": 106,
+  "mode_count": 7,
+  "quadrature_order": 28,
+  "scale": 1.5,
+  "wave_reduced_dimension": 105,
+  "z_points": 25
+}

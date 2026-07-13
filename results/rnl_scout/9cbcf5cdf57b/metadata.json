@@ -1,0 +1,21 @@
+{
+  "config_digest": "9cbcf5cdf57b",
+  "git_commit": "6ceebbaab56eedc8b0877f269940192e248c8888",
+  "git_worktree_dirty": false,
+  "invocation": [
+    "/Users/wangxq/Documents/Couette/src/couette/cli.py",
+    "rnl-scout",
+    "--config",
+    "configs/rnl_scout.yaml"
+  ],
+  "packages": {
+    "matplotlib": "3.10.8",
+    "numpy": "2.2.6",
+    "pyyaml": "6.0.3",
+    "scipy": "1.16.3"
+  },
+  "platform": "macOS-26.5-arm64-arm-64bit",
+  "python": "3.12.7",
+  "source_tree_sha256": "1aad4064ef05c00a175e3b64a1ebcae012916417326180bc4d635aea46436083",
+  "timestamp_utc": "2026-07-13T04:47:23.547548+00:00"
+}
