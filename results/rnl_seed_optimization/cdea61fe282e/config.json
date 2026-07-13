@@ -1,0 +1,66 @@
+{
+  "gaussian_crossflow_ratio": 1.0,
+  "gaussian_width": 1.0,
+  "levels": [
+    {
+      "fourier_modes": 3,
+      "hermite_modes": 24,
+      "max_iterations": 600,
+      "quadrature_order": 52,
+      "random_restarts": 5,
+      "scale": 0.5,
+      "screening_samples": 500,
+      "z_points": 25
+    },
+    {
+      "fourier_modes": 3,
+      "hermite_modes": 32,
+      "max_iterations": 600,
+      "quadrature_order": 68,
+      "random_restarts": 5,
+      "scale": 0.5,
+      "screening_samples": 500,
+      "z_points": 25
+    },
+    {
+      "fourier_modes": 3,
+      "hermite_modes": 48,
+      "max_iterations": 600,
+      "quadrature_order": 100,
+      "random_restarts": 5,
+      "scale": 0.5,
+      "screening_samples": 500,
+      "z_points": 25
+    },
+    {
+      "fourier_modes": 3,
+      "hermite_modes": 64,
+      "max_iterations": 700,
+      "quadrature_order": 132,
+      "random_restarts": 4,
+      "scale": 0.5,
+      "screening_samples": 200,
+      "z_points": 25
+    }
+  ],
+  "random_seed": 5013,
+  "spanwise_mode": 1,
+  "streamwise_mode": 1,
+  "tail_modes": 8,
+  "transfer_discretizations": [
+    {
+      "fourier_modes": 4,
+      "hermite_modes": 96,
+      "quadrature_order": 196,
+      "scale": 0.5,
+      "z_points": 33
+    },
+    {
+      "fourier_modes": 5,
+      "hermite_modes": 128,
+      "quadrature_order": 260,
+      "scale": 0.5,
+      "z_points": 41
+    }
+  ]
+}
