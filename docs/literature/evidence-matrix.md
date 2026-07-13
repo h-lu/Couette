@@ -34,7 +34,8 @@ $O(\nu)$ 稳定端；定理复用资产见
 重新产生固定大小 wave 的无外力构造。
 
 阶段 3 已排除当前单 Gaussian roll 家族作为直接线性匹配候选。阶段 4 的文献决策与 RNL
-兼容性核查见 [单模 RNL 优化笔记](stage-4-rnl-optimization.md)。
+兼容性核查见 [单模 RNL 优化笔记](stage-4-rnl-optimization.md)；冻结谱与非模态机制的直接
+文献边界见 [冻结 streak 失稳核查](stage-2-frozen-streak-instability.md)。
 
 ## 核验入口
 
