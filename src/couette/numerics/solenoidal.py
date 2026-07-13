@@ -1,11 +1,67 @@
 """Conforming Hermite--Fourier solenoidal spaces."""
 
 from dataclasses import dataclass, field
+from functools import cache
 
 import numpy as np
 from scipy.linalg import block_diag, null_space
 
 from couette.numerics.hermite import ComplexArray, HermiteFourierDiscretization
+
+
+def _divergence_matrix(
+    discretization: HermiteFourierDiscretization,
+    streamwise_wavenumber: float,
+    spanwise_wavenumber: float,
+) -> ComplexArray:
+    count = discretization.hermite_modes
+    embedding = np.zeros((count + 1, count), dtype=complex)
+    embedding[:count] = np.eye(count, dtype=complex)
+    derivative = discretization.first_derivative_matrix(count + 1)
+    return np.hstack(
+        [
+            1j * streamwise_wavenumber * embedding,
+            derivative.astype(complex),
+            1j * spanwise_wavenumber * embedding,
+        ]
+    )
+
+
+@cache
+def _cached_block_bases(
+    discretization: HermiteFourierDiscretization,
+    streamwise_wavenumber: float,
+) -> tuple[ComplexArray, ...]:
+    """Return immutable null bases shared by identical solenoidal spaces."""
+    bases: list[ComplexArray] = []
+    for beta in discretization.z_wavenumbers:
+        basis = np.asarray(
+            null_space(
+                _divergence_matrix(
+                    discretization,
+                    streamwise_wavenumber,
+                    float(beta),
+                )
+            ),
+            dtype=complex,
+        )
+        basis.setflags(write=False)
+        bases.append(basis)
+    return tuple(bases)
+
+
+@cache
+def _cached_null_basis(
+    discretization: HermiteFourierDiscretization,
+    streamwise_wavenumber: float,
+) -> ComplexArray:
+    """Return the immutable block-diagonal basis for one discrete space."""
+    basis = np.asarray(
+        block_diag(*_cached_block_bases(discretization, streamwise_wavenumber)),
+        dtype=complex,
+    )
+    basis.setflags(write=False)
+    return basis
 
 
 @dataclass
@@ -14,16 +70,15 @@ class HermiteFourierSolenoidalSpace:
 
     discretization: HermiteFourierDiscretization
     streamwise_wavenumber: float
-    _block_bases: list[ComplexArray] = field(init=False, repr=False)
+    _block_bases: tuple[ComplexArray, ...] = field(init=False, repr=False)
     _basis: ComplexArray | None = field(init=False, default=None, repr=False)
 
     def __post_init__(self) -> None:
         if not np.isfinite(self.streamwise_wavenumber):
             raise ValueError("streamwise_wavenumber must be finite")
-        self._block_bases = [
-            np.asarray(null_space(self.divergence_matrix(float(beta))), dtype=complex)
-            for beta in self.discretization.z_wavenumbers
-        ]
+        self._block_bases = _cached_block_bases(
+            self.discretization, float(self.streamwise_wavenumber)
+        )
 
     @property
     def full_dimension(self) -> int:
@@ -49,16 +104,10 @@ class HermiteFourierSolenoidalSpace:
 
     def divergence_matrix(self, spanwise_wavenumber: float) -> ComplexArray:
         """Return the rectangular N-to-N+1 divergence block."""
-        count = self.discretization.hermite_modes
-        embedding = np.zeros((count + 1, count), dtype=complex)
-        embedding[:count] = np.eye(count, dtype=complex)
-        derivative = self.discretization.first_derivative_matrix(count + 1)
-        return np.hstack(
-            [
-                1j * self.streamwise_wavenumber * embedding,
-                derivative.astype(complex),
-                1j * spanwise_wavenumber * embedding,
-            ]
+        return _divergence_matrix(
+            self.discretization,
+            float(self.streamwise_wavenumber),
+            spanwise_wavenumber,
         )
 
     def divergence(self, coefficients: ComplexArray) -> ComplexArray:
@@ -103,7 +152,9 @@ class HermiteFourierSolenoidalSpace:
     def null_basis(self) -> ComplexArray:
         """Return a block-diagonal orthonormal basis."""
         if self._basis is None:
-            self._basis = np.asarray(block_diag(*self._block_bases), dtype=complex)
+            self._basis = _cached_null_basis(
+                self.discretization, float(self.streamwise_wavenumber)
+            )
         return self._basis
 
     def to_full(self, reduced: ComplexArray) -> ComplexArray:

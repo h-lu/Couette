@@ -53,3 +53,13 @@ def test_block_basis_is_orthonormal_and_returned_by_copy() -> None:
     )
     basis[0, 0] = 0.0
     assert not np.array_equal(basis, space.block_basis(2))
+
+
+def test_identical_spaces_share_immutable_cached_bases() -> None:
+    discretization = HermiteFourierDiscretization(4, 1)
+    first = HermiteFourierSolenoidalSpace(discretization, 2.0 * np.pi)
+    second = HermiteFourierSolenoidalSpace(discretization, 2.0 * np.pi)
+
+    assert first._block_bases is second._block_bases
+    assert first.null_basis() is second.null_basis()
+    assert not first.null_basis().flags.writeable
