@@ -1,0 +1,35 @@
+{
+  "amplitude_factors": [
+    1.0,
+    3.0,
+    10.0,
+    30.0
+  ],
+  "candidate_initial_fraction": 0.1,
+  "candidate_regrowth_ratio": 2.0,
+  "coordinate_system": "sheared",
+  "discretization": {
+    "fourier_modes": 3,
+    "hermite_modes": 16,
+    "quadrature_order": 36,
+    "scale": 1.0,
+    "z_points": 25
+  },
+  "final_time_factor": 4.0,
+  "nonmonotonicity_ratio": 1.05,
+  "nus": [
+    0.02,
+    0.01,
+    0.005
+  ],
+  "ode_absolute_tolerance": 1e-14,
+  "ode_relative_tolerance": 1e-09,
+  "resolution_amplitude_fraction": 1e-06,
+  "seed_crossflow_ratio": 1.0,
+  "seed_kind": "gaussian_oblique_pair",
+  "seed_spanwise_mode": 1,
+  "seed_width": 1.0,
+  "streamwise_mode": 1,
+  "tail_fraction_tolerance": 0.05,
+  "time_points": 41
+}
