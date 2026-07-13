@@ -16,6 +16,11 @@ from couette.diagnostics.nonmodal import (
     weighted_transient_growth_scan,
 )
 from couette.diagnostics.scaling import PowerLawFit, fit_power_law
+from couette.diagnostics.streak_geometry import (
+    STREAK_GEOMETRY_DEFINITION_VERSION,
+    StreakGeometryCollocation,
+    compute_streak_geometry,
+)
 from couette.diagnostics.time_ordered import (
     TimeOrderedPropagator,
     exponential_midpoint,
@@ -28,6 +33,8 @@ __all__ = [
     "PowerLawFit",
     "ResolventPeak",
     "ResolventPoint",
+    "STREAK_GEOMETRY_DEFINITION_VERSION",
+    "StreakGeometryCollocation",
     "TransientPeak",
     "TransientPoint",
     "TimeOrderedPropagator",
@@ -35,6 +42,7 @@ __all__ = [
     "WeightedTransientPeak",
     "WeightedTransientPoint",
     "exponential_midpoint",
+    "compute_streak_geometry",
     "fit_power_law",
     "gauss_magnus4",
     "matrix_nonnormality",
