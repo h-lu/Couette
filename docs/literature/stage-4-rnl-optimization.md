@@ -89,6 +89,12 @@ RNL 主离散使用守恒 stress-divergence 和斜对称 cross-plane transport�
 mean--wave 能量交换出现约 \(2.7\%\) 相对缺陷。阶段 3 的 legacy 算子保留用于审计回归，阶段 4
 不把它用作非线性反馈核心。
 
+前向实现进一步采用 BGM 的 sheared coordinate
+\(q=e^{-i\alpha ty}a\)，使线性 Couette mixing 不再表现为 Hermite 系数不断向高阶平移。
+时变不可压约束必须包含 affine connection，物理 \(H^2\) 诊断也必须使用
+\(\partial_y-i\alpha t\)。实现、能量恒等式和首轮收敛 scout 见
+[阶段 4 研究日志](../research-log/2026-07-13-stage-4-rnl.md)。
+
 对每个 \(\nu\) 同时记录
 
 \[
@@ -106,6 +112,7 @@ mean--wave 能量交换出现约 \(2.7\%\) 相对缺陷。阶段 3 的 legacy �
 - [Alizard et al., published DOI](https://doi.org/10.1016/j.euromechflu.2020.10.004)
 - [Duguet et al., published DOI](https://doi.org/10.1063/1.4817328)
 - [Rabin et al., arXiv](https://arxiv.org/abs/1111.6654)
+- [BGM I, arXiv](https://arxiv.org/abs/1506.03720)
 - [BGM II, arXiv](https://arxiv.org/abs/1506.03721)
 - [Li--Masmoudi--Zhao, arXiv](https://arxiv.org/abs/2203.10894)
 - [Li--Zhao, arXiv](https://arxiv.org/abs/2410.23798)
