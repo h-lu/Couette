@@ -1,0 +1,84 @@
+theorem_id: couette_breakdown_v1.Prop.zero_sequence_counterexample
+source_location: "docs/problem/conjecture.md:31-60 @ e55159ddc37e8e5acf52a9c4dab9a6e0870a744e"
+proof_strategy: Choose eta_nu = 0, propagate exact streamwise independence by translation invariance and forward strong-solution uniqueness, and contradict the later positive wave threshold.
+proof_blocks:
+  - block_id: admissible-zero-sequence
+    goal: Exhibit an admissible fixed sequence.
+    method: Boundary-case substitution.
+    inputs: [The written requirement is eta_nu -> 0.]
+    output: eta_nu = 0 is admissible.
+    steps:
+      - step_id: zero-converges
+        claim: The constant zero sequence converges to zero.
+        justification: Definition of convergence.
+        depends_on: []
+        status: clear
+        hidden_lemma: null
+  - block_id: exact-wave-vanishing
+    goal: Determine the wave at t1.
+    method: Nonnegativity of the L2 norm.
+    inputs: ["||P_ne0 u(t1)||_2 <= 0."]
+    output: P_ne0 u(t1) = 0 in L2.
+    steps:
+      - step_id: norm-zero
+        claim: q(t1) vanishes.
+        justification: A nonnegative norm bounded above by zero equals zero.
+        depends_on: [admissible-zero-sequence]
+        status: clear
+        hidden_lemma: null
+  - block_id: invariant-manifold
+    goal: Propagate streamwise independence forward.
+    method: Translate in x, derive an L2 energy estimate for the difference, and apply Gronwall on compact subintervals of the existing strong-solution interval.
+    inputs:
+      - q(t1) = 0.
+      - The domain and equations are invariant under x-translation.
+      - The translated and original velocities are H2 strong solutions on every compact subinterval before T_*.
+    output: q(t) = 0 for t1 <= t < T_*.
+    steps:
+      - step_id: translated-solution
+        claim: Every x-translate is a strong solution with the same datum at t1.
+        justification: Translation covariance and q(t1) = 0.
+        depends_on: [exact-wave-vanishing]
+        status: expanded
+        hidden_lemma: Pressure translation does not alter velocity uniqueness.
+      - step_id: difference-energy-estimate
+        claim: The translation difference w obeys d||w||_2^2/dt <= (1 + C nu^(-1)||grad u||_3^2)||w||_2^2.
+        justification: The shear and divergence-free translated-velocity transport terms are L2-skew, the pressure term cancels against div w = 0, and the lift-up difference is bounded by ||w||_2^2/2. Since P_0 w = 0, streamwise Poincare followed by H1-to-L6 gives ||w||_6 <= C||grad w||_2; Holder and Young then bound the remaining nonlinear term by (nu/2)||grad w||_2^2 + C nu^(-1)||grad u||_3^2||w||_2^2.
+        depends_on: [translated-solution]
+        status: expanded
+        hidden_lemma: The strong-solution regularity justifies the difference energy identity, gives grad u in L3 locally in time, and permits the streamwise Poincare and Sobolev estimates for w.
+      - step_id: uniqueness-identification
+        claim: The solution equals every x-translate after t1.
+        justification: w(t1) = 0 and Gronwall applied to the explicit difference estimate on every compact subinterval of [t1, T_*).
+        depends_on: [difference-energy-estimate]
+        status: expanded
+        hidden_lemma: null
+  - block_id: empty-event-set
+    goal: Evaluate the feasible set.
+    method: Contradict the positive late wave threshold.
+    inputs: [q(t2) = 0, delta_0 > 0.]
+    output: The event is empty and its extended-real infimum is +infinity.
+    steps:
+      - step_id: late-wave-contradiction
+        claim: No t2 can satisfy ||q(t2)||_2 >= delta_0.
+        justification: Zero is strictly smaller than delta_0.
+        depends_on: [invariant-manifold]
+        status: clear
+        hidden_lemma: null
+      - step_id: upper-bound-failure
+        claim: No finite C gives r_br,1^H2(nu; a_0, delta_0, eta = 0) <= C nu.
+        justification: inf(empty) = +infinity.
+        depends_on: [late-wave-contradiction]
+        status: clear
+        hidden_lemma: The empty-infimum convention must be explicit.
+local_risks:
+  - An intended but unstated positive rate makes version 1 an unclosed proposition, not a rescue of the written zero-sequence instance.
+global_checks:
+  - Negative sequences and zero subsequences are additional boundary cases.
+  - The counterexample does not decide a separately specified eventually positive rate or a relative-decay event.
+external_dependencies:
+  - Standard streamwise Poincare inequality and Sobolev embedding H1 -> L6 on T x R x T.
+  - Standard interpolation grad u in L3 from u in H2.
+  - Standard Gronwall inequality.
+confidence_level: C4
+unresolved_items: []
