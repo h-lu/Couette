@@ -1,0 +1,21 @@
+{
+  "config_digest": "62dc596adec2",
+  "git_commit": "e9f6574b91eae8ceac1ad0a6cb88571b1bca27e8",
+  "git_worktree_dirty": false,
+  "invocation": [
+    "/home/hblu/couette-codex/repo-e9f6574/src/couette/cli.py",
+    "rnl-frozen-analyze",
+    "--config",
+    "configs/rnl_frozen_analysis.json"
+  ],
+  "packages": {
+    "matplotlib": "3.11.0",
+    "numpy": "2.5.1",
+    "pyyaml": "6.0.3",
+    "scipy": "1.18.0"
+  },
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.12.12",
+  "source_tree_sha256": "cd5def580fb511a96e83ad791ec83dc7fec0ba50177ff31e04b87ece87ce7d24",
+  "timestamp_utc": "2026-07-13T08:04:30.966881+00:00"
+}

@@ -1,0 +1,20 @@
+{
+  "base": {
+    "fourier_modes": 4,
+    "hermite_modes": 32,
+    "quadrature_order": 68,
+    "reduced_dimension": 567,
+    "scale": 0.5,
+    "z_points": 33
+  },
+  "domain": "(R/Z)_x x R_y x (R/Z)_z",
+  "norm": "exact Bessel H2=(I-Delta) input to coefficient L2 output",
+  "refined": {
+    "fourier_modes": 6,
+    "hermite_modes": 48,
+    "quadrature_order": 100,
+    "reduced_dimension": 1235,
+    "scale": 0.5,
+    "z_points": 49
+  }
+}
