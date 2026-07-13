@@ -1,0 +1,21 @@
+{
+  "config_digest": "8762241ad76c",
+  "git_commit": "116b10eda8a29c75165edcc4b6d0645f02c3f13c",
+  "git_worktree_dirty": true,
+  "invocation": [
+    "/Users/wangxq/Documents/Couette/src/couette/cli.py",
+    "frozen-streak",
+    "--config",
+    "configs/frozen_streak.yaml"
+  ],
+  "packages": {
+    "matplotlib": "3.10.8",
+    "numpy": "2.2.6",
+    "pyyaml": "6.0.3",
+    "scipy": "1.16.3"
+  },
+  "platform": "macOS-26.5-arm64-arm-64bit",
+  "python": "3.12.7",
+  "source_tree_sha256": "b73d900ce876db850e0f7dac05309a166d377b82f92b6e4055bcc789cbb46661",
+  "timestamp_utc": "2026-07-13T03:59:04.569555+00:00"
+}

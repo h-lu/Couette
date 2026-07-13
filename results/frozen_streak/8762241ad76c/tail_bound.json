@@ -1,0 +1,6 @@
+{
+  "analytic_infinite_dimensional_bound_closed": false,
+  "empirical_profile_tail_fraction": 0.0017868568968764187,
+  "profile_refinement_relative_difference": 0.0310079308271173,
+  "warning": "Hermite/Fourier refinement is numerical evidence, not an infinite-dimensional tail proof."
+}

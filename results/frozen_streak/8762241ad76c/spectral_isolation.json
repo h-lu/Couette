@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "condition_number": 2.2908723607923607,
+      "discrete_nearest_gap": 1.7525408221872947,
+      "discrete_only": true,
+      "nu": 0.02
+    },
+    {
+      "condition_number": 3.511071502222669,
+      "discrete_nearest_gap": 1.3102269254147765,
+      "discrete_only": true,
+      "nu": 0.01
+    },
+    {
+      "condition_number": 2.8576219689469573,
+      "discrete_nearest_gap": 1.2910862682923865,
+      "discrete_only": true,
+      "nu": 0.005
+    }
+  ],
+  "warning": "Finite-dimensional gaps and condition numbers are not a PDE resolvent bound."
+}

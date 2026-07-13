@@ -1,0 +1,18 @@
+{
+  "base": {
+    "fourier_modes": 3,
+    "hermite_modes": 8,
+    "quadrature_order": 28,
+    "scale": 1.5,
+    "z_points": 25
+  },
+  "basis": "Hermite(y) x Fourier(z) x fixed nonzero Fourier(k)",
+  "domain": "(R/Z)_x x R_y x (R/Z)_z",
+  "refined": {
+    "fourier_modes": 4,
+    "hermite_modes": 12,
+    "quadrature_order": 36,
+    "scale": 1.5,
+    "z_points": 33
+  }
+}

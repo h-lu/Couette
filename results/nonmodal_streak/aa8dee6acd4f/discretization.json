@@ -1,0 +1,17 @@
+{
+  "base": {
+    "fourier_modes": 2,
+    "hermite_modes": 6,
+    "reduced_dimension": 55,
+    "scale": 1.5
+  },
+  "divergence_constraint": "conforming rectangular Hermite derivative N -> N+1",
+  "domain": "(R/Z)_x x R_y x (R/Z)_z",
+  "norm": "L2->L2 amplitude plus exact Bessel H2->L2 gain; H2=||(I-Delta)q||_2 retains Hermite N+2 overflow",
+  "refined": {
+    "fourier_modes": 3,
+    "hermite_modes": 8,
+    "reduced_dimension": 105,
+    "scale": 1.5
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "all_candidates_have_positive_real_part": false,
+  "evidence_level": "numerical frozen-spectrum candidate",
+  "maximum_real_part": 0.07011810968086428,
+  "stage_2_status": "raw_candidate",
+  "strict_pde_eigenvalue_validated": false,
+  "validation_tolerances": {
+    "discrete_residual": 1e-09,
+    "eigenvalue_drift": 0.1,
+    "lifted_residual_and_divergence": 0.2,
+    "profile_refinement": 0.05,
+    "scale_drift": 0.25,
+    "scale_overlap": 0.5,
+    "symmetry": 1e-08
+  }
+}

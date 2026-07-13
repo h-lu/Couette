@@ -1,0 +1,28 @@
+{
+  "entries": [
+    {
+      "discrete_divergence_defect": 1.0751567403778643e-16,
+      "discrete_residual": 5.0592165703535056e-14,
+      "lifted_divergence_defect": 1.0751567403778643e-16,
+      "lifted_residual": 7.172671091322047,
+      "nu": 0.02,
+      "residual_tail_fraction": 0.9852052035195535
+    },
+    {
+      "discrete_divergence_defect": 1.717072367505332e-16,
+      "discrete_residual": 5.083972078188129e-14,
+      "lifted_divergence_defect": 1.717072367505332e-16,
+      "lifted_residual": 7.149637280729022,
+      "nu": 0.01,
+      "residual_tail_fraction": 0.9757198314110694
+    },
+    {
+      "discrete_divergence_defect": 4.477230795141385e-16,
+      "discrete_residual": 3.0508523495852906e-14,
+      "lifted_divergence_defect": 4.477230795141384e-16,
+      "lifted_residual": 5.18061043942668,
+      "nu": 0.005,
+      "residual_tail_fraction": 0.8263361020392315
+    }
+  ]
+}

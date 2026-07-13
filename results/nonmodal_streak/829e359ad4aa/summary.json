@@ -1,0 +1,39 @@
+{
+  "entries": [
+    {
+      "control_resolvent_gain_at_peak_shift": 0.5236477944098077,
+      "control_transient_gain_at_peak_time": 0.5887925274108529,
+      "early_log_decay": -0.8714872323297178,
+      "maximum_kreiss_sample": 1.1388123686816067,
+      "net_amplitude_proxy": 0.8769691833552041,
+      "nu": 0.01,
+      "peak_resolvent_gain": 3.348216682471877,
+      "peak_resolvent_shift": {
+        "imag": 10.5,
+        "real": 0.07335897347948542
+      },
+      "peak_transient_amplitude_gain": 2.0963627230919477,
+      "peak_transient_time": 1.363159750701319,
+      "streak_to_control_transient_gain_ratio": 3.56044383292441
+    }
+  ],
+  "evidence_level": "finite-dimensional frozen nonmodal candidate",
+  "resolvent_statuses": [
+    "raw_resolvent_candidate"
+  ],
+  "strict_pde_resolvent_validated": false,
+  "transient_statuses": [
+    "converged_discrete_transient_candidate"
+  ],
+  "validated_dynamic_regrowth": false,
+  "validation_tolerances": {
+    "gain_log_drift": 0.25,
+    "generator_lift_defect": 0.5,
+    "profile_refinement": 0.05,
+    "scale_log_drift": 0.25,
+    "scale_transfer_efficiency": 0.5,
+    "singular_separation": 1.1,
+    "vector_overlap": 0.5
+  },
+  "warning": "Frozen resolvent/propagator gains do not validate the slow, nonautonomous PDE evolution or nonlinear breakdown."
+}

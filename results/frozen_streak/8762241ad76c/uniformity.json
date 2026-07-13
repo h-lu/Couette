@@ -1,0 +1,34 @@
+{
+  "entries": [
+    {
+      "eigenvalue": {
+        "imag": 8.80678876631816,
+        "real": -0.7658731364782971
+      },
+      "nu": 0.02,
+      "profile_artifact_sha256": "8fd25330d54d5af3200b8b041bf898a08cec1d299d1a1b233c825fcb558724ba",
+      "roll_omission_graph_norm_proxy": 9.64475149051227,
+      "status": "raw_candidate"
+    },
+    {
+      "eigenvalue": {
+        "imag": -8.804187519596228,
+        "real": -0.36986628944646305
+      },
+      "nu": 0.01,
+      "profile_artifact_sha256": "8fd25330d54d5af3200b8b041bf898a08cec1d299d1a1b233c825fcb558724ba",
+      "roll_omission_graph_norm_proxy": 4.822375745256135,
+      "status": "raw_candidate"
+    },
+    {
+      "eigenvalue": {
+        "imag": -2.284493156249086,
+        "real": 0.07011810968086428
+      },
+      "nu": 0.005,
+      "profile_artifact_sha256": "8fd25330d54d5af3200b8b041bf898a08cec1d299d1a1b233c825fcb558724ba",
+      "roll_omission_graph_norm_proxy": 2.4111878726280676,
+      "status": "raw_candidate"
+    }
+  ]
+}

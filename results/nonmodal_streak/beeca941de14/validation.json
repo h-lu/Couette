@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "forcing_overlap": 0.6520239724375902,
+      "nu": 0.01,
+      "profile_refinement_relative_difference": 0.04489303823005278,
+      "resolvent_log_gain_drift": 0.9162057241883864,
+      "resolvent_status": "raw_resolvent_candidate",
+      "response_overlap": 0.657121288063903,
+      "symmetry_log_gain_error": 4.884981308350689e-15,
+      "transfer_efficiency": 0.7617101855781151,
+      "transient_log_gain_drift": 0.005126173904290265,
+      "transient_peak_time_drift": 0.0,
+      "transient_status": "converged_discrete_transient_candidate",
+      "within_frozen_slow_window": true
+    }
+  ]
+}
