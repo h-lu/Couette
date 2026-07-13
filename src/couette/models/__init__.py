@@ -26,6 +26,11 @@ from couette.models.rnl import (
     SingleStreamwiseModeRNL,
     integrate_rnl,
 )
+from couette.models.sheared_rnl import (
+    ShearedRNLTrajectory,
+    ShearedSingleStreamwiseModeRNL,
+    integrate_sheared_rnl,
+)
 
 __all__ = [
     "FrozenStreakOperator",
@@ -43,8 +48,11 @@ __all__ = [
     "RNLTrajectory",
     "ShearingWaveModel",
     "ShearingWaveParameters",
+    "ShearedRNLTrajectory",
+    "ShearedSingleStreamwiseModeRNL",
     "SpectrumCandidate",
     "SingleStreamwiseModeRNL",
     "generate_reachable_streak",
     "integrate_rnl",
+    "integrate_sheared_rnl",
 ]
