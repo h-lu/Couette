@@ -242,6 +242,42 @@ class SingleStreamwiseModeRNL:
             ).T
         return np.asarray(divergence, dtype=complex)
 
+    def reynolds_stress_divergence_tangent(
+        self, wave: ComplexArray, tangent: ComplexArray
+    ) -> ComplexArray:
+        """Differentiate the conservative Reynolds-stress divergence.
+
+        The wave envelope is a complex coordinate for a real streamwise mode
+        pair, so this is a real-linear derivative: both the field and its
+        physical conjugate contribute.
+        """
+        self._validate_tensor(wave, "wave")
+        self._validate_tensor(tangent, "tangent")
+        wave_y = wave[:, 1, :].T
+        wave_z = wave[:, 2, :].T
+        tangent_y = tangent[:, 1, :].T
+        tangent_z = tangent[:, 2, :].T
+        sharp_wave_y = self.sharp_scalar(wave_y)
+        sharp_wave_z = self.sharp_scalar(wave_z)
+        sharp_tangent_y = self.sharp_scalar(tangent_y)
+        sharp_tangent_z = self.sharp_scalar(tangent_z)
+        divergence = np.empty(self.tensor_shape, dtype=complex)
+        for component in range(3):
+            field = wave[:, component, :].T
+            field_tangent = tangent[:, component, :].T
+            flux_y = self.realify_scalar(
+                self.discretization.multiply(sharp_tangent_y, field)
+                + self.discretization.multiply(sharp_wave_y, field_tangent)
+            )
+            flux_z = self.realify_scalar(
+                self.discretization.multiply(sharp_tangent_z, field)
+                + self.discretization.multiply(sharp_wave_z, field_tangent)
+            )
+            divergence[:, component, :] = (
+                self.derivative @ flux_y + self.derivative_z(flux_z)
+            ).T
+        return np.asarray(divergence, dtype=complex)
+
     def mean_gradient_coupling(
         self, mean: ComplexArray, wave: ComplexArray
     ) -> ComplexArray:
