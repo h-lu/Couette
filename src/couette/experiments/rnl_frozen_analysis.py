@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from scipy.linalg import eigvalsh, expm
+from scipy.linalg import eigh, expm
 
 from couette.diagnostics.nonmodal import (
     WeightedTransientPeak,
@@ -31,6 +31,11 @@ from couette.numerics.hermite import ComplexArray, HermiteFourierDiscretization
 from couette.numerics.solenoidal import HermiteFourierSolenoidalSpace
 
 _OPERATOR_KINDS = ("zero", "pure", "full")
+_MECHANISM_THRESHOLD_KEYS = (
+    "relative_resolution_drift",
+    "spectral_relative_materiality",
+    "transient_relative_materiality",
+)
 _VALIDATION_THRESHOLD_KEYS = (
     "direction_overlap_defect",
     "discrete_residual",
@@ -103,6 +108,25 @@ def _validation_thresholds(config: dict[str, Any]) -> dict[str, float]:
     thresholds = {key: float(raw[key]) for key in _VALIDATION_THRESHOLD_KEYS}
     if any(not np.isfinite(value) or value < 0.0 for value in thresholds.values()):
         raise ValueError("validation thresholds must be finite and nonnegative")
+    return thresholds
+
+
+def _mechanism_thresholds(config: dict[str, Any]) -> dict[str, float]:
+    raw = config.get("mechanism_thresholds")
+    if not isinstance(raw, dict):
+        raise ValueError("mechanism_thresholds must be a mapping")
+    missing = set(_MECHANISM_THRESHOLD_KEYS).difference(raw)
+    extra = set(raw).difference(_MECHANISM_THRESHOLD_KEYS)
+    if missing or extra:
+        detail = []
+        if missing:
+            detail.append("missing " + ", ".join(sorted(missing)))
+        if extra:
+            detail.append("unknown " + ", ".join(sorted(extra)))
+        raise ValueError("invalid mechanism_thresholds: " + "; ".join(detail))
+    thresholds = {key: float(raw[key]) for key in _MECHANISM_THRESHOLD_KEYS}
+    if any(not np.isfinite(value) or value < 0.0 for value in thresholds.values()):
+        raise ValueError("mechanism thresholds must be finite and nonnegative")
     return thresholds
 
 
@@ -285,12 +309,14 @@ def _operators(
 
 def _matrix_diagnostics(
     operator: FrozenStreakOperator,
-) -> tuple[ComplexArray, SpectrumCandidate, dict[str, float]]:
+) -> tuple[ComplexArray, SpectrumCandidate, dict[str, float], ComplexArray]:
     candidate = operator.leading_candidate()
     matrix = operator.reduced_matrix()
-    numerical_abscissa = float(
-        eigvalsh(0.5 * (matrix + matrix.conj().T))[-1].real
+    hermitian_values, hermitian_vectors = eigh(
+        0.5 * (matrix + matrix.conj().T)
     )
+    numerical_abscissa = float(hermitian_values[-1].real)
+    numerical_vector = np.asarray(hermitian_vectors[:, -1], dtype=complex)
     departure_squared = max(
         float(
             np.linalg.norm(matrix, "fro") ** 2
@@ -312,7 +338,7 @@ def _matrix_diagnostics(
         "numerical_abscissa": numerical_abscissa,
         "right_vector_tail_fraction": _tensor_tail_fraction(tensor),
         "spectral_abscissa": float(candidate.eigenvalue.real),
-    }
+    }, numerical_vector
 
 
 def _lift_reduced_raw(
@@ -448,6 +474,242 @@ def _independent_transient_scan(
     return points, peak
 
 
+def _gains_at_times(
+    points: list[WeightedTransientPoint], times: np.ndarray
+) -> np.ndarray:
+    gains: list[float] = []
+    point_times = np.asarray([point.time for point in points], dtype=float)
+    for time in times:
+        matches = np.flatnonzero(
+            np.isclose(point_times, time, rtol=1e-13, atol=1e-15)
+        )
+        if matches.size != 1:
+            raise RuntimeError("transient scan does not contain each coarse time once")
+        gains.append(points[int(matches[0])].gain)
+    return np.asarray(gains, dtype=float)
+
+
+def _relative_resolution_drift(base: float, refined: float) -> float:
+    return float(
+        abs(base - refined) / max(abs(base), abs(refined), 1e-300)
+    )
+
+
+def _one_mechanism_contrast(
+    *,
+    base_spectral_effect: float,
+    refined_spectral_effect: float,
+    base_spectral_reference: float,
+    refined_spectral_reference: float,
+    base_gain_effects: np.ndarray,
+    refined_gain_effects: np.ndarray,
+    time_factors: np.ndarray,
+    thresholds: dict[str, float],
+    spectral_participants_converged: bool,
+    transient_participants_converged: bool,
+) -> dict[str, Any]:
+    base_spectral_relative = float(
+        base_spectral_effect / max(abs(base_spectral_reference), 1e-12)
+    )
+    refined_spectral_relative = float(
+        refined_spectral_effect / max(abs(refined_spectral_reference), 1e-12)
+    )
+    base_index = int(np.argmax(np.abs(base_gain_effects)))
+    refined_index = int(np.argmax(np.abs(refined_gain_effects)))
+    base_transient_effect = float(base_gain_effects[base_index])
+    refined_transient_effect = float(refined_gain_effects[refined_index])
+    spectral_below_materiality = bool(
+        max(abs(base_spectral_relative), abs(refined_spectral_relative))
+        <= thresholds["spectral_relative_materiality"]
+    )
+    transient_below_materiality = bool(
+        max(abs(base_transient_effect), abs(refined_transient_effect))
+        <= thresholds["transient_relative_materiality"]
+    )
+    spectral_resolution_drift = _relative_resolution_drift(
+        base_spectral_relative, refined_spectral_relative
+    )
+    transient_signed_curve_drift = float(
+        np.max(np.abs(base_gain_effects - refined_gain_effects))
+        / max(
+            float(np.max(np.abs(base_gain_effects))),
+            float(np.max(np.abs(refined_gain_effects))),
+            1e-300,
+        )
+    )
+    transient_peak_time_drift = float(
+        abs(time_factors[base_index] - time_factors[refined_index])
+        / max(float(np.ptp(time_factors)), 1e-300)
+    )
+    spectral_contrast_converged = bool(
+        spectral_resolution_drift
+        <= thresholds["relative_resolution_drift"]
+    )
+    transient_contrast_converged = bool(
+        transient_signed_curve_drift
+        <= thresholds["relative_resolution_drift"]
+        and transient_peak_time_drift
+        <= thresholds["relative_resolution_drift"]
+    )
+    if not spectral_participants_converged:
+        spectral_classification = "unresolved_participant_screen"
+    elif spectral_below_materiality:
+        spectral_classification = "below_declared_materiality"
+    elif spectral_contrast_converged:
+        spectral_classification = "converged_material_contrast"
+    else:
+        spectral_classification = "unresolved_material_contrast"
+    if not transient_participants_converged:
+        transient_classification = "unresolved_participant_screen"
+    elif transient_below_materiality:
+        transient_classification = "below_declared_materiality"
+    elif transient_contrast_converged:
+        transient_classification = "converged_material_contrast"
+    else:
+        transient_classification = "unresolved_material_contrast"
+
+    below_materiality = bool(
+        spectral_below_materiality and transient_below_materiality
+    )
+    contrast_converged = bool(
+        spectral_contrast_converged and transient_contrast_converged
+    )
+    participants_converged = bool(
+        spectral_participants_converged and transient_participants_converged
+    )
+    if not participants_converged:
+        classification = "unresolved_participant_screen"
+    elif below_materiality:
+        classification = "below_declared_materiality"
+    elif (
+        spectral_classification
+        in {"below_declared_materiality", "converged_material_contrast"}
+        and transient_classification
+        in {"below_declared_materiality", "converged_material_contrast"}
+    ):
+        classification = "converged_material_contrast"
+    else:
+        classification = "unresolved_material_contrast"
+    return {
+        "base_max_relative_transient_gain_effect": base_transient_effect,
+        "base_max_transient_effect_time_factor": float(time_factors[base_index]),
+        "base_spectral_effect": base_spectral_effect,
+        "base_spectral_relative_effect": base_spectral_relative,
+        "below_declared_materiality": below_materiality,
+        "classification": classification,
+        "contrast_converged": contrast_converged,
+        "participants_converged": participants_converged,
+        "refined_max_relative_transient_gain_effect": refined_transient_effect,
+        "refined_max_transient_effect_time_factor": float(
+            time_factors[refined_index]
+        ),
+        "refined_spectral_effect": refined_spectral_effect,
+        "refined_spectral_relative_effect": refined_spectral_relative,
+        "spectral_relative_resolution_drift": spectral_resolution_drift,
+        "spectral_classification": spectral_classification,
+        "spectral_contrast_converged": spectral_contrast_converged,
+        "spectral_participants_converged": spectral_participants_converged,
+        "spectral_below_declared_materiality": spectral_below_materiality,
+        "transient_below_declared_materiality": transient_below_materiality,
+        "transient_classification": transient_classification,
+        "transient_contrast_converged": transient_contrast_converged,
+        "transient_participants_converged": transient_participants_converged,
+        "transient_peak_time_factor_drift": transient_peak_time_drift,
+        "transient_signed_curve_relative_drift": (
+            transient_signed_curve_drift
+        ),
+    }
+
+
+def _mechanism_contrasts(
+    operator_summaries: dict[str, Any],
+    coarse_gains: dict[str, dict[str, np.ndarray]],
+    time_factors: np.ndarray,
+    thresholds: dict[str, float],
+) -> dict[str, Any]:
+    zero = operator_summaries["zero"]
+    contrasts: dict[str, Any] = {}
+    for kind in ("pure", "full"):
+        summary = operator_summaries[kind]
+        spectral_participants_converged = bool(
+            summary["discrete_screen"]["spectrum_converged"]
+            and zero["discrete_screen"]["spectrum_converged"]
+        )
+        transient_participants_converged = bool(
+            summary["discrete_screen"]["transient_converged"]
+            and zero["discrete_screen"]["transient_converged"]
+        )
+        contrasts[f"{kind}_relative_to_zero"] = _one_mechanism_contrast(
+            base_spectral_effect=(
+                summary["base_spectral_abscissa"]
+                - zero["base_spectral_abscissa"]
+            ),
+            refined_spectral_effect=(
+                summary["refined_spectral_abscissa"]
+                - zero["refined_spectral_abscissa"]
+            ),
+            base_spectral_reference=zero["base_spectral_abscissa"],
+            refined_spectral_reference=zero["refined_spectral_abscissa"],
+            base_gain_effects=(
+                coarse_gains[kind]["base"] / coarse_gains["zero"]["base"]
+                - 1.0
+            ),
+            refined_gain_effects=(
+                coarse_gains[kind]["refined"]
+                / coarse_gains["zero"]["refined"]
+                - 1.0
+            ),
+            time_factors=time_factors,
+            thresholds=thresholds,
+            spectral_participants_converged=spectral_participants_converged,
+            transient_participants_converged=transient_participants_converged,
+        )
+    full = operator_summaries["full"]
+    pure = operator_summaries["pure"]
+    contrasts["full_roll_increment_relative_to_pure"] = _one_mechanism_contrast(
+        base_spectral_effect=(
+            full["base_spectral_abscissa"] - pure["base_spectral_abscissa"]
+        ),
+        refined_spectral_effect=(
+            full["refined_spectral_abscissa"]
+            - pure["refined_spectral_abscissa"]
+        ),
+        base_spectral_reference=pure["base_spectral_abscissa"],
+        refined_spectral_reference=pure["refined_spectral_abscissa"],
+        base_gain_effects=(
+            coarse_gains["full"]["base"] / coarse_gains["pure"]["base"]
+            - 1.0
+        ),
+        refined_gain_effects=(
+            coarse_gains["full"]["refined"]
+            / coarse_gains["pure"]["refined"]
+            - 1.0
+        ),
+        time_factors=time_factors,
+        thresholds=thresholds,
+        spectral_participants_converged=bool(
+            full["discrete_screen"]["spectrum_converged"]
+            and pure["discrete_screen"]["spectrum_converged"]
+        ),
+        transient_participants_converged=bool(
+            full["discrete_screen"]["transient_converged"]
+            and pure["discrete_screen"]["transient_converged"]
+        ),
+    )
+    return {
+        "comparisons": contrasts,
+        "policy": (
+            "Each spectral or transient channel first requires both participant "
+            "operator screens to converge. A gated contrast below its declared "
+            "relative materiality threshold is screen-negative even when its "
+            "tiny nonzero difference is not relatively converged. Material "
+            "contrasts require signed base/refined curve and peak-location "
+            "agreement within the declared relative-drift bound."
+        ),
+        "thresholds": thresholds,
+    }
+
+
 def _energy_budget(
     budget_operator: FrozenStreakOperator,
     evaluated_operator: FrozenStreakOperator,
@@ -535,10 +797,21 @@ def _discrete_screen(
             eigenpair_transfer["lifted_eigen_relative_residual"],
             thresholds["eigenpair_lift_relative_residual"],
         ),
+        "energy_rate_identity_defect": _upper_check(
+            max(
+                validation["base_leading_energy_rate_identity_defect"],
+                validation["base_numerical_energy_rate_identity_defect"],
+                validation["refined_leading_energy_rate_identity_defect"],
+                validation["refined_numerical_energy_rate_identity_defect"],
+            ),
+            thresholds["discrete_residual"],
+        ),
         "eigenvector_tail_fraction": _upper_check(
             max(
                 base_spectrum["right_vector_tail_fraction"],
                 refined_spectrum["right_vector_tail_fraction"],
+                validation["base_numerical_vector_tail_fraction"],
+                validation["refined_numerical_vector_tail_fraction"],
             ),
             thresholds["eigenvector_tail_fraction"],
         ),
@@ -675,6 +948,7 @@ def run_rnl_frozen_analysis(
     if not np.isfinite(amplitude_factor) or amplitude_factor <= 0.0:
         raise ValueError("amplitude_factor must be finite and positive")
     validation_thresholds = _validation_thresholds(config)
+    mechanism_thresholds = _mechanism_thresholds(config)
     base_source = _artifact_path(
         config.get("base_scout_directory"), repository_root, "base_scout_directory"
     )
@@ -754,7 +1028,9 @@ def run_rnl_frozen_analysis(
     summary_entries: list[dict[str, Any]] = []
     labels: list[str] = []
     base_eigenvectors: list[ComplexArray] = []
+    base_reduced_numerical_abscissa_vectors: list[ComplexArray] = []
     refined_eigenvectors: list[ComplexArray] = []
+    refined_reduced_numerical_abscissa_vectors: list[ComplexArray] = []
     base_initial_vectors: list[ComplexArray] = []
     base_final_vectors: list[ComplexArray] = []
     refined_initial_vectors: list[ComplexArray] = []
@@ -854,15 +1130,22 @@ def run_rnl_frozen_analysis(
         matrices: dict[tuple[str, str], ComplexArray] = {}
         candidates: dict[tuple[str, str], SpectrumCandidate] = {}
         diagnostics: dict[tuple[str, str], dict[str, float]] = {}
+        numerical_vectors: dict[tuple[str, str], ComplexArray] = {}
         for kind in _OPERATOR_KINDS:
             for resolution, operator in (
                 ("base", base_operators[kind]),
                 ("refined", refined_operators[kind]),
             ):
-                matrix, candidate, matrix_diagnostics = _matrix_diagnostics(operator)
+                (
+                    matrix,
+                    candidate,
+                    matrix_diagnostics,
+                    numerical_vector,
+                ) = _matrix_diagnostics(operator)
                 matrices[(kind, resolution)] = matrix
                 candidates[(kind, resolution)] = candidate
                 diagnostics[(kind, resolution)] = matrix_diagnostics
+                numerical_vectors[(kind, resolution)] = numerical_vector
                 spectrum_rows.append(
                     {
                         "condition_number": candidate.condition_number,
@@ -898,6 +1181,7 @@ def run_rnl_frozen_analysis(
         t_ed = (float(nu) * alpha**2) ** (-1.0 / 3.0)
         coarse_times = time_factors * t_ed
         operator_summaries: dict[str, Any] = {}
+        coarse_gains: dict[str, dict[str, np.ndarray]] = {}
         for kind in _OPERATOR_KINDS:
             base_operator = base_operators[kind]
             refined_operator = refined_operators[kind]
@@ -917,6 +1201,10 @@ def run_rnl_frozen_analysis(
                 refined_factor,
                 time_refinement_points,
             )
+            coarse_gains[kind] = {
+                "base": _gains_at_times(points, coarse_times),
+                "refined": _gains_at_times(refined_points, coarse_times),
+            }
             _, refined_peak_at_base_time = weighted_transient_growth_scan(
                 refined_matrix,
                 np.array([base_peak.point.time]),
@@ -1015,19 +1303,85 @@ def run_rnl_frozen_analysis(
                     - np.log(base_peak.point.gain)
                 )
             )
-            budget_operator = (
+            budget_kind = "zero" if kind == "zero" else "pure"
+            base_budget_operator = (
                 base_operators["zero"] if kind == "zero" else base_operators["pure"]
             )
-            budget = _energy_budget(
-                budget_operator,
+            refined_budget_operator = (
+                refined_operators["zero"]
+                if kind == "zero"
+                else refined_operators["pure"]
+            )
+            h2_peak_budget = _energy_budget(
+                base_budget_operator,
                 base_operator,
                 base_peak.initial_vector,
-                budget_operator_kind=("zero" if kind == "zero" else "pure"),
+                budget_operator_kind=budget_kind,
+                evaluated_operator_kind=kind,
+            )
+            spectrum_base = diagnostics[(kind, "base")]
+            spectrum_refined = diagnostics[(kind, "refined")]
+            base_numerical_budget = _energy_budget(
+                base_budget_operator,
+                base_operator,
+                numerical_vectors[(kind, "base")],
+                budget_operator_kind=budget_kind,
+                evaluated_operator_kind=kind,
+            )
+            refined_numerical_budget = _energy_budget(
+                refined_budget_operator,
+                refined_operator,
+                numerical_vectors[(kind, "refined")],
+                budget_operator_kind=budget_kind,
+                evaluated_operator_kind=kind,
+            )
+            base_leading_reduced = np.asarray(
+                base_operator.null_basis().conj().T
+                @ candidates[(kind, "base")].right_vector,
+                dtype=complex,
+            )
+            refined_leading_reduced = np.asarray(
+                refined_operator.null_basis().conj().T
+                @ candidates[(kind, "refined")].right_vector,
+                dtype=complex,
+            )
+            base_leading_budget = _energy_budget(
+                base_budget_operator,
+                base_operator,
+                base_leading_reduced,
+                budget_operator_kind=budget_kind,
+                evaluated_operator_kind=kind,
+            )
+            refined_leading_budget = _energy_budget(
+                refined_budget_operator,
+                refined_operator,
+                refined_leading_reduced,
+                budget_operator_kind=budget_kind,
                 evaluated_operator_kind=kind,
             )
             validation = {
                 "base_adjoint_residual": base_peak.adjoint_residual,
-                "energy_budget_at_optimal_input": budget,
+                "base_leading_eigenvector_energy_budget": base_leading_budget,
+                "base_leading_energy_rate_identity_defect": abs(
+                    base_leading_budget["evaluated_operator_rate"]
+                    - spectrum_base["spectral_abscissa"]
+                ),
+                "base_numerical_abscissa_energy_budget": base_numerical_budget,
+                "base_numerical_energy_rate_identity_defect": abs(
+                    base_numerical_budget["evaluated_operator_rate"]
+                    - spectrum_base["numerical_abscissa"]
+                ),
+                "base_numerical_vector_tail_fraction": _tensor_tail_fraction(
+                    (
+                        base_operator.null_basis()
+                        @ numerical_vectors[(kind, "base")]
+                    ).reshape(
+                        base_discretization.mode_count,
+                        3,
+                        base_discretization.hermite_modes,
+                    )
+                ),
+                "energy_budget_at_h2_peak_input": h2_peak_budget,
                 "eigenpair_transfer": eigenpair_transfers[kind],
                 "final_direction_overlap": _overlap(
                     propagated_direction, lifted_final
@@ -1069,6 +1423,30 @@ def run_rnl_frozen_analysis(
                     abs(refined_peak.point.time - base_peak.point.time) / t_ed
                 ),
                 "refined_primal_residual": refined_peak.primal_residual,
+                "refined_leading_eigenvector_energy_budget": (
+                    refined_leading_budget
+                ),
+                "refined_leading_energy_rate_identity_defect": abs(
+                    refined_leading_budget["evaluated_operator_rate"]
+                    - spectrum_refined["spectral_abscissa"]
+                ),
+                "refined_numerical_abscissa_energy_budget": (
+                    refined_numerical_budget
+                ),
+                "refined_numerical_energy_rate_identity_defect": abs(
+                    refined_numerical_budget["evaluated_operator_rate"]
+                    - spectrum_refined["numerical_abscissa"]
+                ),
+                "refined_numerical_vector_tail_fraction": _tensor_tail_fraction(
+                    (
+                        refined_operator.null_basis()
+                        @ numerical_vectors[(kind, "refined")]
+                    ).reshape(
+                        refined_discretization.mode_count,
+                        3,
+                        refined_discretization.hermite_modes,
+                    )
+                ),
                 "refined_tail_fraction": _tensor_tail_fraction(
                     (
                         refined_operator.null_basis()
@@ -1081,8 +1459,6 @@ def run_rnl_frozen_analysis(
                 ),
                 "transfer_efficiency": transfer_efficiency,
             }
-            spectrum_base = diagnostics[(kind, "base")]
-            spectrum_refined = diagnostics[(kind, "refined")]
             discrete_screen = _discrete_screen(
                 kind=kind,
                 profile=profile_row,
@@ -1135,8 +1511,14 @@ def run_rnl_frozen_analysis(
             label = f"nu={float(nu):.17g};operator={kind}"
             labels.append(label)
             base_eigenvectors.append(candidates[(kind, "base")].right_vector)
+            base_reduced_numerical_abscissa_vectors.append(
+                numerical_vectors[(kind, "base")]
+            )
             refined_eigenvectors.append(
                 candidates[(kind, "refined")].right_vector
+            )
+            refined_reduced_numerical_abscissa_vectors.append(
+                numerical_vectors[(kind, "refined")]
             )
             base_initial_vectors.append(base_peak.initial_vector)
             base_final_vectors.append(base_peak.final_vector)
@@ -1167,10 +1549,24 @@ def run_rnl_frozen_analysis(
                 operator_summaries[kind]["refined_spectral_abscissa"]
                 - zero_summary["refined_spectral_abscissa"]
             )
+        mechanism_contrast = _mechanism_contrasts(
+            operator_summaries,
+            coarse_gains,
+            time_factors,
+            mechanism_thresholds,
+        )
+        for comparison, contrast in mechanism_contrast["comparisons"].items():
+            if comparison == "pure_relative_to_zero":
+                operator_summaries["pure"]["mechanism_contrast"] = contrast
+            elif comparison == "full_relative_to_zero":
+                operator_summaries["full"]["mechanism_contrast"] = contrast
+            else:
+                operator_summaries["full"]["roll_increment_contrast"] = contrast
         summary_entries.append(
             {
                 "amplitude_factor": amplitude_factor,
                 "enhanced_dissipation_time": t_ed,
+                "mechanism_contrast": mechanism_contrast,
                 "nu": float(nu),
                 "operators": operator_summaries,
                 "profile": profile_row,
@@ -1190,6 +1586,9 @@ def run_rnl_frozen_analysis(
         base_eigenvectors=np.asarray(base_eigenvectors),
         base_final_vectors=np.asarray(base_final_vectors),
         base_initial_vectors=np.asarray(base_initial_vectors),
+        base_reduced_numerical_abscissa_vectors=np.asarray(
+            base_reduced_numerical_abscissa_vectors
+        ),
         labels=np.asarray(labels),
         refined_eigenvectors=np.asarray(refined_eigenvectors),
         refined_at_base_peak_final_vectors=np.asarray(
@@ -1200,6 +1599,9 @@ def run_rnl_frozen_analysis(
         ),
         refined_final_vectors=np.asarray(refined_final_vectors),
         refined_initial_vectors=np.asarray(refined_initial_vectors),
+        refined_reduced_numerical_abscissa_vectors=np.asarray(
+            refined_reduced_numerical_abscissa_vectors
+        ),
     )
     write_csv(directory / "spectrum.csv", spectrum_rows, tuple(spectrum_rows[0]))
     write_csv(directory / "transient.csv", transient_rows, tuple(transient_rows[0]))
@@ -1228,6 +1630,32 @@ def run_rnl_frozen_analysis(
             },
             "domain": "(R/Z)_x x R_y x (R/Z)_z",
             "norm": "exact Bessel H2=(I-Delta) input to coefficient L2 output",
+            "optimal_vectors_coordinate_spaces": {
+                "base_eigenvectors": "base full Hermite-Fourier coefficients",
+                "base_final_vectors": "base reduced solenoidal coordinates",
+                "base_initial_vectors": "base reduced solenoidal coordinates",
+                "base_reduced_numerical_abscissa_vectors": (
+                    "base reduced solenoidal coordinates"
+                ),
+                "refined_at_base_peak_final_vectors": (
+                    "refined reduced solenoidal coordinates"
+                ),
+                "refined_at_base_peak_initial_vectors": (
+                    "refined reduced solenoidal coordinates"
+                ),
+                "refined_eigenvectors": (
+                    "refined full Hermite-Fourier coefficients"
+                ),
+                "refined_final_vectors": (
+                    "refined reduced solenoidal coordinates"
+                ),
+                "refined_initial_vectors": (
+                    "refined reduced solenoidal coordinates"
+                ),
+                "refined_reduced_numerical_abscissa_vectors": (
+                    "refined reduced solenoidal coordinates"
+                ),
+            },
             "refined": {
                 "fourier_modes": refined_discretization.fourier_modes,
                 "hermite_modes": refined_discretization.hermite_modes,
@@ -1249,6 +1677,7 @@ def run_rnl_frozen_analysis(
         {
             "entries": summary_entries,
             "evidence_level": "finite-dimensional sampled-RNL-peak screening",
+            "mechanism_thresholds": mechanism_thresholds,
             "peak_selection": "maximum_over_configured_rnl_scout_time_samples",
             "screen_classification": (
                 "converged_discrete_screen requires every declared profile, "

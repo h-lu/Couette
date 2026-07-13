@@ -25,6 +25,11 @@
   "projection_reference_z_points": 65,
   "transient_time_factors": [
     0.0,
+    0.001,
+    0.003,
+    0.01,
+    0.03,
+    0.1,
     0.25,
     0.5,
     0.75,
@@ -35,6 +40,11 @@
   ],
   "transient_time_refinement_points": 9,
   "snapshot_time_tolerance": 1e-12,
+  "mechanism_thresholds": {
+    "relative_resolution_drift": 0.2,
+    "spectral_relative_materiality": 1e-05,
+    "transient_relative_materiality": 1e-05
+  },
   "validation_thresholds": {
     "direction_overlap_defect": 0.2,
     "discrete_residual": 1e-08,

@@ -6,6 +6,7 @@ import numpy as np
 
 from couette.experiments.rnl_frozen_analysis import (
     _independent_transient_scan,
+    _one_mechanism_contrast,
     _scout_semantic_signature,
     run_rnl_frozen_analysis,
 )
@@ -59,6 +60,11 @@ def test_rnl_frozen_analysis_writes_cautious_full_pure_zero_contract(
         "transient_time_refinement_points": 3,
         "projection_reference_quadrature_order": 24,
         "projection_reference_z_points": 17,
+        "mechanism_thresholds": {
+            "relative_resolution_drift": 1.0,
+            "spectral_relative_materiality": 1.0,
+            "transient_relative_materiality": 1.0,
+        },
         "validation_thresholds": {
             "direction_overlap_defect": 1.0,
             "discrete_residual": 1e-8,
@@ -112,16 +118,20 @@ def test_rnl_frozen_analysis_writes_cautious_full_pure_zero_contract(
         assert validation["refined_h2_input_norm_defect"] < 1e-10
         assert validation["refined_primal_residual"] < 1e-10
         assert validation["refined_adjoint_residual"] < 1e-10
+        assert validation["base_leading_energy_rate_identity_defect"] < 1e-10
+        assert validation["base_numerical_energy_rate_identity_defect"] < 1e-10
+        assert validation["refined_leading_energy_rate_identity_defect"] < 1e-10
+        assert validation["refined_numerical_energy_rate_identity_defect"] < 1e-10
         assert operator["discrete_screen"]["classification"] in {
             "converged_discrete_screen",
             "raw_candidate",
         }
     assert abs(
         entry["operators"]["pure"]["validation"]
-        ["energy_budget_at_optimal_input"]["closure_defect"]
+        ["energy_budget_at_h2_peak_input"]["closure_defect"]
     ) < 1e-10
     full_budget = entry["operators"]["full"]["validation"][
-        "energy_budget_at_optimal_input"
+        "energy_budget_at_h2_peak_input"
     ]
     assert full_budget["budget_closure_scope"] == "pure"
     assert full_budget["evaluated_operator_kind"] == "full"
@@ -138,6 +148,26 @@ def test_rnl_frozen_analysis_writes_cautious_full_pure_zero_contract(
         assert vectors["base_initial_vectors"].shape[0] == 3
         assert vectors["refined_initial_vectors"].shape[0] == 3
         assert vectors["refined_at_base_peak_initial_vectors"].shape[0] == 3
+        assert vectors["base_reduced_numerical_abscissa_vectors"].shape[0] == 3
+        assert vectors["refined_reduced_numerical_abscissa_vectors"].shape[0] == 3
+        vector_names = set(vectors.files).difference({"labels"})
+    discretization = json.loads(
+        (result / "discretization.json").read_text(encoding="utf-8")
+    )
+    assert set(discretization["optimal_vectors_coordinate_spaces"]) == vector_names
+
+    assert set(entry["mechanism_contrast"]["comparisons"]) == {
+        "pure_relative_to_zero",
+        "full_relative_to_zero",
+        "full_roll_increment_relative_to_pure",
+    }
+    for contrast in entry["mechanism_contrast"]["comparisons"].values():
+        assert contrast["classification"] in {
+            "below_declared_materiality",
+            "converged_material_contrast",
+            "unresolved_material_contrast",
+            "unresolved_participant_screen",
+        }
 
     with (result / "transient.csv").open(encoding="utf-8", newline="") as handle:
         transient_resolutions = {
@@ -198,3 +228,89 @@ def test_independent_transient_scan_refines_without_duplicate_coarse_work() -> N
     assert peak.point.time == 0.75
     assert peak.point.gain == max(point.gain for point in points)
     assert not peak.on_time_boundary
+
+
+def test_mechanism_contrast_separates_materiality_from_relative_drift() -> None:
+    thresholds = {
+        "relative_resolution_drift": 0.2,
+        "spectral_relative_materiality": 1e-5,
+        "transient_relative_materiality": 1e-5,
+    }
+    common = {
+        "base_spectral_reference": -1.0,
+        "refined_spectral_reference": -1.0,
+        "spectral_participants_converged": True,
+        "time_factors": np.array([0.0, 1.0]),
+        "thresholds": thresholds,
+        "transient_participants_converged": True,
+    }
+
+    tiny = _one_mechanism_contrast(
+        base_spectral_effect=1e-8,
+        refined_spectral_effect=1e-9,
+        base_gain_effects=np.array([0.0, 1e-8]),
+        refined_gain_effects=np.array([0.0, 1e-9]),
+        **common,
+    )
+    assert tiny["classification"] == "below_declared_materiality"
+    assert not tiny["contrast_converged"]
+
+    converged = _one_mechanism_contrast(
+        base_spectral_effect=0.1,
+        refined_spectral_effect=0.09,
+        base_gain_effects=np.array([0.0, 0.1]),
+        refined_gain_effects=np.array([0.0, 0.09]),
+        **common,
+    )
+    assert converged["classification"] == "converged_material_contrast"
+
+    unresolved = _one_mechanism_contrast(
+        base_spectral_effect=0.1,
+        refined_spectral_effect=0.01,
+        base_gain_effects=np.array([0.0, 0.1]),
+        refined_gain_effects=np.array([0.0, 0.01]),
+        **common,
+    )
+    assert unresolved["classification"] == "unresolved_material_contrast"
+
+    sign_flip = _one_mechanism_contrast(
+        base_spectral_effect=0.1,
+        refined_spectral_effect=0.09,
+        base_gain_effects=np.array([0.0, 0.1]),
+        refined_gain_effects=np.array([0.0, -0.1]),
+        **common,
+    )
+    assert sign_flip["classification"] == "unresolved_material_contrast"
+    assert sign_flip["transient_signed_curve_relative_drift"] == 2.0
+
+    peak_shift = _one_mechanism_contrast(
+        base_spectral_effect=0.1,
+        refined_spectral_effect=0.09,
+        base_gain_effects=np.array([0.0, 0.1, 0.0]),
+        refined_gain_effects=np.array([0.0, 0.0, 0.1]),
+        time_factors=np.array([0.0, 1.0, 2.0]),
+        thresholds=thresholds,
+        spectral_participants_converged=True,
+        transient_participants_converged=True,
+        base_spectral_reference=-1.0,
+        refined_spectral_reference=-1.0,
+    )
+    assert peak_shift["classification"] == "unresolved_material_contrast"
+    assert peak_shift["transient_peak_time_factor_drift"] == 0.5
+
+    participant_failure = _one_mechanism_contrast(
+        base_spectral_effect=1e-8,
+        refined_spectral_effect=1e-9,
+        base_gain_effects=np.array([0.0, 1e-8]),
+        refined_gain_effects=np.array([0.0, 1e-9]),
+        **{**common, "spectral_participants_converged": False},
+    )
+    assert participant_failure["classification"] == (
+        "unresolved_participant_screen"
+    )
+    assert participant_failure["spectral_classification"] == (
+        "unresolved_participant_screen"
+    )
+    assert participant_failure["transient_classification"] == (
+        "below_declared_materiality"
+    )
