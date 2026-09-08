@@ -12,6 +12,7 @@ from couette.experiments.rnl_selection import (
     DANGEROUS_SNAPSHOT_CRITERIA,
     RNL_SNAPSHOT_SELECTION_RULE,
     RNL_SNAPSHOT_SELECTION_VERSION,
+    RNL_TRAJECTORY_NORM_AUDIT_VERSION,
     RNLSelectedSnapshot,
     _coordinate_system,
     array_sha256,
@@ -532,6 +533,7 @@ def _archive_payload(
         "selection_version": np.array([RNL_SNAPSHOT_SELECTION_VERSION]),
         "geometry_definition_version": np.array([STREAK_GEOMETRY_DEFINITION_VERSION]),
         "export_schema_version": np.array([RNL_SELECTED_EXPORT_SCHEMA_VERSION]),
+        "trajectory_norm_audit_version": np.array([RNL_TRAJECTORY_NORM_AUDIT_VERSION]),
         "record_source": np.array(["replayed_forced"]),
         "derived_config_digest": np.array([derived_config_digest]),
         "derived_config_sha256": np.array([derived_config_sha256]),
@@ -579,6 +581,7 @@ def _selection_csv_rows(
             "selection_rule": snapshot.selection_rule,
             "selection_version": snapshot.selection_version,
             "geometry_definition_version": snapshot.geometry_definition_version,
+            "trajectory_norm_audit_version": RNL_TRAJECTORY_NORM_AUDIT_VERSION,
         }
         for snapshot in snapshots
     ]
@@ -617,9 +620,11 @@ def run_rnl_selected_snapshot_export(
     run_config["selection_version"] = RNL_SNAPSHOT_SELECTION_VERSION
     run_config["geometry_definition_version"] = STREAK_GEOMETRY_DEFINITION_VERSION
     run_config["export_schema_version"] = RNL_SELECTED_EXPORT_SCHEMA_VERSION
+    run_config["trajectory_norm_audit_version"] = RNL_TRAJECTORY_NORM_AUDIT_VERSION
     run_config["parent_compatibility_signature"] = compatibility_signature
     run_config["parent_compatibility_signature_sha256"] = compatibility_signature_sha256
     metadata = build_metadata(repository_root, run_config)
+    metadata["trajectory_norm_audit_version"] = RNL_TRAJECTORY_NORM_AUDIT_VERSION
     output_root = Path(config.get("output_root", "results"))
     if not output_root.is_absolute():
         output_root = repository_root / output_root
@@ -633,6 +638,7 @@ def run_rnl_selected_snapshot_export(
 
     all_rows: list[dict[str, Any]] = []
     parent_outputs: list[dict[str, Any]] = []
+    replayed_sources: list[tuple[dict[str, Any], tuple[RNLSelectedSnapshot, ...]]] = []
     for source in sources:
         snapshots = replay_rnl_selected_snapshots(
             source["resolved_directory"],
@@ -640,7 +646,10 @@ def run_rnl_selected_snapshot_export(
             diagnostic_quadrature_order=diagnostic_quadrature_order,
             diagnostic_z_points=diagnostic_z_points,
         )
+        replayed_sources.append((source, snapshots))
+    for source, _snapshots in replayed_sources:
         _verify_parent_unchanged(source, run_pairs)
+    for source, snapshots in replayed_sources:
         archive_name = f"{source['label']}_selected_snapshots.npz"
         archive_path = directory / archive_name
         payload = _archive_payload(
@@ -676,6 +685,7 @@ def run_rnl_selected_snapshot_export(
             "not tested: this artifact only selects reachable candidates"
         ),
         "export_schema_version": RNL_SELECTED_EXPORT_SCHEMA_VERSION,
+        "trajectory_norm_audit_version": RNL_TRAJECTORY_NORM_AUDIT_VERSION,
         "amplitude_factor": amplitude_factor,
         "nus": list(nus),
         "diagnostic_quadrature_order": diagnostic_quadrature_order,
@@ -701,6 +711,7 @@ def run_rnl_selected_snapshot_export(
     write_json(metadata_path, metadata)
     manifest = {
         "export_schema_version": RNL_SELECTED_EXPORT_SCHEMA_VERSION,
+        "trajectory_norm_audit_version": RNL_TRAJECTORY_NORM_AUDIT_VERSION,
         "derived_config_digest": directory.name,
         "derived_config_sha256": derived_config_sha256,
         "selection_rule": RNL_SNAPSHOT_SELECTION_RULE,

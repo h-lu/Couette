@@ -16,10 +16,12 @@ from couette.experiments.rnl_selection import (
     RNL_SNAPSHOT_CRITERION_ROLES,
     RNL_SNAPSHOT_SELECTION_RULE,
     RNL_SNAPSHOT_SELECTION_VERSION,
+    RNL_TRAJECTORY_NORM_AUDIT_VERSION,
     _configured_run_pairs,
     _current_source_provenance,
     array_sha256,
     diagnose_dangerous_snapshots,
+    solver_scaled_trajectory_norm_audit,
 )
 from couette.experiments.rnl_snapshot import load_rnl_selected_snapshots
 from couette.numerics.hermite import HermiteFourierDiscretization
@@ -49,6 +51,45 @@ def _small_scout(tmp_path: Path) -> Path:
             "output_root": str(tmp_path / "results"),
         },
         Path.cwd(),
+    )
+
+
+def test_solver_scaled_replay_audit_matches_approved_formula() -> None:
+    stored_wave = np.array(
+        [0.006282743301853936, 3.1617513075624528e-6, 3.225371311001334e-8]
+    )
+    audit = solver_scaled_trajectory_norm_audit(
+        stored_wave,
+        complex_coefficient_count=9 * 3 * 96,
+        relative_tolerance=1e-9,
+        absolute_tolerance=1e-14,
+    )
+    assert RNL_TRAJECTORY_NORM_AUDIT_VERSION == "rnl_solver_scaled_trajectory_norm_v1"
+    assert audit.reference_scale == pytest.approx(0.006282743301853936)
+    assert audit.real_scalar_dimension == 5184
+    assert audit.tolerance == pytest.approx(7.002743301853937e-12)
+
+
+def test_solver_scaled_replay_audit_uses_full_complex_block_dimensions() -> None:
+    streak = solver_scaled_trajectory_norm_audit(
+        np.array([7.16996627423823e-6, 0.0]),
+        complex_coefficient_count=9 * 96,
+        relative_tolerance=1e-9,
+        absolute_tolerance=1e-14,
+    )
+    wave = solver_scaled_trajectory_norm_audit(
+        np.array([0.006282743301853936, 0.0]),
+        complex_coefficient_count=9 * 3 * 96,
+        relative_tolerance=1e-9,
+        absolute_tolerance=1e-14,
+    )
+    assert streak.real_scalar_dimension == 1728
+    assert wave.real_scalar_dimension == 5184
+    assert streak.tolerance == pytest.approx(
+        1e-9 * 7.16996627423823e-6 + 1e-14 * np.sqrt(1728)
+    )
+    assert wave.tolerance == pytest.approx(
+        1e-9 * 0.006282743301853936 + 1e-14 * np.sqrt(5184)
     )
 
 
@@ -308,7 +349,7 @@ def test_legacy_replay_rejects_series_state_mismatch(tmp_path: Path) -> None:
         writer.writeheader()
         writer.writerows(rows)
 
-    with pytest.raises(ValueError, match="legacy replay does not reproduce series.csv"):
+    with pytest.raises(ValueError, match="trajectory norm mismatch"):
         load_rnl_selected_snapshots(result)
 
 

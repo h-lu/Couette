@@ -21,6 +21,7 @@ from couette.experiments.rnl_selected_snapshot_export import (
 from couette.experiments.rnl_selection import (
     DANGEROUS_SNAPSHOT_CRITERIA,
     RNL_SNAPSHOT_SELECTION_VERSION,
+    RNL_TRAJECTORY_NORM_AUDIT_VERSION,
     array_sha256,
     replay_rnl_selected_snapshots,
 )
@@ -225,6 +226,9 @@ def test_export_writes_two_native_archives_without_mutating_parents(
     )
     stored_config = json.loads((result / "config.json").read_text(encoding="utf-8"))
     assert result.name == config_digest(stored_config)
+    assert stored_config["trajectory_norm_audit_version"] == (
+        RNL_TRAJECTORY_NORM_AUDIT_VERSION
+    )
     assert all(
         len(source["parent_input_manifest_sha256"]) == 64
         and len(source["parent_input_file_sha256s"]) == 5
@@ -245,7 +249,13 @@ def test_export_writes_two_native_archives_without_mutating_parents(
     metadata = json.loads((result / "metadata.json").read_text(encoding="utf-8"))
     manifest = json.loads((result / "manifest.json").read_text(encoding="utf-8"))
     summary = json.loads((result / "summary.json").read_text(encoding="utf-8"))
+    assert metadata["trajectory_norm_audit_version"] == (
+        RNL_TRAJECTORY_NORM_AUDIT_VERSION
+    )
     assert manifest["export_schema_version"] == RNL_SELECTED_EXPORT_SCHEMA_VERSION
+    assert manifest["trajectory_norm_audit_version"] == (
+        RNL_TRAJECTORY_NORM_AUDIT_VERSION
+    )
     assert manifest["derived_config_digest"] == result.name
     assert (
         manifest["replay_provenance"]["source_tree_sha256"]
@@ -271,6 +281,9 @@ def test_export_writes_two_native_archives_without_mutating_parents(
     }
     assert stored_config["parent_compatibility_signature"] == signature
     assert summary["parent_compatibility_signature"] == signature
+    assert summary["trajectory_norm_audit_version"] == (
+        RNL_TRAJECTORY_NORM_AUDIT_VERSION
+    )
     assert summary["trajectory_count"] == 6
     assert summary["selected_record_count"] == 24
     _assert_artifact_has_no_path(result, tmp_path)
@@ -300,6 +313,9 @@ def test_export_writes_two_native_archives_without_mutating_parents(
             assert str(archive["selection_version"].item()) == (
                 RNL_SNAPSHOT_SELECTION_VERSION
             )
+            assert str(archive["trajectory_norm_audit_version"].item()) == (
+                RNL_TRAJECTORY_NORM_AUDIT_VERSION
+            )
             assert "peak_streak_control_artifact" not in archive.files
             for name in _ARCHIVE_HASHED_ARRAYS:
                 assert str(archive[f"{name}_array_sha256"].item()) == (
@@ -318,6 +334,9 @@ def test_export_writes_two_native_archives_without_mutating_parents(
     with (result / "selections.csv").open(encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle))
     assert len(rows) == 24
+    assert {row["trajectory_norm_audit_version"] for row in rows} == {
+        RNL_TRAJECTORY_NORM_AUDIT_VERSION
+    }
     assert {row["source_label"] for row in rows} == {"base", "refined"}
     assert {float(row["amplitude_factor"]) for row in rows} == {30.0}
     assert {row["criterion"] for row in rows} == set(DANGEROUS_SNAPSHOT_CRITERIA)
@@ -369,6 +388,32 @@ def test_export_writes_two_native_archives_without_mutating_parents(
         requested_run_pairs=requested_run_pairs,
     )["input_sha256"]
     original_replay = export_module.replay_rnl_selected_snapshots
+
+    replay_calls = 0
+
+    def replay_fail_on_second_source(*args: object, **kwargs: object) -> object:
+        nonlocal replay_calls
+        replay_calls += 1
+        if replay_calls == 2:
+            raise RuntimeError("synthetic second-source replay failure")
+        return original_replay(*args, **kwargs)
+
+    monkeypatch.setattr(
+        export_module,
+        "replay_rnl_selected_snapshots",
+        replay_fail_on_second_source,
+    )
+    with pytest.raises(RuntimeError, match="second-source replay failure"):
+        run_rnl_selected_snapshot_export(
+            {**export_config, "output_root": str(tmp_path / "second-replay-failure")},
+            Path.cwd(),
+        )
+    assert replay_calls == 2
+    assert not any((tmp_path / "second-replay-failure").rglob("*.npz"))
+    assert {parent: _tree_hashes(parent) for parent in (base, refined)} == (
+        parent_hashes_before
+    )
+    monkeypatch.setattr(export_module, "replay_rnl_selected_snapshots", original_replay)
 
     def replay_with_bad_source_hash(*args: object, **kwargs: object) -> object:
         snapshots = list(original_replay(*args, **kwargs))

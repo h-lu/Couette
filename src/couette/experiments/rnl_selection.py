@@ -48,6 +48,55 @@ RNL_SNAPSHOT_SELECTION_RULE = (
     "maximum_over_configured_time_samples_ties_choose_earliest_index"
 )
 RNL_SNAPSHOT_SELECTION_VERSION = "rnl_dangerous_snapshot_selection_v1"
+RNL_TRAJECTORY_NORM_AUDIT_VERSION = "rnl_solver_scaled_trajectory_norm_v1"
+
+
+@dataclass(frozen=True)
+class TrajectoryNormAudit:
+    """Solver-scaled tolerance metadata for one stored norm series."""
+
+    reference_scale: float
+    real_scalar_dimension: int
+    tolerance: float
+
+
+def solver_scaled_trajectory_norm_audit(
+    stored_values: np.ndarray,
+    *,
+    complex_coefficient_count: int,
+    relative_tolerance: float,
+    absolute_tolerance: float,
+) -> TrajectoryNormAudit:
+    """Return a trajectory-constant solver-scaled norm tolerance."""
+    values = np.asarray(stored_values, dtype=float)
+    if values.ndim != 1 or values.size == 0:
+        raise ValueError("stored norm values must be a nonempty one-dimensional array")
+    if not np.all(np.isfinite(values)) or np.any(values < 0.0):
+        raise ValueError("stored norm values must be finite and nonnegative")
+    if (
+        isinstance(complex_coefficient_count, bool)
+        or not isinstance(complex_coefficient_count, (int, np.integer))
+        or complex_coefficient_count <= 0
+    ):
+        raise ValueError("complex coefficient count must be a positive integer")
+    if (
+        not np.isfinite(relative_tolerance)
+        or not np.isfinite(absolute_tolerance)
+        or relative_tolerance <= 0.0
+        or absolute_tolerance <= 0.0
+    ):
+        raise ValueError("ODE tolerances must be finite and positive")
+    reference_scale = float(np.max(values))
+    real_scalar_dimension = 2 * int(complex_coefficient_count)
+    tolerance = float(
+        relative_tolerance * reference_scale
+        + absolute_tolerance * np.sqrt(real_scalar_dimension)
+    )
+    return TrajectoryNormAudit(
+        reference_scale=reference_scale,
+        real_scalar_dimension=real_scalar_dimension,
+        tolerance=tolerance,
+    )
 
 
 @dataclass(frozen=True)
@@ -1239,30 +1288,53 @@ def _replayed_selected_snapshots(
         sampled_states = tuple(trajectory.evaluate(float(time)) for time in times)
         means = np.asarray([state.mean for state in sampled_states], dtype=complex)
         waves = np.asarray([state.wave for state in sampled_states], dtype=complex)
+        stored_rows = series[(nu, amplitude_factor)]
+        first_state = sampled_states[0]
+        audits = {
+            "streak_l2": solver_scaled_trajectory_norm_audit(
+                np.asarray([row["streak_l2"] for row in stored_rows]),
+                complex_coefficient_count=first_state.mean[:, 0, :].size,
+                relative_tolerance=model.parameters.relative_tolerance,
+                absolute_tolerance=model.parameters.absolute_tolerance,
+            ),
+            "wave_l2": solver_scaled_trajectory_norm_audit(
+                np.asarray([row["wave_l2"] for row in stored_rows]),
+                complex_coefficient_count=first_state.wave.size,
+                relative_tolerance=model.parameters.relative_tolerance,
+                absolute_tolerance=model.parameters.absolute_tolerance,
+            ),
+        }
         for sample_index, (time, state, row) in enumerate(
-            zip(times, sampled_states, series[(nu, amplitude_factor)], strict=True)
+            zip(times, sampled_states, stored_rows, strict=True)
         ):
-            streak_l2 = float(np.linalg.norm(state.mean[:, 0, :]))
-            wave_l2 = model.l2_breakdown(state).wave
-            if (
-                float(time) != row["time"]
-                or not np.isclose(
-                    streak_l2,
-                    row["streak_l2"],
-                    rtol=1e-10,
-                    atol=1e-14,
-                )
-                or not np.isclose(
-                    wave_l2,
-                    row["wave_l2"],
-                    rtol=1e-10,
-                    atol=1e-14,
-                )
-            ):
+            replay_time = float(time)
+            stored_time = row["time"]
+            if replay_time != stored_time:
                 raise ValueError(
-                    "legacy replay does not reproduce series.csv at "
-                    f"sample index {sample_index}"
+                    "legacy replay time mismatch: "
+                    f"nu={nu:.17g}, amplitude_factor={amplitude_factor:.17g}, "
+                    f"sample_index={sample_index}, expected_time={stored_time:.17g}, "
+                    f"replay_time={replay_time:.17g}"
                 )
+            observed = {
+                "streak_l2": float(np.linalg.norm(state.mean[:, 0, :])),
+                "wave_l2": model.l2_breakdown(state).wave,
+            }
+            for quantity, replayed_value in observed.items():
+                stored_value = row[quantity]
+                tolerance = audits[quantity].tolerance
+                residual = abs(replayed_value - stored_value)
+                score = residual / tolerance
+                if residual > tolerance:
+                    raise ValueError(
+                        "legacy replay trajectory norm mismatch: "
+                        f"nu={nu:.17g}, amplitude_factor={amplitude_factor:.17g}, "
+                        f"sample_index={sample_index}, time={replay_time:.17g}, "
+                        f"quantity={quantity}, replayed={replayed_value:.17g}, "
+                        f"stored={stored_value:.17g}, "
+                        f"absolute_residual={residual:.17g}, "
+                        f"tolerance={tolerance:.17g}, normalized_score={score:.17g}"
+                    )
         danger = diagnose_dangerous_snapshots(
             means,
             waves,
@@ -1412,15 +1484,18 @@ __all__ = [
     "RNL_SNAPSHOT_CRITERION_ROLES",
     "RNL_SNAPSHOT_SELECTION_RULE",
     "RNL_SNAPSHOT_SELECTION_VERSION",
+    "RNL_TRAJECTORY_NORM_AUDIT_VERSION",
     "DangerousSnapshotSelection",
     "DangerousTrajectoryDiagnostics",
     "RNLSelectedSnapshot",
     "SelectedSnapshotRecord",
+    "TrajectoryNormAudit",
     "array_sha256",
     "diagnose_dangerous_snapshots",
     "load_rnl_selected_snapshots",
     "replay_rnl_selected_snapshots",
     "resolve_snapshot_diagnostic_grid",
+    "solver_scaled_trajectory_norm_audit",
     "trajectory_sha256",
     "write_selected_snapshots",
 ]

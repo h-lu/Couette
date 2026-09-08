@@ -28,7 +28,7 @@ HPC 前对非模态接口作了以下审计修正：
 7. 批处理按参数去重，强制每个 worker 单线程 BLAS，保存源码/配置/产物哈希。
 
 该阶段默认点 `A=40, tau=0.025, nu=0.01` 的历史 (L^2\to L^2) 产物保存在
-[`results/hpc-import/20260713T0241Z-nonmodal-grid-v1/scan-results/nonmodal_streak/aa8dee6acd4f/`](../../results/hpc-import/20260713T0241Z-nonmodal-grid-v1/scan-results/nonmodal_streak/aa8dee6acd4f/)。
+[`archive/results/hpc-import/20260713T0241Z-nonmodal-grid-v1/scan-results/nonmodal_streak/aa8dee6acd4f/`](../../archive/results/hpc-import/20260713T0241Z-nonmodal-grid-v1/scan-results/nonmodal_streak/aa8dee6acd4f/)。
 顶层 `results/nonmodal_streak/aa8dee6acd4f/` 已由后来的共形
 (H^2\to L^2) 运行重算，两者配置摘要相同但源码哈希和数值合同不同，不应混用。
 历史运行加密后的振幅峰为

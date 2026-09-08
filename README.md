@@ -146,6 +146,9 @@ eigenpair、residual、convergence、tail-bound 和 uniformity 产物。
 
 配置摘要使用规范化 JSON 的 SHA-256 前 12 位。不同配置不会写入同一目录。
 
+历史资料整理在 [`archive/`](archive/README.md)：其中的 HPC 原始导入批次、旧离散合同结果
+和首版设计快照仅用于审计，不参与当前默认实验流程。
+
 ## 研究地图
 
 - [符号与区域](docs/problem/notation.md)
